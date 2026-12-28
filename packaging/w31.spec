@@ -1,6 +1,6 @@
 Name:           w31
 Version:        0.1.0
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        Classic early-90s desktop with modern plumbing, on top of the river compositor
 License:        GPL-3.0-or-later
 Source0:        %{name}-%{version}.tar.gz
@@ -49,7 +49,7 @@ udevadm control --reload >/dev/null 2>&1 || :
 
 %files
 %license LICENSE
-%doc README.md
+%doc README.md README.pt-BR.md
 %{_bindir}/w31*
 %{_datadir}/w31/
 %{_datadir}/applications/w31-*.desktop
@@ -64,6 +64,10 @@ udevadm control --reload >/dev/null 2>&1 || :
 %config(noreplace) %{_sysconfdir}/xdg/xdg-desktop-portal-wlr/w31
 
 %changelog
+* Mon Dec 28 2026 w31 <w31@localhost> - 0.1.0-8
+- O agente de chaves SSH vale ja no primeiro login depois de ligar o computador
+- README tambem em ingles
+
 * Sun Dec 27 2026 w31 <w31@localhost> - 0.1.0-7
 - Executar e o Gerenciador de Programas acham o que esta em ~/.local/share/applications, com subpastas; a sessao passa pelo shell de login, entao ~/.local/bin e o ~/.bash_profile valem; busca tambem por palavras-chave e descricao
 - Foto da tela com som e clarao, e aviso quando nao da certo

@@ -41,7 +41,8 @@ vm/setup.sh
 ```
 
 O `vm/setup.sh` baixa a imagem do Fedora Cloud 45, confere a soma, cria uma chave de SSH só para isso e instala na VM o que as suítes usam
-(a lista está em `vm/provision.sh`). Se o download parar no meio, rode de novo: ele retoma. No fim, `vm/` tem:
+(a lista está em `vm/provision.sh`). Leva uns
+5 minutos, fora o download; se parar no meio, rode de novo. No fim, `vm/` tem:
 
 | Arquivo | O que é |
 |---|---|
@@ -57,7 +58,7 @@ Discos, chave e logs ficam fora do git.
 |---|---|
 | `vm/run.sh 0 1 2` | Liga as VMs. Sem número, só a 0 |
 | `tests/run.sh` | Compila nas VMs ligadas, roda os testes sem tela, reinicia as sessões e reparte as suítes entre elas |
-| `tests/run.sh wm1 bar1` | Só essas suítes |
+| `tests/run.sh wm1 bar1` | Só essas suítes. A bateria inteira leva uns 13 minutos em três VMs |
 | `VMS="1" tests/run.sh net1` | Só nessa VM |
 | `vm/sync.sh 0` | Só copia e compila |
 | `W31VM=1 vm/ssh.sh` | Entra na VM 1 (usuário `dev`, com `sudo` sem senha) |
