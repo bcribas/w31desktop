@@ -10,6 +10,8 @@ A Linux desktop that looks and behaves like Windows 3.11 / NT 3.51 — with toda
 
 ![Program Manager, File Manager, Control Panel and the floating bar](docs/img/w31-en.png)
 
+[One-minute video](https://github.com/bcribas/w31desktop/releases/download/v0.1.0-9/w31-x-en.mp4)
+
 It is nine small C programs on top of the [river](https://codeberg.org/river/river) compositor, which is used unmodified:
 
 | Program | What it does |
@@ -30,6 +32,14 @@ More: [running the tests](docs/testing.md) · [history of the project](HISTORY.m
 [the original proposal, with the alternatives compared](docs/proposal.md)
 
 ## Install (Fedora 45)
+
+Download the `.rpm` from the [latest release](https://github.com/bcribas/w31desktop/releases/latest) and install it:
+
+```sh
+sudo dnf install --no-gpgchecks ./w31-0*.rpm
+```
+
+Or build it yourself:
 
 ```sh
 sudo dnf install rpm-build gcc meson 'pkgconfig(wayland-client)' 'pkgconfig(wayland-protocols)' 'pkgconfig(cairo)' \
@@ -249,6 +259,7 @@ Everything is in `~/.config/w31/` (Control Panel writes almost all of it):
 | `session/` | The session scripts: startup, lock, theme for GTK and Qt programs, sounds, screenshot |
 | `data/`, `tools/` | Icons, sounds, themes and factory defaults; the programs that generate the icons and the sounds |
 | `protocol/` | The river and wlroots Wayland protocols |
+| `video/` | The scripts that record and assemble the presentation video |
 | `packaging/` | The RPM and the xdg-desktop-portal-wlr fix |
 | `tests/`, `vm/` | The suites and the virtual machines they run in |
 

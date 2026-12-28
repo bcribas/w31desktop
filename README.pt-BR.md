@@ -10,6 +10,8 @@ Um desktop para Linux com a cara e os modos do Windows 3.11 / NT 3.51 — e o en
 
 ![O Gerenciador de Programas, o Gerenciador de Arquivos, o Painel de Controle e a barrinha](docs/img/w31-pt.png)
 
+[Vídeo de um minuto](https://github.com/bcribas/w31desktop/releases/download/v0.1.0-9/w31-x.mp4)
+
 São nove programas pequenos em C sobre o compositor [river](https://codeberg.org/river/river) (sem modificá-lo):
 
 | Programa | O que faz |
@@ -30,6 +32,14 @@ Mais: [como rodar os testes](docs/testing.pt-BR.md) · [histórico do projeto](H
 [a proposta original, com as alternativas comparadas](docs/proposal.pt-BR.md)
 
 ## Instalar (Fedora 45)
+
+Baixe o `.rpm` da [última versão](https://github.com/bcribas/w31desktop/releases/latest) e instale:
+
+```sh
+sudo dnf install --no-gpgchecks ./w31-0*.rpm
+```
+
+Ou gere você mesmo:
 
 ```sh
 sudo dnf install rpm-build gcc meson 'pkgconfig(wayland-client)' 'pkgconfig(wayland-protocols)' 'pkgconfig(cairo)' \
@@ -248,6 +258,7 @@ Tudo em `~/.config/w31/` (o Painel de Controle escreve quase tudo):
 | `session/` | Os scripts da sessão: entrada, bloqueio, tema dos programas GTK e Qt, sons, foto da tela |
 | `data/`, `tools/` | Ícones, sons, temas e padrões de fábrica; os programas que geram os ícones e os sons |
 | `protocol/` | Os protocolos Wayland do river e do wlroots |
+| `video/` | Os scripts que gravam e montam o vídeo de apresentação |
 | `packaging/` | O RPM e a correção do xdg-desktop-portal-wlr |
 | `tests/`, `vm/` | As suítes e as máquinas virtuais onde elas rodam |
 

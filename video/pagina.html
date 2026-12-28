@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Olá, 2026</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0b0620;color:#fff;font-family:"Liberation Sans",sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+main{position:relative;display:grid;place-content:center;height:100%;text-align:center;text-shadow:0 2px 18px #0009}
+h1{font-size:clamp(34px,11vw,64px);margin:0;letter-spacing:-.03em}p{margin:.4em 0 0;font-size:clamp(14px,4vw,20px);opacity:.9}
+</style><canvas id="c"></canvas><main><h1>Olá, 2026</h1><p>A web de hoje, sem saber que está em 1992</p></main>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+function f(t){const w=c.width=innerWidth,h=c.height=innerHeight;x.fillStyle='#0b0620';x.fillRect(0,0,w,h);x.globalCompositeOperation='lighter';
+for(let i=0;i<7;i++){const a=t/1400+i*.9,g=x.createRadialGradient(w*(.5+.42*Math.cos(a)),h*(.5+.4*Math.sin(a*1.3)),0,w*(.5+.42*Math.cos(a)),h*(.5+.4*Math.sin(a*1.3)),Math.max(w,h)*.42);
+g.addColorStop(0,`hsla(${(i*52+t/25)%360},95%,58%,.55)`);g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(0,0,w,h)}
+x.globalCompositeOperation='source-over';requestAnimationFrame(f)}requestAnimationFrame(f)
+</script>
