@@ -11,3 +11,15 @@ nwin() { w31ctl list | grep ^win | grep -vc w31-progman; }
 waitwin() { for i in $(seq 100); do [ $(nwin) -ge $1 ] && return; sleep .1; done; echo "so $(nwin) de $1 janelas"; }
 idof() { w31ctl list | grep "$1" | head -1 | cut -d' ' -f2; }
 idt() { w31ctl list | grep -m1 -P "^win .* $1\t" | cut -d' ' -f2; } # pelo nome exato do programa (idof casaria tambem com pedacos do identificador)
+fxperfil() { # um perfil novo do Firefox, sem as telas de boas-vindas
+	rm -rf "$1"; mkdir -p "$1"; cat > "$1/user.js" <<'E'
+user_pref("browser.aboutwelcome.enabled",false);
+user_pref("browser.startup.homepage_override.mstone","ignore");
+user_pref("datareporting.policy.dataSubmissionEnabled",false);
+user_pref("browser.tabs.inTitlebar",1);
+user_pref("termsofuse.bypassNotification",true);
+user_pref("trailhead.firstrun.didSeeAboutWelcome",true);
+user_pref("sidebar.revamp",false);
+user_pref("toolkit.startup.max_resumed_crashes",-1);
+E
+}

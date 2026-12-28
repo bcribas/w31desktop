@@ -1,6 +1,6 @@
 # Abre cada assunto do Painel de Controle e fotografa so a janela (para conferir a olho).
 from lib import *
-import subprocess
+import os, subprocess; os.makedirs(ROOT + '/tests/out/ctl', exist_ok=True)
 ids = sys.argv[1:] or 'color fonts desktop mouse pointer keyboard shortcuts printers network bluetooth sound display power datetime international programs notifications system gnome'.split()
 sh('w31ctl desktop 1; killapps')
 def grab(name, w):

@@ -1,6 +1,6 @@
 # Dialogos, tela cheia, notificacoes (layer-shell), arrastar pela barra do proprio app, X11.
 from lib import *
-sh('killapps; w31ctl desktop 1; w31ctl win-minimize $(idof w31-progman); rm -rf ~/ff; mkdir -p ~/ff && cat > ~/ff/user.js <<E\nuser_pref("browser.aboutwelcome.enabled",false);user_pref("browser.startup.homepage_override.mstone","ignore");user_pref("datareporting.policy.dataSubmissionEnabled",false);user_pref("browser.tabs.inTitlebar",1);user_pref("termsofuse.bypassNotification",true);user_pref("trailhead.firstrun.didSeeAboutWelcome",true);user_pref("sidebar.revamp",false);user_pref("toolkit.startup.max_resumed_crashes",-1);\nE\napp fx firefox --profile ~/ff about:blank; app em emacs -Q; waitwin 2; sleep 2')
+sh('killapps; w31ctl desktop 1; w31ctl win-minimize $(idof w31-progman); fxperfil ~/ff; app fx firefox --profile ~/ff about:blank; app em emacs -Q; waitwin 2; sleep 2')
 f = st().wins; print(f)
 ff = next(w for w in f if 'irefox' in w.app); em = next(w for w in f if 'macs' in w.app)
 sh(f'w31ctl win-at {ff.id} 100 100 1000 700; w31ctl win-focus {ff.id}; sleep .4')

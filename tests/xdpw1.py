@@ -1,7 +1,7 @@
 # Ciclos de compartilhamento no Chromium (previa -> enviar -> parar): conta quedas do xdg-desktop-portal-wlr.
 from lib import *
 sh('''systemctl --user reset-failed xdg-desktop-portal-wlr; systemctl --user restart xdg-desktop-portal-wlr xdg-desktop-portal; killapps; w31ctl desktop 1; w31ctl win-minimize $(idof w31-progman); date +%s > ~/t0
-app http python3 -I ~/spike/srv.py; app anim foot sh -c 'while :; do date +%N; sleep .02; done'; waitwin 1; w31ctl win-at $(idof 'foot.foot') 20 600 500 300
+app http python3 -I ~/w31/tests/srv.py; app anim foot sh -c 'while :; do date +%N; sleep .02; done'; waitwin 1; w31ctl win-at $(idof 'foot.foot') 20 600 500 300
 app cr chromium-browser --no-first-run --hide-crash-restore-bubble --user-data-dir=$HOME/crprof --ozone-platform=wayland http://localhost:8000/share.html; waitwin 2; sleep 1.5; w31ctl win-at $(idof hrom) 700 60 640 500''')
 def ask():
     if wait(lambda s: s['w31-share'] and s['w31-share'].w, 3)['w31-share']: time.sleep(.15); key('ret')

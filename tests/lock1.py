@@ -16,6 +16,7 @@ sh('app idle swayidle -w timeout 2 w31-lock'); time.sleep(.3); check('inatividad
 time.sleep(.4); key('meta_l-l'); until(locked); time.sleep(.5); sh('pkill -KILL -x swaylock'); time.sleep(.5); check('bloqueador morto: continua trancado', sh('timeout 3 grim -t ppm - | tail -c 3000 | tr -d "\\000" | wc -c').strip() == '0')
 key('meta_l-l'); check('Super+L chama outro bloqueador', until(locked)); time.sleep(.6); key(*PW, 'ret'); check('e a senha abre', until(lambda: not locked())); time.sleep(.4)
 sh("wlopm --off '*'"); a = sh('wlopm'); sh("w31-lock --wake"); b = sh('wlopm'); check('monitor desliga e liga', 'off' in a and ' on' in b and 'off' not in b, (a, b)); time.sleep(.5)
-sh("rm -f ~/pk.txt; app pk sh -c 'pkexec id > ~/pk.txt'"); s = wait(lambda s: any('polkit' in w.app and w.w for w in s.wins), 6); time.sleep(.6); shot('polkit'); d = next((w for w in s.wins if 'polkit' in w.app), None); check('centralizada', d and abs(d.x + d.w / 2 - 800) < 3 and abs(d.y + d.h / 2 - 500) < 3, s); check('janela de senha de administrador', any('polkit' in w.app for w in s.wins), s)
+# na primeira vez o GTK demora a dizer que ela tem tamanho fixo: so entao vai para o centro
+sh("rm -f ~/pk.txt; app pk sh -c 'pkexec id > ~/pk.txt'"); meio = lambda s: any('polkit' in w.app and w.w and abs(w.x + w.w / 2 - 800) < 3 and abs(w.y + w.h / 2 - 500) < 3 for w in s.wins); s = wait(meio, 8); check('centralizada', meio(s), s); time.sleep(.6); shot('polkit'); check('janela de senha de administrador', any('polkit' in w.app for w in s.wins), s)
 key(*PW, 'ret'); time.sleep(1); o = sh('cat ~/pk.txt'); check('autoriza', 'uid=0' in o, o)
 finish()

@@ -1,9 +1,9 @@
 # Compartilhamento de tela de ponta a ponta com o nosso seletor.
 from lib import *
 print(sh('''mkdir -p ~/velho; mv ~/.config/xdg-desktop-portal-wlr ~/velho/ 2>/dev/null; mv ~/.config/xdg-desktop-portal ~/velho/ 2>/dev/null; mv ~/.config/systemd/user/xdg-desktop-portal-wlr.service.d ~/velho/ 2>/dev/null
-systemctl --user daemon-reload; systemctl --user restart xdg-desktop-portal-wlr xdg-desktop-portal; killapps; w31ctl desktop 1; w31ctl win-minimize $(idof w31-progman); rm -f ~/spike/up_*
-cat ~/ff/user.js | grep -q permission.disabled || echo 'user_pref("media.navigator.permission.disabled", true);' >> ~/ff/user.js
-app http python3 -I ~/spike/srv.py; app foot foot sh -c "while :; do date +%N; sleep .1; done"; waitwin 1; w31ctl win-at $(idof 'foot.foot') 900 500 500 300; w31ctl desktop next
+systemctl --user daemon-reload; systemctl --user restart xdg-desktop-portal-wlr xdg-desktop-portal; killapps; w31ctl desktop 1; w31ctl win-minimize $(idof w31-progman); rm -f ~/up_*; fxperfil ~/ff
+echo 'user_pref("media.navigator.permission.disabled", true);' >> ~/ff/user.js
+app http python3 -I ~/w31/tests/srv.py; app foot foot sh -c "while :; do date +%N; sleep .1; done"; waitwin 1; w31ctl win-at $(idof 'foot.foot') 900 500 500 300; w31ctl desktop next
 app fx firefox --no-remote --profile ~/ff http://localhost:8000/share.html; waitwin 2
 app cr chromium-browser --no-first-run --hide-crash-restore-bubble --user-data-dir=$HOME/crprof --ozone-platform=wayland http://localhost:8000/share.html; waitwin 3; sleep 2
 w31ctl win-at $(idof firefox) 20 60 640 500; w31ctl win-at $(idof hrom) 700 60 640 500; sleep .5; w31ctl list'''))

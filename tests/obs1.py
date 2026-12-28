@@ -3,7 +3,14 @@ from lib import *
 from PIL import Image, ImageChops, ImageStat
 import base64
 sh('''killapps; systemctl --user restart xdg-desktop-portal-wlr xdg-desktop-portal; w31ctl desktop 1; w31ctl win-minimize $(idof w31-progman); systemctl --user -q is-active app-obs && systemctl --user kill -s KILL app-obs; rm -f ~/20*.mp4
-sed -i 's/"RestoreToken": "[^"]*"/"RestoreToken": ""/' ~/.config/obs-studio/basic/scenes/T.json
+O=~/.config/obs-studio; rm -rf $O; mkdir -p $O/basic/scenes $O/basic/profiles/T # um OBS novo, com uma cena so: a tela inteira
+printf '[General]\nFirstRun=true\n[Basic]\nProfile=T\nProfileDir=T\nSceneCollection=T\nSceneCollectionFile=T\n' | tee $O/user.ini > $O/global.ini
+printf '[General]\nName=T\n[Video]\nBaseCX=1600\nBaseCY=1000\nOutputCX=1600\nOutputCY=1000\n' > $O/basic/profiles/T/basic.ini
+cat > $O/basic/scenes/T.json <<'E'
+{"name":"T","current_scene":"S","current_program_scene":"S","scene_order":[{"name":"S"}],"sources":[
+{"id":"scene","versioned_id":"scene","name":"S","settings":{"id_counter":1,"items":[{"name":"Tela","id":1,"visible":true,"pos":{"x":0.0,"y":0.0},"scale":{"x":1.0,"y":1.0}}]}},
+{"id":"pipewire-screen-capture-source","versioned_id":"pipewire-screen-capture-source","name":"Tela","settings":{"ShowCursor":true}}]}
+E
 app rel foot sh -c "while :; do date +%N; sleep .03; done"; waitwin 1; w31ctl win-at $(idof foot) 60 560 600 380''')
 since = sh('date +%s').strip()
 for n in (1, 2):

@@ -18,7 +18,7 @@ fi
 E
 systemctl --user set-environment W31_POWER_SUPPLY=$HOME/bateria W31_FITS=$HOME/textos.log LANG=$(cat ~/w31-lingua 2>/dev/null || echo en_US.UTF-8) ASAN_OPTIONS=detect_leaks=0:abort_on_error=0:log_path=$HOME/asan UBSAN_OPTIONS=print_stacktrace=1:log_path=$HOME/ubsan
 mkdir -p ~/bateria; rm -rf ~/bateria/*; rm -f ~/w31-medir ~/bateria/.ms; [ $B = build ] && echo 700 > ~/bateria/.ms
- rm -f ~/textos.log ~/asan* ~/ubsan* ~/spike/wm.log $XDG_RUNTIME_DIR/w31.{sock,state,env,fifo}
+ rm -f ~/textos.log ~/asan* ~/ubsan* $XDG_RUNTIME_DIR/w31.{sock,state,env,fifo}
 systemctl --user stop win31-session.target w31-session.target 2>/dev/null
 sudo systemctl daemon-reload; sudo pkill -x river; sudo systemctl restart getty@tty1
 for i in $(seq 100); do [ -S $XDG_RUNTIME_DIR/w31.sock ] && w31ctl list >/dev/null 2>&1 && break; sleep .2; done
