@@ -38,7 +38,7 @@ click(cx, cy); key('down', 'ret'); check('escolher com o teclado continua valend
 b = bar(); below = (b[0], b[1] + b[3] + 4, b[0] + 100, b[1] + b[3] + 60); move(1500, 900); time.sleep(.2); bb = grab().crop(below).tobytes()
 def bmenu(): return grab().crop(below).tobytes() != bb
 click(b[0] + 20, b[1] + 10, 'right'); check('botao direito na barra abre o menu', bmenu())
-click(b[0] + 20, b[1] + 10); time.sleep(.3); check('clicar na barra fecha', not bmenu())
+click(b[0] + 20, b[1] + 10); check('clicar na barra fecha', until(lambda: not bmenu(), 3))
 sh('systemctl --user stop app-t 2>/dev/null; pkill -x ptyxis; pkill -x foot')
 # ---- caixa de controle: fecha com dois cliques, tambem tortos
 def foot():

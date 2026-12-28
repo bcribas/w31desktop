@@ -60,6 +60,6 @@ key('meta_l-c'); time.sleep(.6); bs = boxes(); check('em cascata: todas dentro d
 sh('systemctl --user stop app-m; pkill -x foot')
 # a janela de senha, num computador ocupado, so avisa que tem tamanho fixo bem depois de abrir: vai para o meio, a nao ser que alguem ja a tenha movido
 meio = lambda w: w and abs(w.x + w.w / 2 - 800) < 3 and abs(w.y + w.h / 2 - 500) < 3
-sh('app t python3 ~/w31/tests/late.py; waitwin 1'); a = named('tarde'); check('ao abrir, em cascata', a and not meio(a), a); check('vira de tamanho fixo mais tarde: vai para o meio', until(lambda: meio(named('tarde')), 4), named('tarde')); sh('systemctl --user stop app-t; sleep .4')
-sh('app t python3 ~/w31/tests/late.py; waitwin 1'); a = named('tarde'); drag(a.x + 150, a.y - 10, a.x + 350, a.y + 90); b = named('tarde'); time.sleep(2.2); c = named('tarde'); check('se alguem ja a moveu, fica onde esta', b.x > a.x + 100 and (c.x, c.y) == (b.x, b.y), (a, b, c)); sh('systemctl --user stop app-t')
+sh('app t python3 ~/w31/tests/late.py; waitwin 1'); a = until(lambda: named('tarde'), 5); check('ao abrir, em cascata', a and not meio(a), a); check('vira de tamanho fixo mais tarde: vai para o meio', until(lambda: meio(named('tarde')), 4), named('tarde')); sh('systemctl --user stop app-t; sleep .4')
+sh('app t python3 ~/w31/tests/late.py; waitwin 1'); a = until(lambda: named('tarde'), 5); drag(a.x + 150, a.y - 10, a.x + 350, a.y + 90); b = named('tarde'); time.sleep(2.2); c = named('tarde'); check('se alguem ja a moveu, fica onde esta', b.x > a.x + 100 and (c.x, c.y) == (b.x, b.y), (a, b, c)); sh('systemctl --user stop app-t')
 restore(); finish()

@@ -6,7 +6,7 @@ The rule of the project: **every change brings a test, which stays and runs on t
 
 | Layer | Where it runs | What it checks |
 |---|---|---|
-| No screen (`tests/unit`) | On your computer, in the VM and when building the RPM | Reading of files, including deliberately broken ones; Minefield rules; battery; savers; session scripts; whether icons, sounds, texts, shortcuts and documentation agree with each other |
+| No screen (`tests/unit`) | On your computer, in the VM and when building the RPM | Reading of files, including deliberately broken ones; Minefield rules; battery; savers; monitor settings; session scripts; whether icons, sounds, texts, shortcuts and documentation agree with each other |
 | With a screen (`tests/*.py`) | In virtual machines | The real desktop, used with keyboard and mouse, with everyday programs open |
 
 Nothing in the screen suites touches your computer: they build, install and restart the session inside the VMs, which only listen on
@@ -18,7 +18,7 @@ Nothing in the screen suites touches your computer: they build, install and rest
 vm/setup.sh                 # only once
 NOGL=1 vm/run.sh 0 1 2      # starts three VMs
 NOGL=1 tests/run.sh         # everything; or just some: tests/run.sh wm1 bar1
-vm/stop.sh                  # shuts them down
+vm/stop.sh                  # shuts all of them down; or just some: vm/stop.sh 0 1
 ```
 
 ## The tests without a screen

@@ -6,7 +6,7 @@ A regra do projeto: **toda mudança traz um teste, que fica e roda nas versões 
 
 | Camada | Onde roda | O que confere |
 |---|---|---|
-| Sem tela (`tests/unit`) | No computador, na VM e ao gerar o RPM | Leitura de arquivos, inclusive estragados de propósito; regras do Campo Minado; bateria; protetores; scripts da sessão; se ícones, sons, textos, atalhos e documentação combinam entre si |
+| Sem tela (`tests/unit`) | No computador, na VM e ao gerar o RPM | Leitura de arquivos, inclusive estragados de propósito; regras do Campo Minado; bateria; protetores; configuração dos monitores; scripts da sessão; se ícones, sons, textos, atalhos e documentação combinam entre si |
 | Com tela (`tests/*.py`) | Em máquinas virtuais | O desktop de verdade, usado com teclado e mouse, com os programas de todo dia abertos |
 
 Nada das suítes de tela mexe no seu computador: elas compilam, instalam e reiniciam a sessão dentro das VMs, que só escutam em `127.0.0.1`.
@@ -17,7 +17,7 @@ Nada das suítes de tela mexe no seu computador: elas compilam, instalam e reini
 vm/setup.sh                 # uma vez so
 NOGL=1 vm/run.sh 0 1 2      # liga tres VMs
 NOGL=1 tests/run.sh         # tudo; ou so algumas: tests/run.sh wm1 bar1
-vm/stop.sh                  # desliga
+vm/stop.sh                  # desliga todas; ou só algumas: vm/stop.sh 0 1
 ```
 
 ## Os testes sem tela
