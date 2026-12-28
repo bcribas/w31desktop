@@ -1,0 +1,47 @@
+#!/bin/bash
+# Bloqueio, descanso da tela e suspensao, em minutos, conforme ~/.config/w31/power.ini (Painel de Controle, Energia).
+# Rodar de novo troca o que estava valendo. "w31-idle --suspend ac|battery" e' chamado pelo swayidle.
+conf="${XDG_CONFIG_HOME:-$HOME/.config}/w31/power.ini"
+sconf="${XDG_CONFIG_HOME:-$HOME/.config}/w31/saver.ini" # protetor de tela (Painel de Controle, Area de Trabalho)
+dark="${XDG_RUNTIME_DIR:?}/w31-dark" # existe enquanto a tela esta apagada: ai o botao de ligar so a acende
+pid="${XDG_RUNTIME_DIR:?}/w31-idle.pid"
+on_battery() { # sem nenhuma fonte ligada e com alguma bateria
+	local s any=1
+	for s in "${W31_POWER_SUPPLY:-/sys/class/power_supply}"/*; do # a outra pasta e' dos testes
+		case $(cat "$s/type" 2>/dev/null) in
+			Mains|USB) [ "$(cat "$s/online" 2>/dev/null)" = 1 ] && return 1 ;;
+			Battery) [ "$(cat "$s/scope" 2>/dev/null)" = Device ] || any=0 ;;
+		esac
+	done
+	return $any
+}
+if [ "$1" = --suspend ]; then
+	if on_battery; then [ "$2" = battery ]; else [ "$2" = ac ]; fi && exec systemctl suspend
+	exit 0
+fi
+[ "$1" = --off ] && { : > "$dark"; exec wlopm --off '*'; }
+[ "$1" = --on ] && { w31-lock --wake; rm -f "$dark"; exit; }
+command -v swayidle >/dev/null || exit 0
+idle=$(( ${W31_IDLE:-900} / 60 ))
+declare -A v=([lock]=$idle [screen-off]=$((idle ? idle + 5 : 0)) [suspend-ac]=0 [suspend-battery]=0 [lock-on-suspend]=1)
+while IFS='=' read -r k x; do
+	k=${k//[[:space:]]/}; x=${x//[[:space:]]/}
+	[[ -n ${v[$k]} && $x =~ ^[0-9]{1,5}$ ]] && v[$k]=$((10#$x))
+done < <(cat "$conf" 2>/dev/null)
+saver=stars delay=5
+while IFS='=' read -r k x; do # so a secao [saver] tem estas chaves
+	k=${k//[[:space:]]/}; x=${x//[[:space:]]/}
+	[ "$k" = name ] && saver=$x
+	[[ $k = delay && $x =~ ^[0-9]{1,3}$ ]] && delay=$((10#$x))
+done < <(cat "$sconf" 2>/dev/null)
+rm -f "$dark"
+read -r old 2>/dev/null < "$pid" && [ "$(cat "/proc/$old/comm" 2>/dev/null)" = swayidle ] && kill "$old"
+a=(lock "w31-saver --lock || w31-lock")
+[ "${v[lock-on-suspend]}" != 0 ] && a+=(before-sleep "w31-saver --stop; w31-lock")
+[ "$saver" != none ] && [ "$delay" -gt 0 ] && a+=(timeout $((delay * ${W31_MINUTE:-60})) "w31-saver >/dev/null 2>&1 &" resume "w31-saver --stop")
+[ "${v[lock]}" -gt 0 ] && a+=(timeout $((v[lock] * ${W31_MINUTE:-60})) "w31-saver --lock || w31-lock") # com o protetor na tela, tranca por baixo dele
+[ "${v[screen-off]}" -gt 0 ] && command -v wlopm >/dev/null && a+=(timeout $((v[screen-off] * ${W31_MINUTE:-60})) "w31-idle --off" resume "w31-idle --on")
+[ "${v[suspend-ac]}" -gt 0 ] && a+=(timeout $((v[suspend-ac] * 60)) "w31-idle --suspend ac")
+[ "${v[suspend-battery]}" -gt 0 ] && a+=(timeout $((v[suspend-battery] * 60)) "w31-idle --suspend battery")
+echo $$ > "$pid"
+exec swayidle -w "${a[@]}"

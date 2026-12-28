@@ -1,0 +1,2 @@
+# Gestos do touchpad (tres dedos trocam de desktop): deixa quem esta usando o computador ler o touchpad, e so ele. Teclados e mouses ficam de fora.
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_TOUCHPAD}=="1", ENV{ID_INPUT_KEYBOARD}!="1", TAG+="uaccess"

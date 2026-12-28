@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Minefield
+Name[pt]=Campo Minado
+Name[pt_BR]=Campo Minado
+Comment=Find the mines without stepping on them
+Comment[pt]=Ache as minas sem pisar nelas
+Comment[pt_BR]=Ache as minas sem pisar nelas
+Exec=w31-mines
+Icon=w31-mines
+Categories=Game;LogicGame;
+Keywords=mines;minas;jogo;
+OnlyShowIn=w31;

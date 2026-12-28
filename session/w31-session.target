@@ -1,0 +1,6 @@
+[Unit]
+Description=Sessao w31
+BindsTo=graphical-session.target
+Wants=graphical-session-pre.target xdg-desktop-autostart.target w31-gpg.socket
+After=graphical-session-pre.target
+Before=xdg-desktop-autostart.target

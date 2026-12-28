@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Program Manager
+Name[pt_BR]=Gerenciador de Programas
+Comment=Program groups
+Exec=w31-progman
+Icon=w31-progman
+Categories=System;
+NoDisplay=true

@@ -1,0 +1,14 @@
+/* GTK 3 e GTK 4 passam por aqui (o tema chama-se Adwaita nos dois) e so uma das bases existe em cada um: o outro import falha com um aviso inofensivo */
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained{-dark}.css");
+@import url("resource:///org/gtk/libgtk/theme/Default/Default-{light}.css");
+@import url("classic.css");
+/* a moldura e' do window manager: some a barra de titulo padrao do GTK, a sombra e os botoes de janela */
+.titlebar.default-decoration, headerbar.default-decoration, .titlebar.default-decoration * { min-height: 0; min-width: 0; padding: 0; margin: 0; border: 0; font-size: 0; background: none; box-shadow: none; }
+.titlebar.default-decoration, headerbar.default-decoration { margin-top: -40px; } /* o GTK 3 ainda reserva a altura do titulo (Emacs) */
+decoration, decoration:backdrop { box-shadow: none; margin: 0; border: 0; border-radius: 0; }
+headerbar button.titlebutton { min-width: 0; min-height: 0; padding: 0; margin: 0; border: 0; box-shadow: none; background: none; -gtk-icon-source: none; opacity: 0; }
+windowcontrols, windowcontrols > button, windowcontrols > button > image { min-width: 0; min-height: 0; padding: 0; margin: 0; border: 0; box-shadow: none; background: none; opacity: 0; }
+window.csd, window.solid-csd { border-radius: 0; box-shadow: none; margin: 0; }
+scrollbar slider { min-width: 13px; min-height: 13px; }
+scrollbar.vertical slider { min-height: 30px; }
+scrollbar.horizontal slider { min-width: 30px; }

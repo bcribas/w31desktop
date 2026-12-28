@@ -1,0 +1,16 @@
+#!/bin/sh
+# Bloqueia a tela. Troque o programa criando ~/.config/w31/lock (executavel).
+if [ "$1" = --wake ]; then # religa os monitores, insistindo: uma falha aqui seria uma tela preta
+	for i in 1 2 3 4 5 6 7 8 9 10; do wlopm --on '*'; sleep .4; wlopm | grep -q ' off$' || exit 0; done
+	exit 1
+fi
+own="${XDG_CONFIG_HOME:-$HOME/.config}/w31/lock"
+[ -x "$own" ] && exec "$own"
+col() { # cor do esquema do Painel de Controle, ou o padrao
+	v=$(sed -nE "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*#?([0-9a-fA-F]{6})[[:space:]]*$/\\1/p" "${XDG_CONFIG_HOME:-$HOME/.config}/w31/colors.ini" 2>/dev/null | tail -1)
+	echo "${v:-$2}"
+}
+command -v swaylock >/dev/null && exec swaylock -f -c "$(col desktop 008080)" --font "Liberation Sans" --indicator-idle-visible --indicator-radius 60 \
+	--ring-color "$(col title 000080)" --inside-color "$(col button-face c0c0c0)" --line-color "$(col frame 000000)" \
+	--key-hl-color "$(col title-text ffffff)" --separator-color "$(col frame 000000)" --text-color "$(col button-text 000000)"
+exec notify-send -a W31 "swaylock" "Instale o pacote swaylock para bloquear a tela / Install swaylock to lock the screen"

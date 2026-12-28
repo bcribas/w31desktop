@@ -1,0 +1,17 @@
+# compilado
+/build*/
+__pycache__/
+*.pyc
+
+# gerado pelos testes e pelo empacotamento
+/tests/out/
+/packaging/out/
+
+# as maquinas virtuais (discos, chaves e logs): so os scripts entram. vm/setup.sh recria o resto
+/vm/*
+!/vm/*.sh
+!/vm/*.py
+
+# fontes de terceiros para estudo, e o prototipo descartado (ver HISTORY.md)
+/refs/
+/spike/

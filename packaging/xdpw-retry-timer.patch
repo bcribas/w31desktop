@@ -1,0 +1,16 @@
+xdpw 0.9.0 cai (use-after-free) ao encerrar um compartilhamento enquanto o
+temporizador "process_retry" esta armado: xdpw_screencast_instance_destroy()
+libera os temporizadores do cast, mas deixa cast->process_retry apontando para
+a memoria liberada, e pw_stream_disconnect() volta a usa-lo em
+pwr_disarm_process_retry().
+
+--- a/src/screencast/screencast.c
++++ b/src/screencast/screencast.c
+@@ -93,6 +93,7 @@
+ 			xdpw_destroy_timer(timer);
+ 		}
+ 	}
++	cast->process_retry = NULL; // freed above, pw_stream_disconnect() would free it again
+ 	struct xdpw_session *sess, *stmp;
+ 	wl_list_for_each_safe(sess, stmp, &cast->ctx->state->xdpw_sessions, link) {
+ 		if (sess->screencast_data.screencast_instance == cast) {

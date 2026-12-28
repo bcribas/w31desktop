@@ -1,0 +1,120 @@
+#!/bin/bash
+# Inicia a sessao: chamado pelo GDM (w31.desktop). Dentro do river, chama a si mesmo com "inner".
+conf="${XDG_CONFIG_HOME:-$HOME/.config}/w31"
+share="${W31_SHARE:-/usr/share/w31}"
+vars="WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE MOZ_ENABLE_WAYLAND MOZ_GTK_TITLEBAR_DECORATION
+	LANG LC_TIME LC_NUMERIC LC_MONETARY LC_MEASUREMENT LC_PAPER DE XCURSOR_SIZE XCURSOR_THEME G_RESOURCE_OVERLAYS QT_STYLE_OVERRIDE QT_WAYLAND_DISABLE_WINDOWDECORATION GTK_IM_MODULE"
+
+# O GDM chama a sessao direto, sem o shell de login; no GNOME quem conserta isso e' o gnome-session, aqui somos nos. Sem ele faltariam
+# ~/.local/bin no PATH (e os programas instalados la somem do Executar), e o que a pessoa define em ~/.bash_profile e /etc/profile.d.
+if [ "$1" != inner ] && [ -z "$W31_LOGIN" ]; then
+	export W31_LOGIN=1 # uma vez so, mesmo que o proprio ~/.bash_profile chame a sessao
+	me=$(realpath "$0")
+	case $SHELL in
+		*false|*nologin|'') ;;
+		*) [ -x "$SHELL" ] && grep -qxF -- "$SHELL" "${W31_SHELLS:-/etc/shells}" 2>/dev/null && [[ $me != *[^A-Za-z0-9/._+-]* ]] && exec -l "$SHELL" -c "exec $me" ;; # W31_SHELLS: dos testes
+	esac
+fi
+unset W31_LOGIN
+case :$PATH: in *":$HOME/.local/bin:"*) ;; *) export PATH=$PATH:$HOME/.local/bin ;; esac # zsh e outros so o poem no terminal; e a pasta pode nascer depois
+
+gs() { gsettings get "$@" 2>/dev/null | sed -E "s/^(uint32|int32) //; s/^'(.*)'$/\1/"; }
+from_gnome() { # aproveita o teclado, o mouse e o cursor ja ajustados no GNOME
+	command -v gsettings >/dev/null || return
+	local p=org.gnome.desktop.peripherals s v= l= x
+	s=$(gs org.gnome.desktop.input-sources sources | grep -oE "'xkb', '[^']+'" | sed -E "s/.*, '(.*)'/\1/")
+	for x in $s; do l+=",${x%%+*}"; [[ $x = *+* ]] && v+=",${x#*+}" || v+=","; done
+	if [ -n "$l" ]; then
+		export XKB_DEFAULT_LAYOUT=${l:1} XKB_DEFAULT_VARIANT=${v:1}
+		x=$(gs org.gnome.desktop.input-sources xkb-options | grep -oE "'[^']+'" | tr -d "'" | paste -sd,)
+		[ -n "$x" ] && export XKB_DEFAULT_OPTIONS=$x
+	fi
+	x=$(gs org.gnome.desktop.interface cursor-size); [ -n "$x" ] && export XCURSOR_SIZE=$x
+	x=$(gs org.gnome.desktop.interface cursor-theme); [ -n "$x" ] && export XCURSOR_THEME=$x
+	x=$(gs $p.keyboard repeat-interval); [ "$(gs $p.keyboard repeat)" = false ] && x=0
+	W31_INPUT="repeat-delay=$(gs $p.keyboard delay);repeat-rate=$((x > 0 ? 1000 / x : 0))"
+	W31_INPUT+=";mouse-speed=$(gs $p.mouse speed);mouse-accel=$(gs $p.mouse accel-profile);mouse-natural-scroll=$(gs $p.mouse natural-scroll)"
+	W31_INPUT+=";touchpad-tap=$(gs $p.touchpad tap-to-click);touchpad-speed=$(gs $p.touchpad speed);touchpad-natural-scroll=$(gs $p.touchpad natural-scroll)"
+	export W31_INPUT
+}
+
+if [ "$1" != inner ]; then
+	export XDG_CURRENT_DESKTOP=w31:wlroots XDG_SESSION_DESKTOP=w31 XDG_SESSION_TYPE=wayland
+	export MOZ_ENABLE_WAYLAND=1 MOZ_GTK_TITLEBAR_DECORATION=none GTK_CSD=0 QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+	# acentos e tecla compor: sem isto o GTK 4 (Ptyxis, Editor de Texto...) espera por um IBus que so existe no GNOME
+	[ "${GTK_IM_MODULE:-ibus}" = ibus ] && export GTK_IM_MODULE=gtk-im-context-simple
+	# xdg-open: que o GIO escolha o programa, como no Gerenciador de Arquivos. Sozinho ele erra o tipo de .tar.gz, .mp3, .ics...
+	export DE=gnome3
+	m=${conf%/w31}/w31-mimeapps.list # ate a versao 0.1.0-5 havia espacos em volta do =, e o xdg-open ignorava a escolha
+	grep -qsE '^[^][#=]+( =|= )' "$m" && sed -i -E 's/^([^][#=]*[^][#= ]) *= */\1=/' "$m"
+	if [ -z "$SSH_AUTH_SOCK" ]; then # o agente de chaves SSH do sistema: o systemd do usuario sabe dele, quem entra pelo GDM nao
+		k=$(systemctl --user show-environment 2>/dev/null | sed -n 's/^SSH_AUTH_SOCK=//p')
+		[ -S "$k" ] && export SSH_AUTH_SOCK=$k
+	fi
+	while IFS='=' read -r k v; do # teclado do sistema (localectl); o do GNOME, se houver, vem depois
+		case $k in
+			XKBLAYOUT) export XKB_DEFAULT_LAYOUT=${v//\"/} ;;
+			XKBVARIANT) export XKB_DEFAULT_VARIANT=${v//\"/} ;;
+			XKBOPTIONS) export XKB_DEFAULT_OPTIONS=${v//\"/} ;;
+		esac
+	done < <(cat /etc/vconsole.conf 2>/dev/null)
+	from_gnome
+	W31_THEME=1; W31_IDLE=900
+	while IFS='=' read -r k v; do # idioma e formatos escolhidos no Painel de Controle
+		k=${k//[[:space:]]/}; v=${v//[[:space:]]/}
+		[[ $k =~ ^(LANG|LC_[A-Z]+)$ && $v =~ ^[A-Za-z0-9_.@-]+$ ]] && { export "$k=$v"; [ "$k" = LANG ] && unset LC_ALL LANGUAGE; }
+	done < <(cat "$conf/session.ini" 2>/dev/null)
+	[ -r "$conf/env" ] && { set -a; . "$conf/env"; set +a; } # a ultima palavra e' do usuario
+	if [ "$W31_THEME" != 0 ]; then # cinza classico so nesta sessao: nada muda na configuracao do GNOME
+		t=/org/gtk/libgtk/theme
+		th=$(w31-theme 2>/dev/null) || th=$share/theme
+		export G_RESOURCE_OVERLAYS="$t/Adwaita=$th/gtk3:$t/Default=$th/gtk4:$t/Adwaita-empty=$th/adw" QT_STYLE_OVERRIDE=${QT_STYLE_OVERRIDE:-Windows}
+	fi
+	export W31_IDLE W31_SESSION_PID=$$
+	river -c "$(realpath "$0") inner" "${W31_RIVER_ARGS[@]}" &
+	river=$!
+	trap 'kill $river 2>/dev/null' TERM HUP INT
+	while kill -0 $river 2>/dev/null; do wait $river; r=$?; done
+	# a limpeza fica aqui fora: o river mata os filhos ao sair. Sem ela o tema vazaria para a proxima sessao do GNOME.
+	systemctl --user stop w31-session.target graphical-session.target 2>/dev/null
+	systemctl --user unset-environment $vars 2>/dev/null
+	exit "${r:-0}"
+fi
+
+comp=$PPID # o river desta sessao. Se ele cair, nada aqui pode continuar tentando: acabaria se ligando a sessao seguinte, que usa o mesmo WAYLAND_DISPLAY
+alive() { [ "$(cat /proc/$comp/comm 2>/dev/null)" = river ]; }
+
+systemctl --user import-environment $vars 2>/dev/null
+command -v dbus-update-activation-environment >/dev/null && dbus-update-activation-environment $vars 2>/dev/null
+systemctl --user reset-failed 2>/dev/null
+systemctl --user --no-block start w31-session.target
+
+[ -x "$conf/autostart" ] && "$conf/autostart" &
+
+# Program Manager: volta sozinho se cair; --startup (grupo Iniciar) so na primeira vez
+( w31-progman --session --startup || while sleep 1; alive; do w31-progman --session && break; done ) &
+
+# Barra: atalhos, bandeja, notificacoes, relogio
+( while ! w31-bar; do sleep 1; alive || break; done ) &
+
+# Janelinha de senha de administrador (o primeiro agente do polkit que existir)
+for a in /usr/libexec/polkit-mate-authentication-agent-1 /usr/libexec/xfce-polkit /usr/libexec/lxqt-policykit-agent /usr/bin/lxqt-policykit-agent; do
+	[ -x $a ] && { $a & break; }
+done
+
+# Bloqueio, descanso do monitor e suspensao: ~/.config/w31/power.ini, ou W31_IDLE (segundos; 0 desliga) em ~/.config/w31/env
+w31-idle &
+
+w31-sound start & # Painel de Controle, Som
+
+# O WM pode cair ou reiniciar sem derrubar as janelas; desiste se cair rapido demais varias vezes.
+wm=$(command -v w31-wm || echo "$(dirname "$(realpath "$0")")/w31-wm")
+fast=0
+while alive; do
+	t=$SECONDS
+	"$wm" && break
+	if [ $((SECONDS - t)) -lt 5 ]; then fast=$((fast + 1)); else fast=0; fi
+	[ $fast -ge 5 ] && { echo "w31-session: o window manager caiu 5 vezes seguidas" >&2; break; }
+	sleep .3
+done
+pkill -x -P "$W31_SESSION_PID" river # sem window manager nao ha sessao: volta para o login

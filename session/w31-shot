@@ -1,0 +1,27 @@
+#!/bin/bash
+# Foto da tela, ou de um pedaco (--area, escolhido com o mouse): vai para Imagens e para a area de transferencia.
+# O som e o clarao so vem depois que o arquivo esta pronto: quem viu piscar tem a foto (e o clarao nao sai nela).
+t() { case ${LC_ALL:-${LC_MESSAGES:-$LANG}} in pt*) echo "$2" ;; *) echo "$1" ;; esac; }
+fail() { # $1: o motivo
+	w31-sound exclamation &
+	command -v notify-send >/dev/null && notify-send -a W31 "$(t 'The screenshot was not saved' 'A foto da tela não foi salva')" "$1"
+	exit 1
+}
+command -v grim >/dev/null || fail "$(t 'Install the package grim.' 'Instale o pacote grim.')"
+a=() r=
+if [ "$1" = --area ]; then
+	command -v slurp >/dev/null || fail "$(t 'Install the package slurp.' 'Instale o pacote slurp.')"
+	r=$(slurp 2>/dev/null) || exit 0 # desistiu (Esc)
+	[[ $r =~ ^-?[0-9]+,-?[0-9]+\ [0-9]+x[0-9]+$ ]] || exit 0
+	a=(-g "$r")
+fi
+dir=$(xdg-user-dir PICTURES 2>/dev/null); [ -n "$dir" ] || dir=$HOME
+mkdir -p "$dir" 2>/dev/null
+b=$dir/$(date +%F-%H%M%S) f=$b.png n=2
+until (set -C; : > "$f") 2>/dev/null; do [ -e "$f" ] || fail "$f"; f=$b-$((n++)).png; done # reserva o nome: duas no mesmo segundo nao se apagam
+if ! e=$(grim "${a[@]}" "$f" 2>&1) || [ ! -s "$f" ]; then rm -f "$f"; fail "${e:-$f}"; fi
+command -v wl-copy >/dev/null && wl-copy --type image/png < "$f" >/dev/null 2>&1 # ele continua no ar, guardando a copia: nao pode segurar a saida de quem chamou
+w31-sound shot &
+# "x,y LxA" do slurp vira "x y L A"
+r=${r//,/ }; w31ctl flash ${r//x/ } >/dev/null
+wait

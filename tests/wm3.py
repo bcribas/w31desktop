@@ -1,0 +1,18 @@
+# Dialogos, tela cheia, notificacoes (layer-shell), arrastar pela barra do proprio app, X11.
+from lib import *
+sh('killapps; w31ctl desktop 1; w31ctl win-minimize $(idof w31-progman); rm -rf ~/ff; mkdir -p ~/ff && cat > ~/ff/user.js <<E\nuser_pref("browser.aboutwelcome.enabled",false);user_pref("browser.startup.homepage_override.mstone","ignore");user_pref("datareporting.policy.dataSubmissionEnabled",false);user_pref("browser.tabs.inTitlebar",1);user_pref("termsofuse.bypassNotification",true);user_pref("trailhead.firstrun.didSeeAboutWelcome",true);user_pref("sidebar.revamp",false);user_pref("toolkit.startup.max_resumed_crashes",-1);\nE\napp fx firefox --profile ~/ff about:blank; app em emacs -Q; waitwin 2; sleep 2')
+f = st().wins; print(f)
+ff = next(w for w in f if 'irefox' in w.app); em = next(w for w in f if 'macs' in w.app)
+sh(f'w31ctl win-at {ff.id} 100 100 1000 700; w31ctl win-focus {ff.id}; sleep .4')
+drag(100 + 600, 100 + 20, 100 + 700, 100 + 100); n = next(w for w in st().wins if w.id == ff.id)
+check('Firefox: arrastar pela barra de abas move', abs(n.x - 200) < 30 and abs(n.y - 180) < 30, n)
+key('f11'); s = wait(lambda s: 'F' in s.focus.fl); time.sleep(.7); check('Firefox: F11 tela cheia', (s.focus.w, s.focus.h) == (1600, 1000), s); shot('telacheia')
+key('f11'); s = wait(lambda s: 'F' not in s.focus.fl); time.sleep(.5); s = st(); check('volta da tela cheia', (s.focus.x, s.focus.y, s.focus.w) == (n.x, n.y, n.w), (n, s))
+sh('app mako mako; sleep .4; notify-send "Telegram" "Mensagem nova"; sleep .4'); shot('notificacao'); check('notificacao nao rouba o foco', st().focus.id == ff.id, st())
+key('ctrl-o'); s = wait(lambda s: any('portal' in w.app and w.w for w in s.wins), 5); time.sleep(.3); s = st(); shot('dialogo-ff'); print(s)
+d = s.focus; p = next(w for w in s.wins if w.id == ff.id)
+check('dialogo abre ativo', d.id != ff.id, s)
+if 'd' in d.fl: check('dialogo centrado no pai', abs(d.x + d.w / 2 - p.x - p.w / 2) < 6, (d, p))
+key('esc'); s = wait(lambda s: not any('portal' in w.app for w in s.wins)); check('fechar o dialogo devolve o foco ao pai', s.focus.id == ff.id, s)
+sh('app xt xterm; waitwin 4; sleep .3'); shot('x11'); s = st(); check('janela X11 ativa', s.focus.app == 'XTerm', s)
+finish()

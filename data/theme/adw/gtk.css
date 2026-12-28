@@ -1,0 +1,36 @@
+/* libadwaita: a folha dela continua valendo; isto so muda as cores e o relevo.
+   Todas as cores aparecem aqui, tambem as dos textos: quem prefere o modo escuro no GNOME recebe da libadwaita textos brancos, que sobre o nosso branco sumiriam. */
+@import url("classic.css");
+@define-color window_bg_color {button-face}; @define-color window_fg_color {button-text}; @define-color view_bg_color {window}; @define-color view_fg_color {window-text}; @define-color headerbar_bg_color {button-face};
+@define-color headerbar_fg_color {button-text}; @define-color headerbar_border_color {frame}; @define-color headerbar_backdrop_color {button-face}; @define-color headerbar_shade_color {frame}; @define-color headerbar_darker_shade_color {frame};
+@define-color sidebar_bg_color {button-face}; @define-color sidebar_fg_color {button-text}; @define-color sidebar_backdrop_color {button-face}; @define-color sidebar_border_color {button-shadow}; @define-color sidebar_shade_color {button-shadow};
+@define-color secondary_sidebar_bg_color {button-face}; @define-color secondary_sidebar_fg_color {button-text}; @define-color secondary_sidebar_backdrop_color {button-face}; @define-color secondary_sidebar_border_color {button-shadow}; @define-color secondary_sidebar_shade_color {button-shadow};
+@define-color card_bg_color {window}; @define-color card_fg_color {window-text}; @define-color card_shade_color {button-shadow}; @define-color dialog_bg_color {button-face}; @define-color dialog_fg_color {button-text};
+@define-color popover_bg_color {menu}; @define-color popover_fg_color {menu-text}; @define-color popover_shade_color {button-shadow}; @define-color thumbnail_bg_color {window}; @define-color thumbnail_fg_color {window-text};
+@define-color shade_color rgb(0 0 0 / 25%); @define-color scrollbar_outline_color {button-light}; @define-color accent_bg_color {highlight}; @define-color accent_fg_color {highlight-text}; @define-color accent_color {strong};
+@define-color destructive_bg_color #a00000; @define-color destructive_fg_color #ffffff; @define-color destructive_color {bad}; @define-color success_bg_color #006000; @define-color success_fg_color #ffffff;
+@define-color success_color {good}; @define-color warning_bg_color #c0c000; @define-color warning_fg_color #000000; @define-color warning_color {warn}; @define-color error_bg_color #a00000;
+@define-color error_fg_color #ffffff; @define-color error_color {bad};
+:root {
+	--window-bg-color: {button-face}; --window-fg-color: {button-text}; --view-bg-color: {window}; --view-fg-color: {window-text}; --headerbar-bg-color: {button-face}; --headerbar-fg-color: {button-text};
+	--headerbar-border-color: {frame}; --headerbar-backdrop-color: {button-face}; --headerbar-shade-color: {frame}; --headerbar-darker-shade-color: {frame}; --sidebar-bg-color: {button-face}; --sidebar-fg-color: {button-text};
+	--sidebar-backdrop-color: {button-face}; --sidebar-border-color: {button-shadow}; --sidebar-shade-color: {button-shadow}; --secondary-sidebar-bg-color: {button-face}; --secondary-sidebar-fg-color: {button-text}; --secondary-sidebar-backdrop-color: {button-face};
+	--secondary-sidebar-border-color: {button-shadow}; --secondary-sidebar-shade-color: {button-shadow}; --card-bg-color: {window}; --card-fg-color: {window-text}; --card-shade-color: {button-shadow}; --dialog-bg-color: {button-face};
+	--dialog-fg-color: {button-text}; --popover-bg-color: {menu}; --popover-fg-color: {menu-text}; --popover-shade-color: {button-shadow}; --thumbnail-bg-color: {window}; --thumbnail-fg-color: {window-text};
+	--shade-color: rgb(0 0 0 / 25%); --scrollbar-outline-color: {button-light}; --accent-bg-color: {highlight}; --accent-fg-color: {highlight-text}; --accent-color: {strong}; --destructive-bg-color: #a00000;
+	--destructive-fg-color: #ffffff; --destructive-color: {bad}; --success-bg-color: #006000; --success-fg-color: #ffffff; --success-color: {good}; --warning-bg-color: #c0c000;
+	--warning-fg-color: #000000; --warning-color: {warn}; --error-bg-color: #a00000; --error-fg-color: #ffffff; --error-color: {bad};
+	--active-toggle-bg-color: {window}; --active-toggle-fg-color: {window-text}; --overview-bg-color: {workspace-face}; --overview-fg-color: {button-text}; --standalone-color-oklab: {oklab} a b;
+	--window-radius: 0px; --border-color: {button-shadow}; }
+window.csd, window.solid-csd { border-radius: 0; box-shadow: none; margin: 0; }
+windowcontrols, windowcontrols > button, windowcontrols > button > image { min-width: 0; min-height: 0; padding: 0; margin: 0; border: 0; box-shadow: none; background: none; -gtk-icon-size: 0; opacity: 0; }
+toolbarview > .top-bar, toolbarview > .bottom-bar { background: {button-face}; }
+tabbar .box, tabbar > revealer > box { background: {button-face}; box-shadow: none; }
+tabbox > tab { border-radius: 0; }
+/* dialogos dentro da janela (Sobre, Preferencias): um quadro do Windows 3.1, com o seu botao de fechar */
+floating-sheet > sheet, bottom-sheet > sheet { border-radius: 0; border: 1px solid {frame}; outline: none; box-shadow: inset 0 0 0 3px {button-face}, 0 0 0 1px {button-light}; }
+dialog windowcontrols, dialog windowcontrols > button, dialog windowcontrols > button > image { opacity: 1; -gtk-icon-size: 16px; }
+dialog windowcontrols > button { min-width: 22px; min-height: 22px; margin: 4px; border: 1px solid {frame}; background: {button-face}; color: {button-text}; box-shadow: inset 1px 1px 0 0 {button-light}, inset -1px -1px 0 0 {button-shadow}; }
+list.boxed-list, list.content, list.boxed-list-separate > row, .card, button.card, list.boxed-list > row:first-child, list.boxed-list > row:last-child { border-radius: 0; }
+list.boxed-list, list.content, list.boxed-list-separate > row, .card { box-shadow: 0 0 0 1px {frame}; }
+.navigation-sidebar > row, toast, banner > revealer > widget { border-radius: 0; }

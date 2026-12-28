@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=W31
+Comment=Desktop classico com recursos modernos
+Exec=w31-session
+Type=Application
+DesktopNames=w31;wlroots

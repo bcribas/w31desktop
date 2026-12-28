@@ -1,0 +1,16 @@
+# Senhas do gpg lembradas ate o fim da sessao (o padrao do gpg-agent e' esquecer em 10 minutos). So nesta sessao: ~/.gnupg nao muda, nem o GNOME.
+[Unit]
+Description=GnuPG passphrase cache for the w31 session
+ConditionPathExists=/usr/bin/gpg-agent
+Conflicts=gpg-agent.socket gpg-agent.service
+After=gpg-agent.socket gpg-agent.service
+PartOf=w31-session.target
+
+[Socket]
+# um agente que ja estivesse no ar continuaria com os prazos dele
+ExecStartPre=-/usr/bin/gpgconf --kill gpg-agent
+ListenStream=%t/gnupg/S.gpg-agent
+FileDescriptorName=std
+SocketMode=0600
+DirectoryMode=0700
+RemoveOnStop=yes

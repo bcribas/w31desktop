@@ -1,0 +1,29 @@
+#!/bin/bash
+# Toca o som de um evento: w31-sound start|exit|notify|asterisk|question|exclamation|stop|...
+# ou um arquivo: w31-sound --file caminho-ou-nome. O que toca em cada evento: ~/.config/w31/sounds.ini (Painel de Controle, Som).
+conf="${XDG_CONFIG_HOME:-$HOME/.config}/w31/sounds.ini"
+share="${W31_SHARE:-/usr/share/w31}"
+get() { # arquivo secao chave
+	[ -r "$1" ] && awk -v s="$2" -v k="$3" '
+		/^[ \t]*[#;]/ { next }
+		/^[ \t]*\[/ { sub(/^[ \t]*\[/, ""); sub(/\].*/, ""); sec = $0; next }
+		{ i = index($0, "="); if (!i || sec != s) next; a = substr($0, 1, i - 1); v = substr($0, i + 1); gsub(/^[ \t]+|[ \t]+$/, "", a); gsub(/^[ \t]+|[ \t\r]+$/, "", v); if (a == k) r = v }
+		END { print r }' "$1"
+}
+play() {
+	if command -v pw-play >/dev/null; then timeout 30 pw-play "$1" 2>/dev/null && return; fi
+	if command -v paplay >/dev/null; then timeout 30 paplay "$1" 2>/dev/null && return; fi
+	command -v aplay >/dev/null && timeout 30 aplay -q "$1" 2>/dev/null
+}
+if [ "$1" = --file ]; then f=$2
+else
+	ev=$1
+	[ "$(get "$conf" "" enabled)" = 0 ] && exit 0
+	f=$(get "$conf" events "$ev"); [ -n "$f" ] || f=$(get "$share/sounds.ini" events "$ev")
+	exec 9> "${XDG_RUNTIME_DIR:-/tmp}/w31-sound.lock"; flock -n 9 || exit 0 # um de cada vez: uma rajada de avisos nao vira barulho
+	if [ "$ev" = start ]; then # no comeco da sessao, o servidor de som ainda pode estar subindo
+		for i in $(seq 20); do wpctl get-volume @DEFAULT_AUDIO_SINK@ >/dev/null 2>&1 && break; sleep .25; done
+	fi
+fi
+case $f in ""|none) exit 0 ;; /*) ;; *) f=$share/sounds/$f ;; esac
+[ -r "$f" ] && play "$f"

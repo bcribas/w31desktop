@@ -1,0 +1,63 @@
+/* Cinza classico por cima do Adwaita. Regras comuns a GTK 3, GTK 4 e libadwaita. */
+@define-color theme_bg_color {button-face}; @define-color theme_fg_color {button-text}; @define-color theme_base_color {window}; @define-color theme_text_color {window-text};
+@define-color theme_selected_bg_color {highlight}; @define-color theme_selected_fg_color {highlight-text}; @define-color borders {frame};
+@define-color theme_unfocused_bg_color {button-face}; @define-color theme_unfocused_fg_color {button-text}; @define-color theme_unfocused_base_color {window}; @define-color theme_unfocused_selected_bg_color {highlight};
+
+window.background, dialog.background, .background.csd { background-color: {button-face}; color: {button-text}; }
+headerbar, .titlebar:not(.default-decoration) { min-height: 32px; padding: 0 4px; background: {button-face}; color: {button-text}; border: 0; border-bottom: 1px solid {frame}; border-radius: 0; box-shadow: none; text-shadow: none; }
+headerbar:backdrop { background: {button-face}; color: {button-text}; }
+
+button, headerbar button, .linked > button, .linked > button:first-child, .linked > button:last-child, .linked:not(.vertical) > button, spinbutton button, button.text-button, button.image-button {
+	background: {button-face}; color: {button-text}; border: 1px solid {frame}; border-radius: 0; text-shadow: none; -gtk-icon-shadow: none; outline-offset: -4px; transition: none;
+	box-shadow: inset 1px 1px 0 0 {button-light}, inset -1px -1px 0 0 {button-shadow}, inset -2px -2px 0 0 {button-shadow}; }
+button:hover, headerbar button:hover { background: {button-face}; }
+button:active, button:checked, headerbar button:active, headerbar button:checked, .linked > button:checked { background: {button-face}; color: {button-text}; box-shadow: inset 1px 1px 0 0 {button-shadow}; }
+button:disabled, headerbar button:disabled { background: {button-face}; color: {gray-text}; }
+button.suggested-action, button.default { background: {button-face}; color: {button-text}; font-weight: bold; }
+button.destructive-action { background: {button-face}; color: #800000; }
+button.flat, headerbar button.flat, button.toggle.flat, toolbar button, modelbutton, .path-bar button, tabbar button, notebook > header button { background: none; border-color: transparent; box-shadow: none; }
+button.flat:hover, toolbar button:hover, headerbar button.flat:hover { background: {button-face}; border-color: {button-shadow}; box-shadow: inset 1px 1px 0 0 {button-light}; }
+
+entry, spinbutton, searchbar entry, headerbar entry, textview text { border-radius: 0; background-color: {window}; color: {window-text}; box-shadow: none; }
+entry, spinbutton { border: 1px solid {frame}; outline: none; }
+entry:focus, entry:focus-within, spinbutton:focus, spinbutton:focus-within { border-color: {frame}; box-shadow: none; outline: none; }
+entry:disabled, spinbutton:disabled { background: {button-face}; color: {gray-text}; border-color: {button-shadow}; }
+toolbar, .toolbar, .inline-toolbar, searchbar > revealer > box, actionbar > revealer > box { background: {button-face}; color: {button-text}; }
+textview text selection, entry selection, label selection, *:selected { background-color: {highlight}; color: {highlight-text}; }
+row:selected, treeview.view:selected, iconview:selected, listview > row:selected, columnview row:selected { background-color: {highlight}; color: {highlight-text}; border-radius: 0; }
+
+menu, .menu, .context-menu, popover > contents, popover.menu > contents, popover.background { background: {menu}; color: {menu-text}; border: 1px solid {frame}; border-radius: 0; box-shadow: none; padding: 1px; }
+menuitem, popover modelbutton, popover.menu modelbutton { border-radius: 0; min-height: 18px; padding: 1px 10px; transition: none; }
+menuitem:hover, menuitem:selected, modelbutton:hover, modelbutton:selected, popover modelbutton:hover, popover.menu modelbutton:hover, popover.menu modelbutton:selected { background: {highlight}; color: {highlight-text}; }
+menubar { background: {menu}; color: {menu-text}; border-bottom: 1px solid {frame}; padding: 0; box-shadow: none; }
+menubar > item, menubar > menuitem { border-radius: 0; padding: 1px 8px; min-height: 18px; }
+menubar > item:hover, menubar > item:selected, menubar > menuitem:hover { background: {highlight}; color: {highlight-text}; box-shadow: none; }
+
+check, radio { min-width: 11px; min-height: 11px; padding: 0; background: {window}; color: {window-text}; border: 1px solid {frame}; box-shadow: none; -gtk-icon-shadow: none; }
+check { border-radius: 0; }
+check:checked, radio:checked, check:indeterminate { background: {window}; color: {window-text}; }
+switch { border-radius: 0; background: {button-shadow}; border: 1px solid {frame}; box-shadow: none; }
+switch:checked { background: {highlight}; }
+switch > slider { border-radius: 0; background: {button-face}; border: 1px solid {frame}; box-shadow: inset 1px 1px 0 0 {button-light}, inset -1px -1px 0 0 {button-shadow}; }
+progressbar > trough, progressbar trough, scale > trough, scale trough { border-radius: 0; background: {window}; border: 1px solid {frame}; box-shadow: none; }
+progressbar progress, scale highlight { border-radius: 0; background: {highlight}; border: 0; box-shadow: none; }
+scale slider { border-radius: 0; background: {button-face}; border: 1px solid {frame}; box-shadow: inset 1px 1px 0 0 {button-light}, inset -1px -1px 0 0 {button-shadow}; }
+
+scrollbar { background: {scrollbar}; border: 0; border-left: 1px solid {frame}; border-radius: 0; }
+scrollbar.horizontal { border-left: 0; border-top: 1px solid {frame}; }
+scrollbar slider, scrollbar.overlay-indicator:not(.hovering) slider, scrollbar.overlay-indicator.hovering slider {
+	border-radius: 0; background: {button-face}; border: 1px solid {frame}; margin: 0; opacity: 1; box-shadow: inset 1px 1px 0 0 {button-light}, inset -1px -1px 0 0 {button-shadow}, inset -2px -2px 0 0 {button-shadow}; }
+scrollbar slider:hover, scrollbar slider:active { background: {button-face}; }
+
+notebook > header { background: {button-face}; border-color: {frame}; box-shadow: none; }
+notebook > header tab { border-radius: 0; box-shadow: none; background: {button-face}; color: {button-text}; border: 1px solid {button-shadow}; }
+notebook > header tab:checked { background: {window}; border-color: {frame}; }
+notebook > header.top > tabs > tab:checked, notebook > header.bottom > tabs > tab:checked, notebook > header.left > tabs > tab:checked, notebook > header.right > tabs > tab:checked,
+notebook > header.top > tabs > tab:hover, notebook > header.bottom > tabs > tab:hover, notebook > header.left > tabs > tab:hover, notebook > header.right > tabs > tab:hover { box-shadow: none; }
+levelbar > trough, levelbar trough { background: {window}; border: 1px solid {frame}; border-radius: 0; }
+levelbar block.filled, levelbar trough block.filled { background: {highlight}; border-color: {highlight}; border-radius: 0; }
+scale slider:disabled, switch:disabled, switch:disabled > slider { background: {button-face}; border-color: {button-shadow}; }
+check:disabled, radio:disabled, check:indeterminate:disabled, radio:indeterminate:disabled { background: {button-face}; color: {gray-text}; border-color: {button-shadow}; }
+radio:indeterminate { background: {window}; color: {window-text}; border-color: {frame}; }
+frame > border, .frame, scrolledwindow.frame, list.boxed-list, .card { border-radius: 0; border-color: {frame}; box-shadow: none; }
+tooltip, tooltip.background, .tooltip { background: #ffffc0; color: #000000; border: 1px solid {frame}; border-radius: 0; box-shadow: none; }

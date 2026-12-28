@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=File Manager
+Name[pt]=Gerenciador de Arquivos
+Name[pt_BR]=Gerenciador de Arquivos
+Comment=Browse, copy and organize files
+Comment[pt]=Ver, copiar e organizar arquivos
+Comment[pt_BR]=Ver, copiar e organizar arquivos
+Exec=w31-fileman %U
+Icon=w31-fileman
+Categories=System;FileManager;
+MimeType=inode/directory;
+Keywords=files;folders;arquivos;pastas;
+OnlyShowIn=w31;

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Control Panel
+Name[pt]=Painel de Controle
+Name[pt_BR]=Painel de Controle
+Comment=Colors, shortcuts, printers, network and the other settings of this desktop
+Comment[pt]=Cores, atalhos, impressoras, rede e os outros ajustes deste desktop
+Comment[pt_BR]=Cores, atalhos, impressoras, rede e os outros ajustes deste desktop
+Exec=w31-control
+Icon=w31-control
+Categories=Settings;
+Keywords=settings;preferences;config;colors;shortcuts;ajustes;atalhos;cores;rede;
+OnlyShowIn=w31;
