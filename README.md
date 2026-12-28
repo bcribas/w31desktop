@@ -1,22 +1,35 @@
 # w31
 
-Um desktop para Linux com a cara e os modos do Windows 3.11 / NT 3.51 — e o encanamento de hoje.
+**English** · [Português](README.pt-BR.md)
 
-São nove programas pequenos em C sobre o compositor [river](https://codeberg.org/river/river) (sem modificá-lo):
+A Linux desktop that looks and behaves like Windows 3.11 / NT 3.51 — with today's plumbing.
 
-| Programa | O que faz |
+> **This is a vibe-coded project.** The author says what they want, decides and uses it; the code, the tests and the documentation are
+> written by an AI, Claude (Claude Code). What keeps the quality up is the automated tests: every change brings its own, and all of them
+> run on every version. How it went, step by step, is in the [history](HISTORY.md).
+
+![Program Manager, File Manager, Control Panel and the floating bar](docs/img/w31-en.png)
+
+It is nine small C programs on top of the [river](https://codeberg.org/river/river) compositor, which is used unmodified:
+
+| Program | What it does |
 |---|---|
-| `w31-wm` | Janelas: moldura, menu de controle, ícones minimizados no fundo, Lista de Tarefas, Alt+Tab, desktops, visão geral |
-| `w31-progman` | O Gerenciador de Programas: grupos, itens, arrastar, Propriedades, Executar, grupo Iniciar |
-| `w31-fileman` | O Gerenciador de Arquivos: árvore e pasta lado a lado, unidades, miniaturas, rede, lixeira, busca, compactados |
-| `w31-control` | O Painel de Controle: cores, ponteiro, atalhos, impressoras, rede e o resto |
-| `w31-bar` | A barrinha móvel: atalhos, desktop atual, avisos, bandeja, volume, rede, bateria, relógio; e a janela "O que você quer fazer?" do botão de ligar |
-| `w31-share` | A janela "o que compartilhar?" quando o navegador ou o OBS pede a tela |
-| `w31-saver` | Os protetores de tela |
-| `w31-mines` | O Campo Minado |
-| `w31ctl` | Comanda o window manager pela linha de comando |
+| `w31-wm` | Windows: frames, control menu, minimized icons on the background, Task List, Alt+Tab, desktops, overview |
+| `w31-progman` | Program Manager: groups, items, drag and drop, Properties, Run, StartUp group |
+| `w31-fileman` | File Manager: tree and folder side by side, drives, thumbnails, network, trash, search, archives |
+| `w31-control` | Control Panel: colors, pointer, shortcuts, printers, network and the rest |
+| `w31-bar` | The floating bar: launchers, current desktop, notifications, tray, volume, network, battery, clock; and the "What do you want to do?" window of the power button |
+| `w31-share` | The window that asks what to share when a browser or OBS wants the screen |
+| `w31-saver` | The screen savers |
+| `w31-mines` | Minefield |
+| `w31ctl` | Drives the window manager from the command line |
 
-## Instalar (Fedora 45)
+The interface is in English or Portuguese, following the language of the session.
+
+More: [running the tests](docs/testing.md) · [history of the project](HISTORY.md) ·
+[the original proposal, with the alternatives compared](docs/proposal.md)
+
+## Install (Fedora 45)
 
 ```sh
 sudo dnf install rpm-build gcc meson 'pkgconfig(wayland-client)' 'pkgconfig(wayland-protocols)' 'pkgconfig(cairo)' \
@@ -27,210 +40,234 @@ packaging/build-rpm.sh
 sudo dnf install --no-gpgchecks packaging/out/w31-0*.rpm
 ```
 
-Saia da sessão e escolha **W31** na engrenagem da tela de login. O GNOME continua lá, intacto: a sessão
-lê o teclado, o mouse e o cursor que você ajustou nele, mas não muda nada da configuração dele.
+If you already have the test VMs, the package can be built inside one of them, with nothing of the above installed on your
+computer: `packaging/build-in-vm.sh`.
 
-**xdg-desktop-portal-wlr 0.9.0** tem um defeito que o derruba, às vezes, ao encerrar um compartilhamento.
-`packaging/build-xdpw.sh` recompila o pacote do Fedora com a correção (`packaging/xdpw-retry-timer.patch`).
+Log out and pick **W31** from the gear on the login screen. GNOME stays there, untouched: the session reads the keyboard, mouse
+and cursor settings you made in it, but changes nothing in its configuration.
 
-## Teclas
+**xdg-desktop-portal-wlr 0.9.0** has a bug that sometimes crashes it when a screen share ends.
+`packaging/build-xdpw.sh` rebuilds the Fedora package with the fix (`packaging/xdpw-retry-timer.patch`).
+
+## Keys
 
 | | |
 |---|---|
-| Super (sozinha) | Visão geral de todos os desktops |
-| Super+1…9, 0, -, = | Vai para o desktop 1 a 12 (com Shift, leva a janela junto) |
-| Super+PgUp/PgDn, Ctrl+Alt+←/→ | Desktop anterior/seguinte (com Shift, leva a janela junto) |
-| Super+` | Volta ao último desktop |
-| Super+N, Super+Shift+N | Abre um desktop novo logo depois deste; leva a janela para um novo, sozinha. Os seguintes andam uma casa |
-| Super+←/→, Super+↑/↓ | Encosta a janela na metade da tela; maximiza/restaura. Em seguida, a partir da metade: ↑/↓ passa para o quarto de cima/de baixo |
-| Super+Ctrl+↑/↓ | Metade de cima, metade de baixo |
-| Super+Ctrl+U, I, J, K | Quartos: em cima à esquerda, em cima à direita, embaixo à esquerda, embaixo à direita |
-| Super+Ctrl+=, -, 0 | Aumenta, diminui e volta ao original o tamanho de toda a interface |
-| Super+T, Super+C | Mostra lado a lado tudo o que não está minimizado (Gerenciador de Programas também); em cascata |
-| Super+V, Super+H | Em colunas, em linhas |
-| Super+M | A janela ativa grande à esquerda, as outras empilhadas à direita |
-| Super+Z | Desfaz o último arranjo |
-| Super+Shift+setas | Leva a janela para o outro monitor |
-| Super+arrastar | Move a janela (botão direito: redimensiona) |
-| Alt+Tab, Super+Tab | Troca de janela (deste desktop / de todos) |
-| Ctrl+Esc | Lista de Tarefas |
-| Super+P / Super+Espaço | Gerenciador de Programas / Executar |
-| Super+E, Super+I | Gerenciador de Arquivos, Painel de Controle |
+| Super (alone) | Overview of all desktops |
+| Super+1…9, 0, -, = | Go to desktop 1 to 12 (with Shift, take the window along) |
+| Super+PgUp/PgDn, Ctrl+Alt+←/→ | Previous/next desktop (with Shift, take the window along) |
+| Super+` | Back to the last desktop |
+| Super+N, Super+Shift+N | Open a new desktop right after this one; move the window to a new one, by itself. The following ones shift by one |
+| Super+←/→, Super+↑/↓ | Snap the window to half of the screen; maximize/restore. Then, from a half: ↑/↓ goes to the upper/lower quarter |
+| Super+Ctrl+↑/↓ | Upper half, lower half |
+| Super+Ctrl+U, I, J, K | Quarters: top left, top right, bottom left, bottom right |
+| Super+Ctrl+=, -, 0 | Make the whole interface larger, smaller, original size |
+| Super+T, Super+C | Tile everything that is not minimized (Program Manager too); cascade |
+| Super+V, Super+H | In columns, in rows |
+| Super+M | The active window large on the left, the others stacked on the right |
+| Super+Z | Undo the last arrangement |
+| Super+Shift+arrows | Move the window to the other monitor |
+| Super+drag | Move the window (right button: resize) |
+| Alt+Tab, Super+Tab | Switch windows (this desktop / all of them) |
+| Ctrl+Esc | Task List |
+| Super+P / Super+Space | Program Manager / Run |
+| Super+E, Super+I | File Manager, Control Panel |
 | Super+Enter | Terminal |
-| Alt+Espaço | Menu de controle da janela |
-| Alt+F4 | Fecha |
-| Super+L | Bloqueia a tela |
-| Super+D, Super+Shift+D | Mostra o fundo; restaura todas as minimizadas |
-| Super+F11 | Tela cheia |
-| Super+Shift+Espaço | Próximo layout de teclado |
-| Print, Shift+Print | Foto da tela (ou de um pedaço) em Imagens e na área de transferência, com um som e um clarão |
-| Teclas de volume e de brilho | Mudam de 5 em 5% e mostram uma barra com a porcentagem; o volume também toca um som curto |
-| Super+Shift+R | Relê a configuração sem fechar nada |
+| Alt+Space | Window control menu |
+| Alt+F4 | Close |
+| Super+L | Lock the screen |
+| Super+D, Super+Shift+D | Show the background; restore everything that is minimized |
+| Super+F11 | Full screen |
+| Super+Shift+Space | Next keyboard layout |
+| Print, Shift+Print | Screenshot (or part of the screen) to Pictures and to the clipboard, with a sound and a flash |
+| Volume and brightness keys | Change by 5% and show a percentage bar; volume also plays a short sound |
+| Super+Shift+R | Reread the configuration without closing anything |
 
-Para mudar: Painel de Controle › Atalhos. Dá para trocar, desligar e criar atalhos para qualquer programa.
+To change them: Control Panel › Shortcuts. You can replace, disable and create shortcuts for any program.
 
 ## Desktops
 
-São criados conforme o uso: há sempre um vazio no fim, e os que ficam vazios somem. Para pôr algo **no meio** sem rearranjar o
-resto: Super+N abre um vazio logo depois do atual (o que se abrir ali fica ali), e Super+Shift+N leva a janela ativa para um
-só dela. Também dá pelo menu da janela (Mandar para o Desktop › Novo), pelo botão direito no número do desktop na barra, e, na
-tela com todos os desktops, soltando a janela no vão entre dois. Para uma posição qualquer: `w31ctl desktop insert 2`.
+They are created as you go: there is always an empty one at the end, and the ones left empty go away. To put something **in the
+middle** without rearranging the rest: Super+N opens an empty one right after the current one (whatever you open there stays
+there), and Super+Shift+N moves the active window to one of its own. The window menu does it too (Send to Desktop › New), as does
+right-clicking the desktop number on the bar and, on the screen with all desktops, dropping the window in the gap between two.
+For any position: `w31ctl desktop insert 2`.
 
 ## Touchpad
 
-Com três dedos (ou quatro): para a direita vai ao desktop da esquerda, para a esquerda ao da direita, acompanhando os
-dedos; para cima abre a tela com todos os desktops; para baixo volta. Desliga-se em Painel de Controle › Mouse › Touchpad.
+With three fingers (or four): right goes to the desktop on the left, left to the one on the right, following your fingers; up
+opens the screen with all desktops; down goes back. Turn it off in Control Panel › Mouse › Touchpad.
 
-O River só conta esses gestos à janela que está debaixo do ponteiro; por isso o window manager lê o touchpad por conta
-própria. A regra `70-w31-touchpad.rules` dá esse acesso a quem está sentado ao computador, só ao touchpad: teclados e
-mouses continuam fechados.
+River only reports these gestures to the window under the pointer, so the window manager reads the touchpad by itself. The
+`70-w31-touchpad.rules` rule grants that access to whoever is sitting at the computer, and to the touchpad only: keyboards and mice
+remain closed.
 
-## Tamanho e animações
+## Size and animations
 
-Painel de Controle › Fontes tem o tamanho da interface (de 100% a 400%, até onde as janelas cabem no monitor) e a suavização
-das letras; o menu Opções do Gerenciador de Programas também aumenta e diminui. Vale na hora, sem fechar nada. Na primeira
-vez o tamanho é escolhido pela densidade da tela.
+Control Panel › Fonts has the size of the interface (from 100% to 400%, as far as the windows fit the monitor) and font smoothing;
+the Options menu of Program Manager also makes it larger and smaller. It applies at once, without closing anything. The first time,
+the size is chosen from the density of the screen.
 
-As animações (nenhuma, rápidas, normais, lentas) estão em Área de Trabalho: a troca de desktop, a tela de desktops, maximizar e
-encostar, e a janela que encolhe até virar o ícone ao minimizar e volta crescendo a partir dele. O foco muda no primeiro
-instante; a animação não atrasa o teclado.
+Animations (none, fast, normal, slow) are under Desktop: switching desktops, the screen with all desktops, maximizing and snapping,
+and the window that shrinks into its icon when minimized and grows back from it. Focus changes on the first instant; the animation
+does not delay the keyboard.
 
-O tamanho da barra é à parte: botão direito nela › Mudar o Tamanho da Barra.
+The size of the bar is separate: right-click it › Change Bar Size.
 
-## Painel de Controle
+## Control Panel
 
-No grupo Principal, ou Super+I. Cores (esquemas prontos e paleta), Fontes, Área de Trabalho (padrão e papel de
-parede), Mouse (velocidade, touchpad, cores e tamanho do ponteiro), Teclado, Atalhos, Impressoras, Rede (Wi‑Fi,
-endereços, VPN, ponto de acesso), Bluetooth, Som (o que toca em cada evento), Volume, Ícones, Monitores (arrastar, resolução, escala, luz noturna), Energia, Data e
-Hora, Internacional, Programas Padrão, Notificações e Sistema. Cada item também abre direto: `w31-control network`.
+In the Main group, or Super+I. Color (ready-made schemes and a palette), Fonts, Desktop (pattern and wallpaper), Mouse (speed,
+touchpad, pointer colors and size), Keyboard, Shortcuts, Printers, Network (Wi‑Fi, addresses, VPN, hotspot), Bluetooth, Sound (what
+plays on each event), Volume, Icons, Displays (drag, resolution, scale, night light), Power, Date/Time, International, Default
+Programs, Notifications and System. Each item also opens directly: `w31-control network`.
 
-Aparência, teclas, monitores, idioma e programas padrão valem **só nesta sessão**. Rede, impressoras, Bluetooth, som,
-fuso e nome do computador são do sistema, e portanto aparecem também no GNOME.
+Appearance, keys, displays, language and default programs apply to **this session only**. Network, printers, Bluetooth, sound, time
+zone and computer name belong to the system, so they show up in GNOME too.
 
-**Tampa do laptop** (Energia): suspender, bloquear ou só apagar a tela, na tomada e na bateria. O padrão é suspender e voltar
-pedindo a senha. Com outro monitor em uso, fechar a tampa só apaga a tela embutida e as janelas vão para o outro. Quem
-suspende é o systemd; a sessão só assume a tampa quando a escolha é outra, e se ela falhar volta a valer a suspensão. Se a
-tela embutida não se chamar `eDP-…`, diga o nome em `~/.config/w31/env`: `W31_PANEL=…`.
+**Laptop lid** (Power): suspend, lock or just turn the screen off, on AC and on battery. By default it suspends and asks for the
+password on the way back. With another monitor in use, closing the lid only turns off the built-in screen, and its windows move to
+the other one. systemd does the suspending; the session only takes over the lid when you choose something else, and if it fails,
+suspending is back in force. If the built-in screen is not called `eDP-…`, say so in `~/.config/w31/env`: `W31_PANEL=…`.
 
-**Botão de ligar** (Energia): por padrão, pergunta: suspender, reiniciar, desligar, bloquear ou encerrar a sessão. Antes de
-desligar ou reiniciar, espera os programas fecharem, porque algum pode ter o que salvar. Com a tela apagada, o botão só a
-acende; com a tela trancada, suspende. Se a barra não estiver no ar, vale o comportamento do sistema.
+**Power button** (Power): by default it asks: suspend, restart, shut down, lock or exit the session. Before shutting down or
+restarting it waits for the programs to close, since one of them may have something to save. With the screen off, the button only
+turns it on; with the screen locked, it suspends. If the bar is not running, the system's behavior applies.
 
-**Bateria**: aparece na barra se o computador tiver uma, com avisos em 20, 10 e 5%.
+**Battery**: shown on the bar if the computer has one, with warnings at 20, 10 and 5%.
 
-**Protetor de tela** (Área de Trabalho): campo de estrelas, letreiro, linhas coloridas ou tela preta; com senha, a tela já
-fica trancada por baixo do desenho. De fábrica, estrelas depois de 5 minutos, sem senha.
+**Screen saver** (Desktop): starfield, marquee, colored lines or blank screen; with a password, the screen is already locked
+underneath the drawing. Out of the box: stars after 5 minutes, no password.
 
-**Vídeos e apresentações**: quem pede para a tela não apagar é atendido (Firefox, Chrome, VLC, mpv, programas em Flatpak,
-`systemd-inhibit --what=idle`): nem protetor, nem bloqueio, nem suspensão por tempo, até o vídeo parar. Com a tela trancada à mão,
-ela apaga do mesmo jeito.
+**Videos and presentations**: programs that ask to keep the screen on are heard (Firefox, Chrome, VLC, mpv, Flatpak programs,
+`systemd-inhibit --what=idle`): no saver, no lock, no idle suspend until the video stops. If you locked the screen yourself, it
+turns off all the same.
 
-**Notificações**: a lista do envelope se limpa sozinha. Um aviso sai dela quando é clicado ou fechado, quando o próprio programa o
-retira, quando você vai até a janela do programa, ou depois de uma hora (de 10 minutos a "até eu limpar"); o tempo longe do
-computador não conta.
+**Notifications**: the list behind the envelope clears itself. A notification leaves it when it is clicked or closed, when the
+program withdraws it, when you go to the program's window, or after one hour (from 10 minutes to "Until I clear it"); time away
+from the computer does not count.
 
-**Programas Padrão**: a escolha vale para o Gerenciador de Arquivos, para o `xdg-open` e para o que abre arquivos por eles.
-Trocar o programa de Texto troca também o de código-fonte que estava com o anterior. Fica em `~/.config/w31-mimeapps.list`;
-o GNOME continua com as escolhas dele.
+**Default Programs**: the choice applies to File Manager, to `xdg-open` and to whatever opens files through them. Changing the
+Text program also changes the one for source code, if that was the same. It is kept in `~/.config/w31-mimeapps.list`; GNOME keeps
+its own choices.
 
-**Senhas do gpg e do ssh**: digitadas uma vez, valem até o fim da sessão. Quem define prazos em `~/.gnupg/gpg-agent.conf`
-(`default-cache-ttl`, `max-cache-ttl`) fica com os seus. Para esquecer antes: `gpgconf --reload gpg-agent`.
+**gpg and ssh passphrases**: typed once, they last until the end of the session. If you set limits in `~/.gnupg/gpg-agent.conf`
+(`default-cache-ttl`, `max-cache-ttl`), yours are kept. To forget them earlier: `gpgconf --reload gpg-agent`.
 
-**Acentos e compose** nos programas GTK 4 dependem de `GTK_IM_MODULE=gtk-im-context-simple`, que a sessão define. Quem usa
-fcitx ou ibus põe o seu em `~/.config/w31/env`.
+**Accents and compose** in GTK 4 programs depend on `GTK_IM_MODULE=gtk-im-context-simple`, which the session sets. If you use fcitx
+or ibus, put yours in `~/.config/w31/env`.
 
-## Terminal: o foot com cara de MS-DOS
+## Terminal: foot dressed as MS-DOS
 
-O terminal de fábrica é o Ptyxis. Para algo mais no clima, `docs/foot.ini` é uma configuração pronta do foot: 80×25, letras de
-bitmap (Terminus), as 16 cores do VGA, cursor de traço, e um tema claro como o do Bloco de Notas em Ctrl+Shift+F10. É só uma
-recomendação; não vem no pacote.
+The default terminal is Ptyxis. For something closer to the mood, `docs/foot.ini` is a ready-made configuration for foot: 80×25,
+bitmap letters (Terminus), the 16 VGA colors, an underline cursor, and a light theme like Notepad's on Ctrl+Shift+F10. It is only a
+recommendation and is not in the package.
 
 ```sh
 sudo dnf install foot terminus-fonts
 mkdir -p ~/.config/foot && cp docs/foot.ini ~/.config/foot/
 ```
 
-Depois, Painel de Controle › Programas Padrão › Terminal › Foot: passa a valer no Super+Enter, no Gerenciador de Arquivos e para
-os programas que rodam em terminal.
+Then Control Panel › Default Programs › Terminal › Foot: it now applies to Super+Enter, to File Manager and to programs that run
+in a terminal.
 
-## Consumo de energia
+## Power consumption
 
-Parado, o ambiente não acorda o processador: não há relógio interno, animação nem leitura periódica, só a virada do minuto na
-barra e uma conferida na bateria a cada dois minutos (as mudanças chegam por aviso do UPower). O que está minimizado, noutro
-desktop, atrás de uma janela maximizada ou com a tela apagada não é desenhado.
+When idle, the desktop does not wake the processor: no internal clock, animation or polling, just the minute change on the bar and a
+look at the battery every two minutes (changes are announced by UPower). Whatever is minimized, on another desktop, behind a
+maximized window or on a screen that is off is not drawn.
 
-Medido numa máquina virtual, em milissegundos de processador por segundo (10 = 1% de um núcleo) e vezes por segundo que acorda:
+Measured in a virtual machine, in milliseconds of processor per second (10 = 1% of a core) and wakeups per second:
 
-| Situação | w31 (tudo que é nosso) | river | quadros/s |
+| Situation | w31 (everything that is ours) | river | frames/s |
 |---|---|---|---|
-| Parado, com ou sem programas abertos | 0,03 · 0,3 | 0,03 · 0,8 | 0 |
-| Digitando num terminal | 0,1 · 0,4 | 8 · 124 | 5 |
-| Dedo andando no touchpad | 4,7 · 49 (0 com os gestos desligados) | 4 · 48 | 0 |
-| Arrastando uma janela | 2 · 34 | 300 · 605 | 26 |
-| Terminal rolando sem parar, à vista | 0 | 260 · 810 | 36 |
-| O mesmo, minimizado, coberto ou noutro desktop | 0 | 0 a 3 | 0 |
-| Tela de desktops aberta, tudo parado | 0 | 0 | 0 |
-| Um aviso na tela, painéis abertos | 0 a 2 | 0 a 7 | 0 a 1 |
-| Protetor de tela, na tomada / na bateria | 24 a 36 | 140 a 540 | 30 a 60 / 15 a 30 |
-| Protetor "tela preta", tela apagada | 0 | 0 | 0 |
+| Idle, with or without programs open | 0.03 · 0.3 | 0.03 · 0.8 | 0 |
+| Typing in a terminal | 0.1 · 0.4 | 8 · 124 | 5 |
+| Finger moving on the touchpad | 4.7 · 49 (0 with gestures off) | 4 · 48 | 0 |
+| Dragging a window | 2 · 34 | 300 · 605 | 26 |
+| Terminal scrolling non-stop, in view | 0 | 260 · 810 | 36 |
+| The same, minimized, covered or on another desktop | 0 | 0 to 3 | 0 |
+| Screen with all desktops open, nothing moving | 0 | 0 | 0 |
+| A notification on screen, dialogs open | 0 to 2 | 0 to 7 | 0 to 1 |
+| Screen saver, on AC / on battery | 24 to 36 | 140 to 540 | 30 to 60 / 15 to 30 |
+| "Blank screen" saver, screen off | 0 | 0 | 0 |
 
-O river, ali, desenha sem placa de vídeo; num computador de verdade gasta bem menos que isso. Na mesma máquina, parado, o
-`gnome-shell` acorda de 5 a 7 vezes por segundo e gasta de 0,7 a 2,6 ms.
+River draws without a graphics card there; on a real computer it uses much less than that. On the same machine, idle, `gnome-shell`
+wakes up 5 to 7 times per second and uses 0.7 to 2.6 ms.
 
-O que gasta de verdade é a tela acesa. Na bateria: tela preta em vez de desenho no protetor, apagar a tela mais cedo e
-escolher um tempo em **Suspender na bateria** (Energia; de fábrica, nunca).
+What really costs power is a lit screen. On battery: a blank screen instead of a drawing as the saver, turning the screen off
+sooner, and choosing a time to suspend on battery (Power; out of the box, never).
 
-O agente de senha do MATE e o portal GTK (seletor de arquivos dos navegadores), depois do primeiro uso, acordam duas vezes por
-segundo (0,05 ms): vem da biblioteca de imagens do Fedora (glycin), não daqui.
+The MATE password agent and the GTK portal (the file chooser of the browsers), after their first use, wake up twice per second
+(0.05 ms): that comes from Fedora's image library (glycin), not from here.
 
-`tests/consumo.py` refaz a tabela; `tests/power1.py` falha se alguma parte voltar a gastar à toa.
+`tests/consumo.py` redoes the table; `tests/power1.py` fails if any part goes back to wasting power.
 
-## Os ícones e sons originais
+## The original icons and sounds
 
-O pacote não traz nada da Microsoft. Quem tem uma cópia do Windows 3.1, 3.11 ou NT 3.51 pode usar os dela: Painel de Controle ›
-Ícones (ou Som) › **Trazer do Windows 3.1**, e apontar a pasta `WINDOWS`, os disquetes de instalação, as imagens deles (`.img`)
-ou um `.zip`, `.7z` ou `.iso` com isso. Os arquivos são copiados para `~/.local/share/w31/win31`, lidos como dados e nunca
-executados. Dali em diante cada ícone pode ser trocado à mão, inclusive o de qualquer programa, em Propriedades › Mudar.
+The package ships nothing from Microsoft. If you own a copy of Windows 3.1, 3.11 or NT 3.51 you can use what is in it: Control
+Panel › Icons (or Sound) › **Bring from Windows 3.1**, and point to the `WINDOWS` folder, the installation floppies, images of them
+(`.img`), or a `.zip`, `.7z` or `.iso` with that. The files are copied to `~/.local/share/w31/win31`, read as data and never executed.
+From then on each icon can be changed by hand, including that of any program, in Properties › Change Icon.
 
-## Gerenciador de Arquivos
+## File Manager
 
-No grupo Principal, ou Super+E. As janelas, a árvore, as unidades e as teclas (F7 move, F8 copia, Tab troca de lado) são
-as de 1992. O resto é de hoje: miniaturas, lixeira com restaurar e desfazer, voltar e avançar, busca por nome e conteúdo, renomear
-em lote, zip/tar/7z, unidades de rede (`\\servidor\pasta`, sftp, ftp, WebDAV), favoritos, recentes, pen drives e
-arrastar entre programas. Os favoritos são os mesmos do Nautilus (`~/.config/gtk-3.0/bookmarks`), e o "mostrar na
-pasta" do navegador abre aqui.
+In the Main group, or Super+E. The windows, the tree, the drives and the keys (F7 moves, F8 copies, Tab switches sides) are those of
+1992. The rest is from today: thumbnails, trash with restore and undo, back and forward, search by name and content, batch rename,
+zip/tar/7z, network drives (`\\server\folder`, sftp, ftp, WebDAV), bookmarks, recent files, USB drives and dragging between
+programs. Bookmarks are shared with Nautilus (`~/.config/gtk-3.0/bookmarks`), and the browser's "show in folder" opens here.
 
-## Configurar
+## Configuration
 
-Tudo em `~/.config/w31/` (o Painel de Controle escreve quase tudo):
+Everything is in `~/.config/w31/` (Control Panel writes almost all of it):
 
-- `wm.ini` — cores, papel de parede, `zoom`, `smooth-fonts`, `animation`, atalhos, menu do fundo, `[input]`
-- `colors.ini`, `schemes.ini`, `pointer.ini` — cores em uso, esquemas salvos, cores do ponteiro
-- `displays.ini`, `night.ini`, `power.ini`, `session.ini` — monitores, luz noturna, bloqueio e suspensão, idioma
-- `saver.ini`, `sounds.ini`, `icons.ini`, `mines.ini` — protetor de tela, sons, ícones trocados, recordes do Campo Minado
-- `bar.ini` — atalhos da barra (ou botão direito nela › Personalizar), formato do relógio, notificações
-- `fileman.ini` — visões, janelas abertas e servidores do Gerenciador de Arquivos
-- `../w31-mimeapps.list` — programas padrão desta sessão
-- `progman.ini` — os grupos (o próprio Gerenciador de Programas escreve)
-- `env` — variáveis da sessão (as do seu `~/.bash_profile` também valem): `W31_THEME=0` desliga o cinza nos apps, `W31_IDLE=900` são os segundos até bloquear, se `power.ini` não disser outra coisa (0 desliga), `XKB_DEFAULT_LAYOUT=…`
-- `autostart` — executável chamado ao entrar
-- `lock` — executável que substitui o swaylock
+- `wm.ini` — colors, wallpaper, `zoom`, `smooth-fonts`, `animation`, shortcuts, background menu, `[input]`
+- `colors.ini`, `schemes.ini`, `pointer.ini` — colors in use, saved schemes, pointer colors
+- `displays.ini`, `night.ini`, `power.ini`, `session.ini` — displays, night light, lock and suspend, language
+- `saver.ini`, `sounds.ini`, `icons.ini`, `mines.ini` — screen saver, sounds, replaced icons, Minefield best times
+- `bar.ini` — launchers on the bar (or right-click it › Customize), clock format, notifications
+- `fileman.ini` — views, open windows and servers of File Manager
+- `../w31-mimeapps.list` — default programs of this session
+- `progman.ini` — the groups (written by Program Manager itself)
+- `env` — session variables (those of your `~/.bash_profile` count too): `W31_THEME=0` turns off the gray in applications, `W31_IDLE=900` is the number of seconds until locking, unless `power.ini` says otherwise (0 disables it), `XKB_DEFAULT_LAYOUT=…`
+- `autostart` — an executable called on login
+- `lock` — an executable that replaces swaylock
 
-## Limites conhecidos
+## Known limits
 
-- Aplicativos GTK 4/libadwaita e GTK 3 ficam cinza com relevo, mas continuam sendo eles mesmos. Telegram e OBS usam os próprios temas.
-- Ao abrir programas GTK por um terminal aparecem linhas "Mapped file … as a resource overlay": é o tema, e é inofensivo.
+- GTK 4/libadwaita and GTK 3 applications turn gray and beveled, but they are still themselves. Telegram and OBS use their own themes.
+- Opening GTK programs from a terminal prints "Mapped file … as a resource overlay" lines: that is the theme, and it is harmless.
 
-## Testes
+## Where things are
 
-Toda mudança vem com teste. `meson test -C build` roda os que não precisam de tela (leitura dos arquivos antigos e das miniaturas, inclusive
-estragados de propósito; regras do Campo Minado; bateria; protetores; scripts da sessão; se ícones, sons, textos e programas
-combinam entre si), e gerar o RPM também os roda: se um falhar, não sai pacote.
+| Folder | What is in it |
+|---|---|
+| `src/wm` | The window manager: windows, desktops, overview, animations, gestures, shortcuts and the `w31ctl` socket |
+| `src/progman`, `src/fileman`, `src/control` | Program Manager, File Manager, Control Panel (one file per subject) |
+| `src/bar` | The bar and what it serves: notifications, tray, battery, volume and brightness, lid, night light, keep-the-screen-on requests |
+| `src/saver`, `src/mines`, `src/share` | Screen savers, Minefield, the sharing window |
+| `src/common` | The shared library: drawing, menus, dialogs, inner windows (MDI), icons, reading of Windows 3.1 files |
+| `session/` | The session scripts: startup, lock, theme for GTK and Qt programs, sounds, screenshot |
+| `data/`, `tools/` | Icons, sounds, themes and factory defaults; the programs that generate the icons and the sounds |
+| `protocol/` | The river and wlroots Wayland protocols |
+| `packaging/` | The RPM and the xdg-desktop-portal-wlr fix |
+| `tests/`, `vm/` | The suites and the virtual machines they run in |
 
-`vm/` sobe máquinas virtuais descartáveis e `tests/run.sh` compila, instala e usa o desktop nelas com
-teclado e mouse de verdade, repartindo as suítes entre as VMs ligadas. Durante os testes cada diálogo confere a si mesmo
-(`W31_FITS`): texto que não cabe, controle fora da janela ou letra de Alt repetida é falha, em inglês e em português.
+Code comments are in Portuguese. Each interface text is written in both languages in the same place: `_("Open", "Abrir")`.
 
-Não é afiliado à Microsoft nem usa arte dela: todos os ícones e desenhos foram refeitos.
+## Tests
 
-GPL-3.0-or-later. Os protocolos em `protocol/` têm as licenças indicadas em cada arquivo.
+Every change comes with a test. `meson test -C build` runs the ones that need no screen, and building the RPM runs them too: if one
+fails, there is no package. The others use the real desktop, with keyboard and mouse, in disposable virtual machines:
+
+```sh
+vm/setup.sh                 # once: downloads Fedora and prepares the VM disk
+NOGL=1 vm/run.sh 0 1 2      # starts three
+NOGL=1 tests/run.sh         # builds, installs and runs everything
+vm/stop.sh
+```
+
+The walkthrough, what each suite covers and how to write a new one are in [docs/testing.md](docs/testing.md).
+
+Not affiliated with Microsoft and uses none of its art: every icon and drawing was redone.
+
+GPL-3.0-or-later. The protocols in `protocol/` carry the licenses stated in each file.

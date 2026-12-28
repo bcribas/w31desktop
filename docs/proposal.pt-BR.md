@@ -1,6 +1,8 @@
 # Desktop estilo Windows 3.11 / NT 3.51 no Linux: proposta
 
-Data: 2026-12-22. **Aprovada e implementada**; como usar está no [README](../README.md). Este texto fica como registro
+[English](proposal.md) · **Português**
+
+Data: 2026-12-22. **Aprovada e implementada**; como usar está no [README](../README.pt-BR.md). Este texto fica como registro
 do porquê das escolhas.
 
 Mudou desde a proposta: a área de status virou a barrinha móvel (ideia do usuário, como a do Office); o título duplo do
@@ -76,6 +78,7 @@ Hardware real, mais de um monitor, escala fracionária, notificações, bloqueio
 
 ## Pastas
 
-- `docs/`: este texto e imagens. `refs/`: fontes de terceiros para estudo.
-- `spike/`: protótipo descartável (`wm/w31wm.c`) e scripts de teste.
+- `docs/`: este texto e imagens (as de `docs/img/1` a `6` são do protótipo).
 - `vm/`: VM Fedora 45 (`run.sh` liga, `ssh.sh` entra, `inp.py` simula mouse e teclado).
+- O protótipo descartável e as fontes de terceiros usadas para estudo ficaram fora do repositório; a lista está no
+  [histórico](../HISTORY.pt-BR.md).

@@ -58,8 +58,24 @@ got = re.findall(r'"([a-z-]+)"', re.search(r'scol_key\[S_COUNT\]\s*=\s*\{(.*?)\}
 check('a sessao se apresenta como w31', re.search(r'XDG_CURRENT_DESKTOP=w31(:|\s)', rd('session/w31-session')))
 check('a moldura e do window manager', 'river_window_v1_use_ssd(' in src['src/wm/window.c'])
 check('Categories=Game cai no grupo Jogos', re.search(r'HAS\("Game"\)\) return _\("Games", "Jogos"\)', src['src/progman/progman.c']))
+# a documentacao nas duas linguas: as mesmas secoes, tabelas, comandos e teclas, e nenhum link para o que nao existe
+pares = [p for p in (('README', ''), ('HISTORY', ''), ('testing', 'docs/'), ('proposal', 'docs/')) if os.path.exists(f'{R}/{p[1]}{p[0]}.md')]
+def forma(t): # o que tem de ser igual, seja qual for a lingua
+    cod = re.findall(r'^```.*?^```', t, re.M | re.S); fora = re.sub(r'^```.*?^```', '', t, flags=re.M | re.S)
+    return {'secoes': re.findall(r'^#+', fora, re.M), 'linhas de tabela': len(re.findall(r'^\|', fora, re.M)), 'itens': len(re.findall(r'^- ', fora, re.M)),
+            'comandos': [re.sub(r'\s+#.*|NOVO|NEW|ANTIGO|OLD|(?<=tests/tela.py )\w+', '', l).rstrip() for c in cod if c.startswith('```sh') for l in c.splitlines()],
+            'arquivos': sorted(set(re.findall(r'`(~?[\w./-]+\.(?:sh|py|ini|c|h|spec|patch|list|rules|qcow2)|~/[\w./-]+|[A-Z][A-Z0-9_]+=\S*?)`', fora)))}
+for n, d in pares:
+    en, pt = rd(f'{d}{n}.md'), rd(f'{d}{n}.pt-BR.md'); a, b = forma(en), forma(pt); dif = {k: (a[k], b[k]) if not isinstance(a[k], list) else [x for x in a[k] + b[k] if a[k].count(x) != b[k].count(x)] for k in a if a[k] != b[k]}
+    check(f'{d}{n}: ingles e portugues dizem o mesmo', not dif, dif); check(f'{d}{n}: cada lingua aponta para a outra', f'({n}.pt-BR.md)' in en and f'({n}.md)' in pt)
+    if os.path.exists(R + '/docs/testing.md'): # no pacote so vai o README
+        for f, t in ((f'{d}{n}.md', en), (f'{d}{n}.pt-BR.md', pt)): maus = [l for l in re.findall(r'\]\((?!https?:)([^)#]+)', t) if not os.path.exists(os.path.join(R, d, l))]; check(f'{f}: todo link existe', not maus, maus)
+if os.path.exists(R + '/tests/run.sh') and os.path.exists(R + '/docs/testing.md'):
+    suites = set(re.search(r'suites=\(\$\{@:-([^}]*)', rd('tests/run.sh'))[1].split()) | {'net1', 'fm3'}; tem = {f[:-3] for f in os.listdir(R + '/tests') if re.match(r'[a-z]+\d+\.py$', f)}
+    check('toda suite esta em tests/run.sh', suites == tem, suites ^ tem)
+    for f in ('docs/testing.md', 'docs/testing.pt-BR.md'): dito = set(re.findall(r'`([a-z]+\d+)`', ''.join(l for l in rd(f).splitlines(True) if l.startswith('| `')))); check(f'{f}: fala de toda suite', suites <= dito, suites - dito)
 if os.path.exists(R + '/docs/foot.ini'): # a recomendacao para o foot; nao vai no pacote
-    t = rd('docs/foot.ini'); check('docs/foot.ini: 16 cores nos dois temas, moldura nossa, sem piscar', len(re.findall(r'^(?:regular|bright)[0-7]=[0-9a-f]{6}$', t, re.M)) == 32 and 'preferred=server' in t and '\nblink=no' in t and 'foot.ini' in rd('README.md') and 'foot.ini' not in meson)
+    t = rd('docs/foot.ini'); check('docs/foot.ini: 16 cores nos dois temas, moldura nossa, sem piscar', len(re.findall(r'^(?:regular|bright)[0-7]=[0-9a-f]{6}$', t, re.M)) == 32 and 'preferred=server' in t and '\nblink=no' in t and all('foot.ini' in rd(x) for x in ('README.md', 'README.pt-BR.md')) and 'foot.ini' not in meson)
 # nada da Microsoft, nada pessoal
 bad = [f for d, _, fs in os.walk(R + '/data') for f in fs if f.lower().endswith(('.exe', '.dll', '.ico', '.cpl', '.icl'))]; check('nenhum arquivo de Windows no projeto', not bad, bad)
 print(f'{fails} falha(s)'); sys.exit(fails > 0)
