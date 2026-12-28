@@ -20,6 +20,11 @@ sh('rm ~/.config/w31/displays.ini; systemctl --user stop app-ctl; wlr-randr --ou
 ctl('display'); key('alt-r', 'down', 'alt-a'); time.sleep(1.2); t = time.time()
 while res() == r1 and time.time() - t < 25: time.sleep(.5)
 check('sem resposta, volta sozinho', res() == '1600x1000' and time.time() - t > 8, time.time() - t); key('esc'); sh('systemctl --user stop app-ctl')
+# so a frequencia: a mesma resolucao, em outra que nao a primeira da lista
+hz = lambda: (re.search(r'px, (\d+\.\d\d).*current', sh('wlr-randr')) or [0, ''])[1]; H60 = 'wlr-randr --output Virtual-1 --mode 1920x1080@60; sleep 1; '
+sh(H60); a = hz(); ctl('display'); key('alt-f', 'end', 'alt-a'); time.sleep(1.5); check('a frequencia escolhida vale', (a, res(), hz()) == ('60.00', '1920x1080', '50.00'), (a, res(), hz()))
+key('esc'); time.sleep(1.5); check('Esc volta a frequencia de antes', hz() == '60.00', hz()); key('alt-f', 'end', 'alt-a'); time.sleep(1.5); key('alt-k'); time.sleep(.8); c = cfg('displays.ini'); check('ficar grava a frequencia', hz() == '50.00' and '1920x1080@50.000' in c, (hz(), c))
+key('esc'); sh('systemctl --user stop app-ctl; ' + H60 + 'w31-control --displays; sleep 1'); check('ao entrar na sessao ela volta', hz() == '50.00', hz()); sh('rm ~/.config/w31/displays.ini; wlr-randr --output Virtual-1 --mode 1600x1000; sleep 1')
 # papel de parede em jpg: convertido e na tela
 ctl('desktop'); key('alt-b'); time.sleep(.5); typ('/home/dev/lab/azul.jpg'); shot('ctl-papel'); key('ret'); time.sleep(.4); key('ret'); check('fecha', gone()); time.sleep(1.2)
 p = grab().getpixel((900, 940)); check('papel de parede JPG na tela', abs(p[0] - 0x30) < 5 and abs(p[2] - 0xA0) < 5, (p, cfg('wm.ini')))

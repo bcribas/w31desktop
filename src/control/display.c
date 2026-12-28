@@ -48,6 +48,11 @@ static void lsize(const struct out *o, int *w, int *h) { // tamanho no espaco co
 	*w = (int)round((o->tr & 1 ? b : a) / o->scale);
 	*h = (int)round((o->tr & 1 ? a : b) / o->scale);
 }
+static void mode_str(const struct mode *m, char *b, size_t n) { // como o wlr-randr le e como fica no displays.ini: 3440x1440@99.982
+	char hz[32] = "";
+	if (m->hz > 0) g_ascii_formatd(hz, sizeof hz, "%.3f", m->hz); // telas virtuais podem nao ter frequencia, e o wlr-randr recusa "@0"
+	snprintf(b, n, "%dx%d%s%s", m->w, m->h, *hz ? "@" : "", hz);
+}
 static bool apply(const struct out *o, int n) { // tudo num pedido so; o wlroots costuma recusar a primeira tentativa de religar um monitor
 	GString *c = g_string_new("wlr-randr");
 	for (int i = 0; i < n; i++) {
@@ -55,12 +60,8 @@ static bool apply(const struct out *o, int n) { // tudo num pedido so; o wlroots
 		g_string_append_printf(c, " --output %s %s", q, o[i].on ? "--on" : "--off");
 		free(q);
 		if (!o[i].on) continue;
-		if (o[i].nm) { // telas virtuais podem nao ter frequencia, e o wlr-randr recusa "@0"
-			char hz[32];
-			g_ascii_formatd(hz, sizeof hz, "@%.3f", o[i].m[o[i].cur].hz);
-			g_string_append_printf(c, " --mode %dx%d%s", o[i].m[o[i].cur].w, o[i].m[o[i].cur].h, o[i].m[o[i].cur].hz > 0 ? hz : "");
-		}
-		char sc[32];
+		char sc[64];
+		if (o[i].nm) { mode_str(&o[i].m[o[i].cur], sc, sizeof sc); g_string_append_printf(c, " --mode %s", sc); }
 		g_ascii_formatd(sc, sizeof sc, "%.4f", o[i].scale);
 		g_string_append_printf(c, " --pos %d,%d --transform %s --scale %s", o[i].x, o[i].y, trs[o[i].tr], sc);
 	}
@@ -90,9 +91,9 @@ static void save(const struct out *o, int n) {
 	bool lid = lid_closed();
 	for (int i = 0; i < n; i++) {
 		if (lid && panel(&o[i]) && !o[i].on) continue; // apagada so por causa da tampa: ao abrir tem de voltar
-		char b[64], hz[32];
+		char b[64];
 		ini_set("displays.ini", o[i].key, "on", o[i].on ? "1" : "0");
-		if (o[i].nm) { g_ascii_formatd(hz, sizeof hz, "%.3f", o[i].m[o[i].cur].hz); snprintf(b, sizeof b, "%dx%d@%s", o[i].m[o[i].cur].w, o[i].m[o[i].cur].h, hz); ini_set("displays.ini", o[i].key, "mode", b); }
+		if (o[i].nm) { mode_str(&o[i].m[o[i].cur], b, sizeof b); ini_set("displays.ini", o[i].key, "mode", b); }
 		snprintf(b, sizeof b, "%d,%d", o[i].x, o[i].y); ini_set("displays.ini", o[i].key, "pos", b);
 		g_ascii_formatd(b, sizeof b, "%.4g", o[i].scale); ini_set("displays.ini", o[i].key, "scale", b);
 		ini_set("displays.ini", o[i].key, "transform", trs[o[i].tr]);

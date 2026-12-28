@@ -1,6 +1,6 @@
 Name:           w31
 Version:        0.1.0
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        Classic early-90s desktop with modern plumbing, on top of the river compositor
 License:        GPL-3.0-or-later
 Source0:        %{name}-%{version}.tar.gz
@@ -64,6 +64,9 @@ udevadm control --reload >/dev/null 2>&1 || :
 %config(noreplace) %{_sysconfdir}/xdg/xdg-desktop-portal-wlr/w31
 
 %changelog
+* Mon Dec 28 2026 w31 <w31@localhost> - 0.1.0-9
+- Monitores: a frequencia escolhida passa a valer; antes ficava sempre a primeira daquela resolucao
+
 * Mon Dec 28 2026 w31 <w31@localhost> - 0.1.0-8
 - O agente de chaves SSH vale ja no primeiro login depois de ligar o computador
 - README tambem em ingles

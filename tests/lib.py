@@ -72,9 +72,12 @@ def check(name, ok, info=''):
         try: shot(f'falhou-{os.path.basename(sys.argv[0])[:-3]}-{fails}') # a tela na hora da falha
         except Exception: pass
     print(('ok    ' if ok else 'FALHOU') + ' ' + name + ('' if ok else f'   {info}'), flush=True)
+inicio = sh('date +%s').strip()
 def finish():
     bad = sh('ls ~/asan* ~/ubsan* 2>/dev/null; cat ~/asan* ~/ubsan* 2>/dev/null | head -40; grep -aE "erro de protocolo|caiu" ~/w31.log')
     check('sem erros de memoria/protocolo', not bad.strip(), bad)
+    glib = sh(f"(journalctl --user --since @{inicio} --no-pager -o short | grep -aoE ' w31-[a-z]+\\[[0-9]+\\]: .*'; cat ~/w31.log) | grep -aE '^ w31-.*assertion .* failed|^\\(w31-[a-z]+:[0-9]+\\): .*CRITICAL' | sort -u | head")
+    check('nenhum programa nosso chamou uma biblioteca errado', not glib.strip(), glib) # o GLib so avisa e segue: foi assim que a frequencia do monitor se perdeu
     cut = sh('sort -u ~/textos.log 2>/dev/null; rm -f ~/textos.log'); check('todo texto coube no lugar', not cut.strip(), cut)
     print(f'{fails} falha(s)'); sys.exit(fails > 0)
 # ---- usados pelas suites mais novas

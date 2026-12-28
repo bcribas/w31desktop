@@ -94,5 +94,6 @@ test('protetores', executable('t-anim', 'tests/unit/anim.c', 'src/saver/anim.c',
 test('tamanho', executable('t-zoom', 'tests/unit/zoom.c', protos, include_directories: unit, link_with: common, dependencies: deps), env: noleak)
 test('campo minado', executable('t-mines', 'tests/unit/mines.c', protos, include_directories: unit, link_with: [ui, common], dependencies: deps), env: noleak)
 test('windows 3.1', python, args: [files('tests/unit/import.py'), t_winres, control], env: tenv, timeout: 120)
+test('monitores', python, args: [files('tests/unit/displays.py'), control], env: noleak)
 test('sessao', python, args: files('tests/unit/session.py'), env: tenv)
 test('conjunto', python, args: files('tests/unit/consist.py'), env: tenv)
