@@ -42,6 +42,15 @@ try:
     put('.bash_profile', f'echo perfil >> {T}/log\nexec bash {S}w31-session\n'); e = fora(SHELL='/bin/bash', W31_SHELLS=T + '/shells'); check('quem chama a sessao no proprio ~/.bash_profile nao entra em volta sem fim', e and open(T + '/log').read().count('perfil') == 1, open(T + '/log').read())
     os.remove(T + '/.bash_profile'); check('shell que nao deixa entrar, ou desconhecido: entra direto', all(fora(SHELL=x, W31_SHELLS=T + '/shells').get('SHELL') == x for x in ('/bin/false', '/usr/sbin/nologin', '/nao/existe')))
     p = fora()['PATH']; check('~/.local/bin entra no fim do PATH quando o perfil nao o poe, mesmo sem existir ainda', p.endswith(f':{T}/.local/bin'), p); check('e nao se repete', fora(PATH=f'{T}/.local/bin:{T}/bin:/usr/bin:/bin')['PATH'].count('.local/bin') == 1)
+    # o agente de chaves SSH: no primeiro login depois de ligar, o systemd ainda nao o pos no ar
+    velho = open(T + '/bin/systemctl').read(); put('bin/systemctl', f"""#!/bin/bash
+printf "%s|" systemctl "$@" >> {T}/log; echo >> {T}/log
+case "$*" in *show-environment*) cat {T}/amb-systemd 2>/dev/null ;; *"start gcr-ssh-agent.socket"*) [ -e {T}/sem-gcr ] && exit 5
+cd {T}/run; python3 -c 'import socket; socket.socket(socket.AF_UNIX).bind("chaves")' 2>/dev/null; echo SSH_AUTH_SOCK={T}/run/chaves > {T}/amb-systemd ;; esac
+""", True)
+    check('agente SSH ainda fora do ar: a sessao o chama, e os programas sabem dele', fora(SSH_AUTH_SOCK='').get('SSH_AUTH_SOCK') == T + '/run/chaves', open(T + '/log').read())
+    fora(SSH_AUTH_SOCK=''); check('ja no ar: so pergunta', 'gcr-ssh-agent' not in open(T + '/log').read() and fora(SSH_AUTH_SOCK='').get('SSH_AUTH_SOCK') == T + '/run/chaves')
+    check('quem ja tem o seu fica com ele', fora(SSH_AUTH_SOCK='/meu/agente').get('SSH_AUTH_SOCK') == '/meu/agente'); put('amb-systemd', ''); put('sem-gcr', ''); check('sem agente nenhum: entra do mesmo jeito', not fora(SSH_AUTH_SOCK='').get('SSH_AUTH_SOCK')); put('bin/systemctl', velho, True)
     # ---- w31-shot: a foto da tela
     put('bin/grim', f'#!/bin/bash\nprintf "%s|" grim "$@" >> {T}/log; echo >> {T}/log\n[ -n "$GRIM_FALHA" ] && {{ echo "sem tela" >&2; exit 1; }}\necho foto > "${{@: -1}}"\n', True); put('bin/slurp', '#!/bin/bash\n[ -n "$SLURP" ] && echo "$SLURP" || exit 1\n', True); put('bin/xdg-user-dir', f'#!/bin/bash\necho "{T}/minhas fotos"\n', True)
     for n in ('wl-copy', 'w31ctl', 'w31-sound', 'notify-send'): put('bin/' + n, f'#!/bin/bash\nprintf "%s|" {n} "$@" >> {T}/log; echo >> {T}/log\n', True)
