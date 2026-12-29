@@ -108,6 +108,19 @@ O segundo uso no laptop rendeu oito notas:
 Os testes acharam mais dois defeitos: um programa desinstalado e instalado de novo não voltava ao Gerenciador de Programas, e as
 teclas de volume ficavam mudas entre atualizar o pacote e sair da sessão.
 
+## 28 e 29 de dezembro: 0.1.0-8 a 0.1.0-10
+
+A 0.1.0-8 trouxe o repositório e a documentação em inglês. A 0.1.0-9 fez valer a frequência escolhida em Monitores, e foi a primeira publicada.
+Um dia de uso num computador de mesa, com monitor por HDMI e mouse Bluetooth, rendeu mais cinco notas, atendidas na 0.1.0-10:
+
+| Nota | O que mudou |
+|---|---|
+| As janelas escapam da tela ao arrastar | A borda segura um pouco, e passa quem insiste. Com o ponteiro na borda, uma moldura mostra a metade ou o quarto em que a janela vai encaixar |
+| O foot não cola imagem no Claude Code | Cola, com Ctrl+V; é o Ptyxis que aceita também Ctrl+Shift+V, por acaso. A configuração recomendada diz isso, e usa um `TERM` que todo computador conhece |
+| Alt+Tab passa pelas minimizadas | Não passa mais, nem o Alt+Esc. Uma borda mostra para onde vai o foco |
+| Depois do bloqueio, o monitor volta a 59 Hz | O monitor se desconecta ao dormir. O arranjo guardado era pedido antes de ele estar pronto; agora espera, e insiste |
+| O window manager parou de responder ao mouse | O mouse Bluetooth dormiu e voltou como outro aparelho, e nós continuávamos ouvindo o antigo. Valia também para os nossos programas e os protetores |
+
 ## O que se aprendeu
 
 - **Nada de relógio interno.** Nenhum processo que fica aberto usa temporizador periódico: um alarme só, para a próxima coisa que vence.
@@ -118,6 +131,8 @@ teclas de volume ficavam mudas entre atualizar o pacote e sair da sessão.
   D-Bus, e é solto quando a tela é trancada.
 - **Depois de atualizar, a barra é a antiga e o window manager pode ser o novo.** O que um manda ao outro tem de funcionar com a versão
   anterior do outro lado.
+- **Aparelhos vão e voltam.** Um mouse sem fio que dorme, ou um monitor que apaga, some para o Wayland e volta como outro objeto. Tudo o que
+  se guardou do antigo tem de ser pedido de novo.
 - **O river não aceita contribuições nem relatos de defeito feitos com IA.** Nada daqui deve ser mandado para lá.
 
 ## O que ainda não foi visto em equipamento de verdade

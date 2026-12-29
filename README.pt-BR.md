@@ -77,7 +77,8 @@ lê o teclado, o mouse e o cursor que você ajustou nele, mas não muda nada da 
 | Super+Z | Desfaz o último arranjo |
 | Super+Shift+setas | Leva a janela para o outro monitor |
 | Super+arrastar | Move a janela (botão direito: redimensiona) |
-| Alt+Tab, Super+Tab | Troca de janela (deste desktop / de todos) |
+| Arrastar até a borda da tela | A janela para na borda, e passa se você insistir. Com o ponteiro na própria borda, uma moldura mostra onde ela encaixa ao soltar: metade esquerda, direita, de cima ou de baixo, ou um quarto, perto dos cantos |
+| Alt+Tab, Super+Tab | Troca de janela (deste desktop / de todos). Uma borda mostra qual vai receber o foco; as minimizadas ficam de fora |
 | Ctrl+Esc | Lista de Tarefas |
 | Super+P / Super+Espaço | Gerenciador de Programas / Executar |
 | Super+E, Super+I | Gerenciador de Arquivos, Painel de Controle |
@@ -177,6 +178,18 @@ mkdir -p ~/.config/foot && cp docs/foot.ini ~/.config/foot/
 
 Depois, Painel de Controle › Programas Padrão › Terminal › Foot: passa a valer no Super+Enter, no Gerenciador de Arquivos e para
 os programas que rodam em terminal.
+
+É também o que recomendamos para programas como o Claude Code. Comparados com a versão 2.1.358 dele:
+
+| | foot, com esta configuração | Ptyxis |
+|---|---|---|
+| Colar uma imagem | **Ctrl+V** (Ctrl+Shift+V cola só texto) | Ctrl+V ou Ctrl+Shift+V |
+| Shift+Enter pula linha | Sim | Não: envia a mensagem |
+| Por ssh | `TERM=xterm-256color`: nada a instalar do outro lado | Igual |
+
+Quem busca a imagem é o próprio programa, com o `wl-paste` (pacote `wl-clipboard`), então isso vale para programas que rodam no seu
+computador, não para os que estão do outro lado de um ssh. Se você já tem um `foot.ini`, basta acrescentar `term=xterm-256color` em
+`[main]`.
 
 ## Consumo de energia
 

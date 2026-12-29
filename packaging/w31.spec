@@ -1,6 +1,6 @@
 Name:           w31
 Version:        0.1.0
-Release:        9%{?dist}
+Release:        10%{?dist}
 Summary:        Classic early-90s desktop with modern plumbing, on top of the river compositor
 License:        GPL-3.0-or-later
 Source0:        %{name}-%{version}.tar.gz
@@ -64,6 +64,12 @@ udevadm control --reload >/dev/null 2>&1 || :
 %config(noreplace) %{_sysconfdir}/xdg/xdg-desktop-portal-wlr/w31
 
 %changelog
+* Tue Dec 29 2026 w31 <w31@localhost> - 0.1.0-10
+- O mouse sem fio que dorme e volta continua valendo para as molduras, os icones, a barra e os programas do w31
+- O monitor que se desconecta ao dormir volta com a resolucao e a frequencia escolhidas
+- Arrastar uma janela ate a borda da tela: ela para ali, passa se insistir, e com o ponteiro na borda uma moldura mostra onde encaixa
+- Alt+Tab e Alt+Esc so entre as janelas abertas, com uma borda em volta da que vai receber o foco
+
 * Mon Dec 28 2026 w31 <w31@localhost> - 0.1.0-9
 - Monitores: a frequencia escolhida passa a valer; antes ficava sempre a primeira daquela resolucao
 

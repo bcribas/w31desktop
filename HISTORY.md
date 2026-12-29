@@ -108,6 +108,19 @@ The second use on the laptop yielded eight notes:
 The tests found two more defects: a program uninstalled and installed again did not return to Program Manager, and the volume keys went
 dead between updating the package and leaving the session.
 
+## December 28 and 29: 0.1.0-8 to 0.1.0-10
+
+0.1.0-8 brought the repository and the documentation in English. 0.1.0-9 made the refresh rate chosen in Displays take effect, and was the first
+one published. A day of use on a desktop computer, with an HDMI monitor and a Bluetooth mouse, yielded five more notes, answered in 0.1.0-10:
+
+| Note | What changed |
+|---|---|
+| Windows slip off the screen when dragged | The edge holds them a little, and lets go if you insist. With the pointer on the edge, a frame shows the half or quarter where the window will snap |
+| foot does not paste images into Claude Code | It does, with Ctrl+V; it is Ptyxis that also accepts Ctrl+Shift+V, by accident. The recommended configuration says so, and uses a `TERM` that every computer knows |
+| Alt+Tab goes through minimized windows | Not anymore, and neither does Alt+Esc. A border shows where the focus is going |
+| After the lock, the monitor comes back at 59 Hz | The monitor disconnects when it sleeps. The saved arrangement was requested before it was ready; now it waits, and insists |
+| The window manager stopped answering the mouse | The Bluetooth mouse slept and came back as another device, and we kept listening to the old one. The same went for our programs and the savers |
+
 ## What was learned
 
 - **No internal clock.** No process that stays open uses a periodic timer: just one alarm, for the next thing that is due.
@@ -118,6 +131,8 @@ dead between updating the package and leaving the session.
   released when the screen is locked.
 - **After an update, the bar is the old one and the window manager may be the new one.** What one sends to the other has to work with the
   previous version on the other side.
+- **Devices come and go.** A wireless mouse that sleeps, or a monitor that turns off, disappears from Wayland and comes back as another object.
+  Everything kept from the old one has to be requested again.
 - **River accepts neither contributions nor bug reports made with AI.** Nothing from here should be sent there.
 
 ## Not yet seen on real hardware

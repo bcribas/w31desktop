@@ -311,6 +311,14 @@ static const struct wl_keyboard_listener kb_l = { kb_map, kb_enter, kb_leave, kb
 static void seat_caps(void *d, struct wl_seat *s, uint32_t c) {
 	static struct wl_pointer *p;
 	static struct wl_keyboard *k;
+	if (!(c & WL_SEAT_CAPABILITY_POINTER) && p) { // o unico mouse dormiu ou foi tirado: este wl_pointer nao volta a vida com ele, e' preciso pedir outro
+		p_leave(NULL, p, 0, NULL);
+		if (shape) wp_cursor_shape_device_v1_destroy(shape);
+		wl_pointer_release(p);
+		shape = NULL;
+		p = NULL;
+	}
+	if (!(c & WL_SEAT_CAPABILITY_KEYBOARD) && k) { kb_leave(NULL, k, 0, NULL); wl_keyboard_release(k); k = NULL; }
 	if (c & WL_SEAT_CAPABILITY_POINTER && !p) {
 		p = wl_seat_get_pointer(s);
 		wl_pointer_add_listener(p, &ptr_l, NULL);

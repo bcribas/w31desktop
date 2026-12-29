@@ -141,6 +141,14 @@ int displays_restore(void) { // sem janela: chamado pelo window manager quando a
 	}
 	return !ch || apply(cur, no) ? 0 : 1;
 }
+int displays_boot(void) { // o monitor pode estar acordando: nao responder ainda, ou recusar as primeiras tentativas. Insiste por uns 15 s
+	if (!cmd_has("wlr-randr")) return 1;
+	for (int ms = 250;; ms *= 2) {
+		int r = displays_restore();
+		if ((no && !r) || ms > 8000) return r;
+		usleep(ms * 1000);
+	}
+}
 int displays_lid(const char *what) { // chamado pela barra
 	int r = displays_restore();
 	if (!strcmp(what, "open")) { execlp("w31-lock", "w31-lock", "--wake", NULL); return 1; }

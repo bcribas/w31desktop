@@ -95,6 +95,7 @@ As suítes contam com tela de 1600×1000 e interface em inglês; a `pt1` repete 
 |---|---|
 | `wm1` `wm2` `wm3` | Janelas, teclado, menus, Lista de Tarefas, desktops, diálogos, tela cheia, X11 |
 | `win1` `ins1` `ov12` | Onde as janelas ficam, metades e quartos; desktop novo entre dois; 12 desktops ao vivo |
+| `edge1` `edge2` `alt1` | Arrastar até a borda da tela, com um monitor e com dois; Alt+Tab e Alt+Esc |
 | `menu1` `zoom1` `anim1` `anim2` `min1` `min2` | Menus com o mouse, tamanho da interface, animações, minimizar e restaurar |
 | `gest1` `keys1` | Gestos no touchpad (simulado), atalhos e arranjos |
 | `pm1` `pm2` `exec1` | Gerenciador de Programas, Executar, trocar ícones, a surpresa |
@@ -107,6 +108,7 @@ As suítes contam com tela de 1600×1000 e interface em inglês; a `pt1` repete 
 | `theme1` `dark1` `csd1` `xdg1` `foot1` | Os programas dos outros: tema, modo escuro, moldura e acentos, programas padrão, a configuração do foot |
 | `snd1` `imp1` `mines1` `gpg1` | Sons, trazer do Windows 3.1, Campo Minado, senhas do gpg e do ssh |
 | `ses1` `conf1` `out1` | Quedas do river e do window manager, pasta de configuração trocada, monitor que some |
+| `hot1` `mouse1` | O monitor e o único mouse que somem e voltam, como os que dormem |
 | `power1` | Parado, nada acorda o processador |
 | `lid1` `pwr1` | Tampa e botão de ligar. Suspendem e reiniciam a VM: vão por último |
 

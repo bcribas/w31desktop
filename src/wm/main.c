@@ -79,6 +79,12 @@ void surf_move(struct surf *s, int x, int y) {
 	dirty();
 }
 
+void surf_deaf(struct surf *s) {
+	struct wl_region *r = wl_compositor_create_region(wm.comp);
+	wl_surface_set_input_region(s->s, r);
+	wl_region_destroy(r);
+}
+
 void surf_paint(struct surf *s, draw_fn fn, void *data) {
 	s->fn = fn; s->fd = data;
 	scaler_draw(&s->sc, s->s, s->w, s->h, fn, data);
@@ -125,7 +131,15 @@ struct rect outputs_bbox(void) {
 }
 
 static void out_removed(void *d, struct river_output_v1 *o) { ((struct output *)d)->removed = true; }
-static void out_wl(void *d, struct river_output_v1 *o, uint32_t n) { ((struct output *)d)->wl = n; }
+// So aqui o monitor novo ja existe para os outros programas. Pedir o arranjo guardado antes disto era uma corrida: enquanto o papel de parede
+// dele e' desenhado, o wlr-randr ainda responde que nao ha monitor nenhum, e a tela ficava no modo de fabrica (59 Hz em vez de 100).
+static void out_wl(void *d, struct river_output_v1 *o, uint32_t n) { ((struct output *)d)->wl = n; wm.outs_new = true; }
+static void displays_restore(void) { // monitor novo, um que dormiu e voltou, ou a sessao comecando
+	wm.outs_new = false;
+	char *p = config_path("displays.ini");
+	if (p && access(p, R_OK) == 0) spawn("exec w31-control --displays");
+	free(p);
+}
 static void out_pos(void *d, struct river_output_v1 *r, int32_t x, int32_t y) {
 	struct output *o = d;
 	o->r.x = x; o->r.y = y;
@@ -329,10 +343,6 @@ static void on_manage(void *d, struct river_window_manager_v1 *m) {
 	if (wm.outs_changed && !wl_list_empty(&wm.outputs)) {
 		wm.outs_changed = false;
 		outputs_changed();
-		char *p = wm.outs_new ? config_path("displays.ini") : NULL;
-		if (p && access(p, R_OK) == 0) spawn("exec w31-control --displays"); // monitor novo (ou a sessao comecando): poe o arranjo guardado
-		wm.outs_new = false;
-		free(p);
 	}
 	if (!conf.zoom) zoom_first();
 	wm.ready = true;
@@ -401,7 +411,6 @@ static void on_output(void *d, struct river_window_manager_v1 *m, struct river_o
 		river_layer_shell_output_v1_add_listener(o->ls, &lso_l, o);
 	}
 	wl_list_insert(wm.outputs.prev, &o->link);
-	wm.outs_new = true;
 }
 static void on_seat(void *d, struct river_window_manager_v1 *m, struct river_seat_v1 *s) { input_seat(s); }
 static const struct river_window_manager_v1_listener mgr_l = {
@@ -489,6 +498,7 @@ int main(int argc, char **argv) {
 		if (r > 0) ipc_handle(p + 1, n - 1);
 		gest_handle(p + n, r > 0 ? ng : 0);
 		if (wm.reload) { wm.reload = false; conf_reload(); }
+		if (wm.outs_new) displays_restore();
 		input_tick();
 		popups_tick();
 		overview_tick();

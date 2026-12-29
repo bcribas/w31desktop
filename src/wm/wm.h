@@ -113,7 +113,8 @@ struct wm {
 	struct surf *grab;      // superficie nossa com o teclado (menu, lista, overview)
 	bool layer_grab;        // um cliente layer-shell esta com o teclado
 	bool refocus, restack, changed;
-	bool outs_changed, outs_new; // monitor novo, removido ou com outra resolucao
+	bool outs_changed; // monitor novo, removido ou com outra resolucao
+	bool outs_new;     // um monitor novo ja publicado: por nele o arranjo guardado
 	bool bar_keys; // a barra abriu um menu e pediu o teclado
 	bool locked; // tela bloqueada: atalhos desligados, menos os de volume
 	bool in_manage, dirty_sent;
@@ -128,6 +129,10 @@ struct wm {
 		struct win *w;
 		int edges, sx, sy, sw, sh, dx, dy;
 		bool started, release;
+		struct output *on; // so para comparar: o monitor em que o arrasto esta
+		int in;            // lados da tela que a janela ainda nao atravessou: so esses resistem
+		int side;          // onde ela encaixa se for solta agora (como em tile), com a borda ja desenhada la; 0: em lugar nenhum
+		struct rect back;  // para onde o Restaurar a leva depois de encaixada
 	} op;
 	struct { enum op_type type; struct win *w; struct rect orig; } kbop;
 	struct surf *kbd; // superficie invisivel para operacoes por teclado
@@ -178,6 +183,7 @@ void dirty(void);
 struct surf *surf_new(enum hit_kind k, void *data, int x, int y, int w, int h);
 void surf_free(struct surf **s);
 void surf_move(struct surf *s, int x, int y);
+void surf_deaf(struct surf *s); // os cliques passam direto por ela
 void surf_paint(struct surf *s, draw_fn fn, void *data);
 struct output *output_at(int x, int y);
 void output_snap(struct output *o, int *x, int *y); // encosta num pixel de verdade, se o monitor tem escala
@@ -207,6 +213,9 @@ void win_maximize(struct win *w, bool on);
 void win_fullscreen(struct win *w, bool on, struct river_output_v1 *o);
 void win_snap(struct win *w, int dx, int dy); // atalho com setas
 void win_tile(struct win *w, int side);
+void win_tile_on(struct win *w, struct output *o, int side); // o: NULL, no monitor em que ela esta
+struct rect tile_rect(const struct output *o, int side);     // a metade ou o canto, moldura inclusa
+struct rect win_frame(struct win *w);                        // a janela com a moldura
 void win_resize(struct win *w, int cw, int ch);
 void win_clamp(struct win *w);
 void win_close(struct win *w);
@@ -265,6 +274,7 @@ void tasks_key(uint32_t sym);
 void switch_next(void);
 void confirm_exit(void);
 void osd_desk(void);
+void outline(struct rect r);                 // a borda que mostra onde algo vai parar; r.w 0: nenhuma
 void flash(struct rect r);                   // o clarao de uma foto de tela
 int popups_timeout(void);
 void popups_tick(void);

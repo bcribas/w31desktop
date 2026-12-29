@@ -17,12 +17,6 @@ int anim_ms(void) { return conf.anim; }
 double anim_ease(double t) { t = t < 0 ? 0 : t > 1 ? 1 : t; return 1 - (1 - t) * (1 - t) * (1 - t); } // sai depressa, chega devagar
 int anim_step(void) { int hz = wm.hz >= 30000 ? wm.hz / 1000 : 60; return hz > 240 ? 4 : 1000 / hz; }
 
-static struct rect outer(struct win *w) {
-	int b, t;
-	frame_size(w, &b, &t);
-	return (struct rect){ w->x - b, w->y - b - t, w->w + 2 * b, w->h + 2 * b + t };
-}
-
 // ---- desktops
 
 void anim_desk(int from, int to) { // chamada com wm.cur ainda em from
@@ -68,11 +62,11 @@ static bool may(struct win *w) { return anim_ms() && w->w && w->placed && !w->ba
 static void start(struct win *w, struct rect r) { w->an = (typeof(w->an)){ .on = true, .from = r, .now = r, .born = now_ms() }; }
 void anim_win(struct win *w) { // antes de mudar o lugar ou o tamanho de uma janela
 	if (!may(w) || w->hidden || w->min || (w->an.on && !w->an.t0)) return;
-	start(w, w->an.on ? w->an.now : outer(w));
+	start(w, w->an.on ? w->an.now : win_frame(w));
 }
 void anim_icon(struct win *w) { // antes de minimizar ou restaurar: a janela encolhe ate virar o icone, ou cresce a partir dele
 	if (!may(w) || w->full || !w->iplaced || (w->desk != STICKY && w->desk != wm.cur)) { w->an.on = false; return; }
-	start(w, w->an.on ? w->an.now : w->min ? icon_rect(w) : outer(w));
+	start(w, w->an.on ? w->an.now : w->min ? icon_rect(w) : win_frame(w));
 	w->an.icon = true;
 	w->an.act = w->drawn.flags & FR_ACTIVE;
 }
@@ -90,7 +84,7 @@ static struct rect win_now(struct win *w, struct rect to) {
 bool anim_place(struct win *w, int dx, struct output *o) {
 	int b, t;
 	frame_size(w, &b, &t);
-	struct rect full = outer(w), r = w->an.on ? win_now(w, w->min ? icon_rect(w) : full) : full;
+	struct rect full = win_frame(w), r = w->an.on ? win_now(w, w->min ? icon_rect(w) : full) : full;
 	const bool cut = r.w < full.w || r.h < full.h;
 	r.x += dx;
 	if (!cut && !dx) output_snap(o, &r.x, &r.y);

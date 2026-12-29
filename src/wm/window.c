@@ -32,6 +32,12 @@ void frame_size(struct win *w, int *b, int *t) {
 	*t = zi(FR_T);
 }
 
+struct rect win_frame(struct win *w) {
+	int b, t;
+	frame_size(w, &b, &t);
+	return (struct rect){ w->x - b, w->y - b - t, w->w + 2 * b, w->h + 2 * b + t };
+}
+
 const char *win_name(struct win *w) {
 	if (w->title && *w->title) return w->title;
 	const struct app *a = app_find(w->app);
@@ -157,21 +163,27 @@ void win_fullscreen(struct win *w, bool on, struct river_output_v1 *o) {
 	dirty();
 }
 
-void win_tile(struct win *w, int side) {
+struct rect tile_rect(const struct output *o, int side) {
+	const struct rect *a = &o->area;
+	int hw = a->w / 2, hh = a->h / 2;
+	bool right = side == 1 || side == 5 || side == 7, left = side == -1 || side == 4 || side == 6;
+	bool top = side == 2 || side == 4 || side == 5, bottom = side == 3 || side == 6 || side == 7;
+	return (struct rect){ a->x + (right ? hw : 0), a->y + (bottom ? hh : 0), right ? a->w - hw : left ? hw : a->w, bottom ? a->h - hh : top ? hh : a->h };
+}
+void win_tile(struct win *w, int side) { win_tile_on(w, NULL, side); }
+void win_tile_on(struct win *w, struct output *o, int side) {
 	if (!win_can_max(w)) return;
 	anim_win(w);
 	if (w->full) win_fullscreen(w, false, NULL);
 	save_rect(w);
 	if (w->max) { w->max = false; w->do_max = true; }
-	struct output *o = output_at(w->x + w->w / 2, w->y + w->h / 2);
-	if (!o) return;
-	int b = zi(FR_B), t = zi(FR_T), hw = o->area.w / 2, hh = o->area.h / 2;
-	bool right = side == 1 || side == 5 || side == 7, left = side == -1 || side == 4 || side == 6;
-	bool top = side == 2 || side == 4 || side == 5, bottom = side == 3 || side == 6 || side == 7;
+	if (!o && !(o = output_at(w->x + w->w / 2, w->y + w->h / 2))) return;
+	const int b = zi(FR_B), t = zi(FR_T);
+	const struct rect r = tile_rect(o, side);
 	w->tile = side;
-	w->x = o->area.x + (right ? hw : 0) + b;
-	w->y = o->area.y + (bottom ? hh : 0) + b + t;
-	win_resize(w, (right ? o->area.w - hw : left ? hw : o->area.w) - 2 * b, (bottom ? o->area.h - hh : top ? hh : o->area.h) - 2 * b - t);
+	w->x = r.x + b;
+	w->y = r.y + b + t;
+	win_resize(w, r.w - 2 * b, r.h - 2 * b - t);
 	wm.changed = true;
 }
 

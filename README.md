@@ -78,7 +78,8 @@ and cursor settings you made in it, but changes nothing in its configuration.
 | Super+Z | Undo the last arrangement |
 | Super+Shift+arrows | Move the window to the other monitor |
 | Super+drag | Move the window (right button: resize) |
-| Alt+Tab, Super+Tab | Switch windows (this desktop / all of them) |
+| Drag to the edge of the screen | The window stops at the edge, and goes through if you insist. With the pointer on the edge itself, a frame shows where the window will snap when released: left, right, upper or lower half, or a quarter near the corners |
+| Alt+Tab, Super+Tab | Switch windows (this desktop / all of them). A border shows which one will get the focus; minimized ones are left out |
 | Ctrl+Esc | Task List |
 | Super+P / Super+Space | Program Manager / Run |
 | Super+E, Super+I | File Manager, Control Panel |
@@ -179,6 +180,17 @@ mkdir -p ~/.config/foot && cp docs/foot.ini ~/.config/foot/
 
 Then Control Panel › Default Programs › Terminal › Foot: it now applies to Super+Enter, to File Manager and to programs that run
 in a terminal.
+
+It is also what we recommend for programs such as Claude Code. Compared using its version 2.1.358:
+
+| | foot, with this configuration | Ptyxis |
+|---|---|---|
+| Pasting an image | **Ctrl+V** (Ctrl+Shift+V pastes text only) | Ctrl+V or Ctrl+Shift+V |
+| Shift+Enter starts a new line | Yes | No: it sends the message |
+| Over ssh | `TERM=xterm-256color`: nothing to install on the other side | Same |
+
+The program itself fetches the image, with `wl-paste` (package `wl-clipboard`), so this works for programs running on your computer, not
+for those on the other side of an ssh connection. If you already have a `foot.ini`, just add `term=xterm-256color` under `[main]`.
 
 ## Power consumption
 

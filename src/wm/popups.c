@@ -259,11 +259,17 @@ static struct win *top_child(struct win *r) { // dialogo mais acima da janela, o
 	wl_list_for_each_reverse(w, &wm.wins, link) if (root_of(w) == r) return w;
 	return r;
 }
-static void switch_build(bool all) {
+static void switch_build(bool all) { // so as abertas: as minimizadas voltam pelo icone, pela Lista de Tarefas ou pelo Program Manager
 	struct win *w;
 	sw.n = 0;
 	wl_list_for_each_reverse(w, &wm.wins, link)
-		if (sw.n < 256 && !w->parent && !w->closed && !w->bar && (all || w->desk == wm.cur || w->desk == STICKY)) sw.v[sw.n++] = w;
+		if (sw.n < 256 && !w->parent && !w->closed && !w->bar && !w->min && (all || w->desk == wm.cur || w->desk == STICKY)) sw.v[sw.n++] = w;
+}
+static void switch_mark(void) { // em volta da janela que vai receber o foco, mesmo atras das outras
+	struct win *v = sw.v[sw.i];
+	struct output *o = output_at(v->x + v->w / 2, v->y + v->h / 2);
+	bool here = v->w && (v->desk == wm.cur || v->desk == STICKY);
+	outline(!here ? (struct rect){ 0 } : v->full && o ? o->r : win_frame(v));
 }
 void switch_step(int dir, bool all, uint32_t mods) {
 	if (!sw.on) {
@@ -284,6 +290,7 @@ void switch_step(int dir, bool all, uint32_t mods) {
 	if (!sw.mods) { switch_end(true); return; } // chamado sem teclado: troca direto
 	if (!sw.s) sw.s = popup_new(H_SWITCH, NULL, SW_W, SW_H, -1, -1);
 	if (sw.s) surf_paint(sw.s, draw_switch, NULL);
+	switch_mark();
 	dirty();
 }
 bool switch_active(void) { return sw.on; }
@@ -292,6 +299,7 @@ void switch_end(bool commit) {
 	struct win *w = sw.v[sw.i];
 	sw.on = false;
 	surf_free(&sw.s);
+	outline((struct rect){ 0 });
 	if (commit) win_focus(top_child(w));
 	dirty();
 }
@@ -509,11 +517,36 @@ void osd_desk(void) {
 	int w = wm.ndesk * 16 + 24;
 	osd = popup_new(H_OSD, NULL, w < 140 ? 140 : w, 46, -1, -1);
 	if (!osd) return;
-	struct wl_region *r = wl_compositor_create_region(wm.comp); // nao recebe cliques
-	wl_surface_set_input_region(osd->s, r);
-	wl_region_destroy(r);
+	surf_deaf(osd);
 	surf_paint(osd, draw_osd, NULL);
 	osd_until = now_ms() + 700;
+}
+
+// ---- a borda que mostra onde algo vai parar: a janela do Alt+Tab, ou o encaixe da que esta sendo arrastada. Quatro tiras finas, na cor do titulo ativo
+
+enum { OL = 6 };
+static struct { struct surf *s[4]; struct rect r; int x[4], y[4]; } ol;
+static void draw_outline(cairo_t *c, double w, double h, void *data) {
+	const int i = (int)((struct surf **)data - ol.s);
+	const double z = g_zoom, W = ol.r.w / z, H = ol.r.h / z;
+	cairo_translate(c, -ol.x[i] / z, -ol.y[i] / z);
+	d_rect(c, C_WHITE, 0, 0, W, H);
+	d_rect(c, COL(TITLE), 1, 1, W - 2, H - 2);
+	d_rect(c, C_WHITE, OL - 1, OL - 1, W - 2 * OL + 2, H - 2 * OL + 2);
+}
+void outline(struct rect r) {
+	if (!memcmp(&r, &ol.r, sizeof r)) return;
+	for (int i = 0; i < 4; i++) surf_free(&ol.s[i]);
+	ol.r = r;
+	const int t = zi(OL);
+	if (r.w < 3 * t || r.h < 3 * t) return;
+	const struct rect p[4] = { { 0, 0, r.w, t }, { 0, t, t, r.h - 2 * t }, { r.w - t, t, t, r.h - 2 * t }, { 0, r.h - t, r.w, t } };
+	for (int i = 0; i < 4; i++) {
+		ol.x[i] = p[i].x; ol.y[i] = p[i].y;
+		ol.s[i] = surf_new(H_OSD, NULL, r.x + p[i].x, r.y + p[i].y, p[i].w, p[i].h);
+		surf_deaf(ol.s[i]);
+		surf_paint(ol.s[i], draw_outline, &ol.s[i]);
+	}
 }
 
 // ---- o clarao da foto de tela: um ponto branco esticado pelo compositor, que some em seguida
@@ -532,9 +565,7 @@ void flash(struct rect r) {
 	if (r.w < 1 || r.h < 1 || wm.locked) return;
 	fl.s = surf_new(H_MENU, NULL, r.x, r.y, r.w, r.h);
 	if (!fl.s->sc.vp) { surf_free(&fl.s); return; }
-	struct wl_region *g = wl_compositor_create_region(wm.comp); // nao recebe cliques
-	wl_surface_set_input_region(fl.s->s, g);
-	wl_region_destroy(g);
+	surf_deaf(fl.s);
 	scaler_size(&fl.s->sc, r.w, r.h);
 	fl.t0 = fl.last = now_ms();
 	flash_paint(anim_ms() ? .75 : .5);
@@ -567,8 +598,8 @@ void popups_forget(struct win *w) {
 			if (sw.i > i) sw.i--;
 			i--;
 		}
-		if (!sw.n) { sw.on = false; surf_free(&sw.s); }
-		else { if (sw.i >= sw.n) sw.i = 0; if (sw.s) surf_paint(sw.s, draw_switch, NULL); }
+		if (!sw.n) { sw.on = false; surf_free(&sw.s); outline((struct rect){ 0 }); }
+		else { if (sw.i >= sw.n) sw.i = 0; if (sw.s) surf_paint(sw.s, draw_switch, NULL); switch_mark(); }
 	}
 	for (int i = 0; i < tl.n; i++) if (tl.v[i] == w) { // a lista e refeita quando wm.changed for tratado
 		memmove(tl.v + i, tl.v + i + 1, (--tl.n - i) * sizeof *tl.v);

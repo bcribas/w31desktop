@@ -9,6 +9,7 @@ cat > ~/.bash_profile <<'E'
 if [ "$(tty)" = /dev/tty1 ]; then
 	export ASAN_OPTIONS=detect_leaks=0:abort_on_error=0:log_path=$HOME/asan UBSAN_OPTIONS=print_stacktrace=1:log_path=$HOME/ubsan
 	[ -e ~/w31-sem-cursor ] && export WLR_NO_HARDWARE_CURSORS=1 # so para a suite lid1
+	[ -e ~/w31-dois ] && export WLR_BACKENDS=drm,libinput,headless WLR_HEADLESS_OUTPUTS=1 # um segundo monitor, de mentira: a suite edge2
 	export W31_PANEL=Virtual-1 # faz o papel da tela embutida de um laptop
 	export W31_POWER_SUPPLY=$HOME/bateria # vazia: sem bateria. A suite bat1 poe uma ali
 	export W31_FITS=$HOME/textos.log # os dialogos anotam ali o texto que nao couber

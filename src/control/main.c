@@ -174,7 +174,7 @@ static const struct uiops ops = { .draw = draw, .button = button, .motion = moti
 
 int main(int argc, char **argv) {
 	int direct = -1;
-	if (argc == 2 && !strcmp(argv[1], "--displays")) return displays_restore();
+	if (argc == 2 && !strcmp(argv[1], "--displays")) return displays_boot();
 	if (argc == 3 && !strcmp(argv[1], "--lid")) return displays_lid(argv[2]);
 	if (argc == 3 && !strcmp(argv[1], "--import")) return win31_import(argv[2]);
 	if (argc == 4 && !strcmp(argv[1], "--convert")) return convert_image(argv[2], argv[3]);

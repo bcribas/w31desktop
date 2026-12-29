@@ -43,6 +43,7 @@ void win31_drop_icons(void);
 
 int displays_lid(const char *what);                     // display.c: a tampa abriu (open) ou fechou (lock, off)
 int displays_restore(void);                             // display.c: reaplica displays.ini
+int displays_boot(void);                                // display.c: o mesmo, insistindo se o monitor ainda nao responde
 int convert_image(const char *from, const char *to);    // desktop.c
 
 // main.c: comuns aos dialogos

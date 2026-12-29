@@ -97,6 +97,7 @@ The suites count on a 1600×1000 screen and an interface in English; `pt1` repea
 |---|---|
 | `wm1` `wm2` `wm3` | Windows, keyboard, menus, Task List, desktops, dialogs, full screen, X11 |
 | `win1` `ins1` `ov12` | Where windows stay, halves and quarters; a new desktop between two; 12 live desktops |
+| `edge1` `edge2` `alt1` | Dragging to the edge of the screen, with one monitor and with two; Alt+Tab and Alt+Esc |
 | `menu1` `zoom1` `anim1` `anim2` `min1` `min2` | Menus with the mouse, interface size, animations, minimizing and restoring |
 | `gest1` `keys1` | Touchpad gestures (simulated), shortcuts and arrangements |
 | `pm1` `pm2` `exec1` | Program Manager, Run, changing icons, the surprise |
@@ -109,6 +110,7 @@ The suites count on a 1600×1000 screen and an interface in English; `pt1` repea
 | `theme1` `dark1` `csd1` `xdg1` `foot1` | Other people's programs: theme, dark mode, frames and accents, default programs, the foot configuration |
 | `snd1` `imp1` `mines1` `gpg1` | Sounds, bringing from Windows 3.1, Minefield, gpg and ssh passphrases |
 | `ses1` `conf1` `out1` | Crashes of river and of the window manager, configuration folder replaced, a monitor that goes away |
+| `hot1` `mouse1` | The monitor and the only mouse going away and coming back, as those that sleep do |
 | `power1` | Idle, nothing wakes the processor |
 | `lid1` `pwr1` | Lid and power button. They suspend and restart the VM: they go last |
 

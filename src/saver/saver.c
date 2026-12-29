@@ -190,6 +190,10 @@ static void t_frame(void *d, struct wl_touch *w) {}
 static void t_cancel(void *d, struct wl_touch *w) {}
 static const struct wl_touch_listener tch_l = { .down = t_down, .up = t_up, .motion = t_motion, .frame = t_frame, .cancel = t_cancel };
 static void caps(void *d, struct wl_seat *s, uint32_t c) {
+	// um mouse sem fio dorme com o protetor na tela: ao voltar, o wl_pointer e' outro
+	if (!(c & WL_SEAT_CAPABILITY_POINTER) && ptr) { wl_pointer_release(ptr); ptr = NULL; }
+	if (!(c & WL_SEAT_CAPABILITY_KEYBOARD) && kbd) { wl_keyboard_release(kbd); kbd = NULL; }
+	if (!(c & WL_SEAT_CAPABILITY_TOUCH) && tch) { wl_touch_release(tch); tch = NULL; }
 	if (c & WL_SEAT_CAPABILITY_POINTER && !ptr) wl_pointer_add_listener(ptr = wl_seat_get_pointer(s), &ptr_l, NULL);
 	if (c & WL_SEAT_CAPABILITY_KEYBOARD && !kbd) wl_keyboard_add_listener(kbd = wl_seat_get_keyboard(s), &kbd_l, NULL);
 	if (c & WL_SEAT_CAPABILITY_TOUCH && !tch) wl_touch_add_listener(tch = wl_seat_get_touch(s), &tch_l, NULL);

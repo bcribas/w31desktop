@@ -19,5 +19,16 @@ app f foot -c ~/foot31/foot.ini -T prompt sh ~/foot31/cores.sh; waitwin 1; sleep
     check('80 colunas por 25 linhas', sh('cat ~/foot31/tam').strip() == '25 80', sh('cat ~/foot31/tam')); n = {i: count(im, rgb(d[f'{p}{i}'])) for p in ('regular', 'bright') for i in range(1, 7)}; check('as cores na tela sao exatamente essas', all(v > 700 for v in n.values()) and count(im, (0, 0, 0)) > im.size[0] * im.size[1] * .5, n)
     check('a letra e\' de bitmap: sem tons intermediarios', len(im.getcolors(1 << 20)) <= 24, len(im.getcolors(1 << 20))); check('negrito fica na cor clara', count(im, (255, 255, 255)) > 100)
     sh('w31ctl win-focus ' + w.id); time.sleep(.3); key('ctrl-shift-f10'); time.sleep(.8); im = grab().crop((w.x, w.y, w.x + w.w, w.y + w.h)); shot('foot-claro'); check('Ctrl+Shift+F10: o tema claro', count(im, (255, 255, 255)) > im.size[0] * im.size[1] * .5 and count(im, rgb(l['regular4'])) > 700)
-finally: sh('killapps; rm -rf ~/foot31')
+    # por ssh: um TERM que todo computador conhece. E as teclas que os programas de terminal esperam: Ctrl+V chega a eles mesmo com uma imagem copiada, Ctrl+Shift+V cola texto, Shift+Enter e' diferente de Enter
+    subprocess.run(SSH + ['cat > ~/foot31/le.py'], input=r"""
+import os, select, time, tty
+tty.setraw(0); os.write(1, b'\x1b[?2004h\x1b[>1u'); open('/home/dev/foot31/pronto', 'w').close(); b = b''; e = time.time() + 20
+while time.time() < e:
+    if select.select([0], [], [], .2)[0]: b += os.read(0, 4096); open('/home/dev/foot31/veio', 'w').write(os.environ['TERM'] + ' ' + repr(b))
+""", text=True)
+    def cola(tecla, copia):
+        sh(f'killapps; rm -f ~/foot31/pronto ~/foot31/veio; {copia} >/dev/null 2>&1; app f foot -c ~/foot31/foot.ini python3 /home/dev/foot31/le.py; waitwin 1; for i in $(seq 40); do [ -e ~/foot31/pronto ] && break; sleep .1; done; sleep .4'); key(tecla); time.sleep(.6); return sh('cat ~/foot31/veio').strip()
+    IMG = 'convert -size 40x30 xc:red ~/foot31/v.png; setsid wl-copy -t image/png < ~/foot31/v.png'; v = cola('ctrl-v', IMG); check('Ctrl+V chega ao programa com uma imagem copiada', v == r"xterm-256color b'\x1b[118;5u'", v)
+    v = cola('ctrl-shift-v', 'setsid wl-copy oi'); check('Ctrl+Shift+V cola texto', v.endswith(r"b'\x1b[200~oi\x1b[201~'"), v); v = cola('shift-ret', 'true'); check('Shift+Enter nao e\' um Enter', v.endswith(r"b'\x1b[13;2u'"), v)
+finally: sh('pkill -x wl-copy; killapps; rm -rf ~/foot31')
 finish()

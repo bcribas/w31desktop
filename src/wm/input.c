@@ -320,6 +320,9 @@ void op_begin(enum op_type t, struct win *w, int edges) {
 	wm.op.sy = t == OP_ICON ? w->iy : w->y;
 	wm.op.sw = w->w; wm.op.sh = w->h;
 	wm.op.dx = wm.op.dy = 0;
+	wm.op.on = NULL;
+	wm.op.in = wm.op.side = 0;
+	wm.op.back = w->tile ? w->saved : (struct rect){ w->x, w->y, w->w, w->h };
 	dirty();
 }
 
@@ -361,6 +364,62 @@ static void kbop_key(uint32_t sym, uint32_t mods) {
 	else win_resize(w, (w->do_propose ? w->pw : w->w) + dx, (w->do_propose ? w->ph : w->h) + dy);
 }
 
+// Arrastando uma janela ate a borda da tela: a moldura para ali e so passa se a mao insistir. E com o ponteiro encostado na propria borda, uma
+// moldura mostra a metade ou o canto em que a janela encaixa se for solta. Onde ha outro monitor do lado nada disso vale: ela segue para ele.
+enum { HOLD = 24, E_LEFT = 1, E_RIGHT = 2, E_TOP = 4, E_BOTTOM = 8 };
+static int open_edges(const struct output *o) { // os lados deste monitor, na altura do ponteiro, em que a tela continua
+	const struct output *v;
+	int e = 0;
+	const int x = wm.ptr_x, y = wm.ptr_y;
+	wl_list_for_each(v, &wm.outputs, link) {
+		if (v == o) continue;
+		const bool rows = y >= v->r.y && y < v->r.y + v->r.h, cols = x >= v->r.x && x < v->r.x + v->r.w;
+		if (rows && v->r.x + v->r.w == o->r.x) e |= E_LEFT;
+		if (rows && v->r.x == o->r.x + o->r.w) e |= E_RIGHT;
+		if (cols && v->r.y + v->r.h == o->r.y) e |= E_TOP;
+		if (cols && v->r.y == o->r.y + o->r.h) e |= E_BOTTOM;
+	}
+	return e;
+}
+static int edges_in(struct win *w, const struct rect *a, int x, int y, int *over) { // lados que uma janela em x, y nao passa; over: quanto passa dos outros
+	int b, t, e = 0;
+	frame_size(w, &b, &t);
+	over[0] = a->x - (x - b);
+	over[1] = x + w->w + b - (a->x + a->w);
+	over[2] = a->y - (y - b - t);
+	over[3] = y + w->h + b - (a->y + a->h);
+	for (int i = 0; i < 4; i++) if (over[i] <= 0) e |= 1 << i;
+	return e;
+}
+static void edge_hold(struct win *w, int *x, int *y) {
+	struct output *o = output_cur();
+	if (!o || w->bar) return;
+	int over[4];
+	if (wm.op.on != o) { // comecando, ou chegando a outro monitor: o que ja estava para fora de um lado nao resiste nele
+		wm.op.in = wm.op.on ? 0 : edges_in(w, &o->area, wm.op.sx, wm.op.sy, over);
+		wm.op.on = o;
+	}
+	wm.op.in |= edges_in(w, &o->area, *x, *y, over);
+	const int closed = wm.op.in & ~open_edges(o), hold = zi(HOLD);
+	for (int i = 0; i < 4; i++) {
+		if (over[i] <= 0 || !(closed & 1 << i)) continue;
+		const int back = over[i] < hold || i == 2 ? over[i] : hold; // por cima nao passa nunca: a barra de titulo sumiria
+		if (i < 2) *x += i ? -back : back;
+		else *y += i == 3 ? -back : back;
+	}
+}
+static int drag_side(struct win *w) { // onde ela encaixa se for solta agora
+	struct output *o = output_cur();
+	if (!o || !win_can_max(w) || (abs(wm.op.dx) < 8 && abs(wm.op.dy) < 8)) return 0;
+	const int x = wm.ptr_x - o->r.x, y = wm.ptr_y - o->r.y, W = o->r.w, H = o->r.h, near = (W < H ? W : H) / 6; // perto do canto
+	const int at = ((x <= 0 ? E_LEFT : 0) | (x >= W - 1 ? E_RIGHT : 0) | (y <= 0 ? E_TOP : 0) | (y >= H - 1 ? E_BOTTOM : 0)) & ~open_edges(o);
+	if (!at) return 0;
+	const bool side = at & (E_LEFT | E_RIGHT), pole = at & (E_TOP | E_BOTTOM);
+	const bool l = at & E_LEFT || (pole && x < near), r = at & E_RIGHT || (pole && x >= W - near);
+	const bool u = at & E_TOP || (side && y < near), d = at & E_BOTTOM || (side && y >= H - near);
+	return l ? (u ? 4 : d ? 6 : -1) : r ? (u ? 5 : d ? 7 : 1) : u ? 2 : 3;
+}
+
 static void op_manage(void) {
 	struct win *w = wm.op.w;
 	if (!wm.op.type || !wm.seat) return;
@@ -381,11 +440,18 @@ static void op_manage(void) {
 	if (w && wm.op.type == OP_RESIZE) river_window_v1_inform_resize_end(w->obj);
 	bool click = abs(wm.op.dx) < 3 && abs(wm.op.dy) < 3;
 	enum op_type t = wm.op.type;
+	const int side = w && t == OP_MOVE && wm.op.side ? drag_side(w) : 0;
+	outline((struct rect){ 0 });
 	wm.op.type = OP_NONE;
 	wm.op.w = NULL;
 	wm.changed = true;
 	if (w && w->bar) bar_save(w);
-	if (t == OP_ICON && w && click) menu_window(w); // clique simples no icone abre o menu, como no original
+	if (side) {
+		win_tile_on(w, output_cur(), side);
+		if (wm.op.back.w > 0) w->saved = wm.op.back;
+		win_manage(w); // a vez dela nesta sequencia ja passou
+	}
+	if (t == OP_ICON && w && click && ptr) menu_window(w); // clique simples no icone abre o menu, como no original
 }
 
 void input_render(void) {
@@ -404,8 +470,13 @@ void input_render(void) {
 			}
 		}
 		if (w->tile) break;
+		edge_hold(w, &nx, &ny);
 		w->x = nx; w->y = ny;
 		win_clamp(w);
+		int side = drag_side(w);
+		if (side == wm.op.side) break;
+		wm.op.side = side;
+		outline(side ? tile_rect(output_cur(), side) : (struct rect){ 0 });
 		break;
 	case OP_RESIZE:
 		w->x = wm.op.edges & 4 ? wm.op.sx + wm.op.sw - w->w : wm.op.sx;
@@ -747,7 +818,25 @@ void input_tick(void) {
 	key_do(rep_key);
 }
 
+static void op_drop(void) { // quem arrastava sumiu: a soltura nunca vai chegar, e uma operacao aberta impediria todas as outras
+	if (!wm.op.type) return;
+	wm.op.side = 0;
+	if (wm.op.started) wm.op.release = true;
+	else { wm.op.type = OP_NONE; wm.op.w = NULL; }
+	dirty();
+}
 static void seat_caps(void *d, struct wl_seat *s, uint32_t c) {
+	// O unico mouse dormiu (Bluetooth) ou saiu da tomada: o wl_pointer dele morreu para sempre. Quando voltar, e' preciso pedir outro.
+	if (!(c & WL_SEAT_CAPABILITY_POINTER) && ptr) {
+		under = NULL;
+		unpress();
+		op_drop();
+		if (shape) wp_cursor_shape_device_v1_destroy(shape);
+		wl_pointer_release(ptr);
+		shape = NULL;
+		ptr = NULL;
+	}
+	if (!(c & WL_SEAT_CAPABILITY_KEYBOARD) && kbd) { rep_at = 0; wl_keyboard_release(kbd); kbd = NULL; }
 	if (c & WL_SEAT_CAPABILITY_POINTER && !ptr) {
 		ptr = wl_seat_get_pointer(s);
 		wl_pointer_add_listener(ptr, &ptr_l, NULL);
@@ -769,6 +858,7 @@ void input_forget(struct win *w) {
 	if (under && under->kind == H_PART && under->data == w) under = NULL;
 	if (wm.op.w == w) { // a operacao termina na mesma sequencia manage
 		if (wm.op.started && wm.seat) river_seat_v1_op_end(wm.seat);
+		outline((struct rect){ 0 });
 		wm.op.type = OP_NONE;
 		wm.op.w = NULL;
 	}
