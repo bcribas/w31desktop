@@ -30,5 +30,9 @@ while time.time() < e:
         sh(f'killapps; rm -f ~/foot31/pronto ~/foot31/veio; {copia} >/dev/null 2>&1; app f foot -c ~/foot31/foot.ini python3 /home/dev/foot31/le.py; waitwin 1; for i in $(seq 40); do [ -e ~/foot31/pronto ] && break; sleep .1; done; sleep .4'); key(tecla); time.sleep(.6); return sh('cat ~/foot31/veio').strip()
     IMG = 'convert -size 40x30 xc:red ~/foot31/v.png; setsid wl-copy -t image/png < ~/foot31/v.png'; v = cola('ctrl-v', IMG); check('Ctrl+V chega ao programa com uma imagem copiada', v == r"xterm-256color b'\x1b[118;5u'", v)
     v = cola('ctrl-shift-v', 'setsid wl-copy oi'); check('Ctrl+Shift+V cola texto', v.endswith(r"b'\x1b[200~oi\x1b[201~'"), v); v = cola('shift-ret', 'true'); check('Shift+Enter nao e\' um Enter', v.endswith(r"b'\x1b[13;2u'"), v)
+    # o apelido que os READMEs recomendam cala o aviso do xdg-toplevel-icon ("foot top"), e so ele: um erro de verdade ainda aparece
+    ap = {re.search(r"^alias foot='(.*)'$", open(f'{ROOT}/{f}').read(), re.M)[1] for f in ('README.md', 'README.pt-BR.md')}; check('os dois READMEs dao o mesmo apelido', len(ap) == 1, ap); ap = ap.pop()
+    v = sh(f'{ap} -c ~/foot31/foot.ini true 2>&1'); check('com o apelido, nenhum aviso', v.strip() == '', v); v = sh(f'{ap} -c ~/foot31/foot.ini top -b -n1 2>&1; echo saiu $?'); check('e um programa com opcoes roda', v.strip() == 'saiu 0', v)
+    sh('printf "[main]\nnao-existe=1\n" > ~/foot31/ruim.ini'); v = sh(f'{ap} -c ~/foot31/ruim.ini true 2>&1'); check('erro na configuracao continua a aparecer', 'nao-existe' in v, v)
 finally: sh('pkill -x wl-copy; killapps; rm -rf ~/foot31')
 finish()

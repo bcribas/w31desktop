@@ -104,7 +104,7 @@ The suites count on a 1600×1000 screen and an interface in English; `pt1` repea
 | `fm1` `fm2` `fm3`* | File Manager; in `fm3`, network folders and a USB drive |
 | `ctl1` `ctl2` `ctl3` `net1`* `mon2` `dflt1` | Control Panel; in `net1`, simulated Wi‑Fi and a printer; two monitors; OK without touching anything changes nothing |
 | `en1` `pt1` | Every dialog in English and in Portuguese |
-| `bar1` `bar2` `note1` `osd1` `bat1` | Bar, notifications, volume and brightness, battery (simulated) |
+| `bar1` `bar2` `bar3` `note1` `osd1` `bat1` | Bar and its launchers, notifications, volume and brightness, battery (simulated) |
 | `sav1` `lock1` `awake1` | Savers, lock, a video that keeps the screen on |
 | `share1` `xdpw1` `obs1` `shot1` | Screen sharing in Firefox, Chromium and OBS; screenshots |
 | `theme1` `dark1` `csd1` `xdg1` `foot1` | Other people's programs: theme, dark mode, frames and accents, default programs, the foot configuration |

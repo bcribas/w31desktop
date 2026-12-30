@@ -7,7 +7,7 @@
 # lid1 e pwr1 suspendem e reiniciam a VM: por ultimo.
 # Saida completa de cada suite em tests/out/<suite>.log; na tela so falhas e o resumo.
 cd "$(dirname "$0")/.."; mkdir -p tests/out
-suites=(${@:-share1 pm1 wm1 wm2 lock1 ov12 bar1 bar2 wm3 edge1 alt1 win1 menu1 anim1 anim2 min1 min2 gest1 zoom1 dark1 xdpw1 theme1 csd1 gpg1 xdg1 power1 out1 obs1 keys1 ctl1 ctl2 ctl3 mon2 fm1 fm2 bat1 snd1 osd1 shot1 note1 awake1 ins1 exec1 foot1 imp1 mines1 pm2 sav1 hot1 mouse1 conf1 ses1 dflt1 en1 pt1 edge2 lid1 pwr1}); vms=()
+suites=(${@:-share1 pm1 wm1 wm2 lock1 ov12 bar1 bar2 bar3 wm3 edge1 alt1 win1 menu1 anim1 anim2 min1 min2 gest1 zoom1 dark1 xdpw1 theme1 csd1 gpg1 xdg1 power1 out1 obs1 keys1 ctl1 ctl2 ctl3 mon2 fm1 fm2 bat1 snd1 osd1 shot1 note1 awake1 ins1 exec1 foot1 imp1 mines1 pm2 sav1 hot1 mouse1 conf1 ses1 dflt1 en1 pt1 edge2 lid1 pwr1}); vms=()
 for f in vm/vm[0-2].pid; do kill -0 "$(cat $f 2>/dev/null)" 2>/dev/null && vms+=(${f//[^0-9]/}); done
 [ -n "$VMS" ] && vms=($VMS) # VMS="1" tests/run.sh net1: so nessa
 [ ${#suites[@]} -lt ${#vms[@]} ] && vms=(${vms[@]:0:${#suites[@]}})

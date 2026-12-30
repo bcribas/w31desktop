@@ -108,7 +108,7 @@ The second use on the laptop yielded eight notes:
 The tests found two more defects: a program uninstalled and installed again did not return to Program Manager, and the volume keys went
 dead between updating the package and leaving the session.
 
-## December 28 and 29: 0.1.0-8 to 0.1.0-10
+## December 28 to 30: 0.1.0-8 to 0.1.0-11
 
 0.1.0-8 brought the repository and the documentation in English. 0.1.0-9 made the refresh rate chosen in Displays take effect, and was the first
 one published. A day of use on a desktop computer, with an HDMI monitor and a Bluetooth mouse, yielded five more notes, answered in 0.1.0-10:
@@ -120,6 +120,13 @@ one published. A day of use on a desktop computer, with an HDMI monitor and a Bl
 | Alt+Tab goes through minimized windows | Not anymore, and neither does Alt+Esc. A border shows where the focus is going |
 | After the lock, the monitor comes back at 59 Hz | The monitor disconnects when it sleeps. The saved arrangement was requested before it was ready; now it waits, and insists |
 | The window manager stopped answering the mouse | The Bluetooth mouse slept and came back as another device, and we kept listening to the old one. The same went for our programs and the savers |
+
+And, with 0.1.0-10 installed, two more, answered in 0.1.0-11:
+
+| Note | What changed |
+|---|---|
+| foot on the bar does not open a new window on every click | The bar went to the window already open. For terminals, every click now opens one more; other programs stay as they were |
+| `foot top` prints a warning about `xdg-toplevel-icon` | It comes from foot, about something river does not have, and does no harm. The README shows how to silence it |
 
 ## What was learned
 

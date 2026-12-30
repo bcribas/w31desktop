@@ -90,6 +90,7 @@ lê o teclado, o mouse e o cursor que você ajustou nele, mas não muda nada da 
 | Super+F11 | Tela cheia |
 | Super+Shift+Espaço | Próximo layout de teclado |
 | Print, Shift+Print | Foto da tela (ou de um pedaço) em Imagens e na área de transferência, com um som e um clarão |
+| Clique num atalho da barra | Abre o programa, ou vai até a janela dele se já estiver aberto. Ctrl+clique ou o botão do meio abrem mais uma; os terminais abrem mais uma a cada clique |
 | Teclas de volume e de brilho | Mudam de 5 em 5% e mostram uma barra com a porcentagem; o volume também toca um som curto |
 | Super+Shift+R | Relê a configuração sem fechar nada |
 
@@ -190,6 +191,14 @@ os programas que rodam em terminal.
 Quem busca a imagem é o próprio programa, com o `wl-paste` (pacote `wl-clipboard`), então isso vale para programas que rodam no seu
 computador, não para os que estão do outro lado de um ssh. Se você já tem um `foot.ini`, basta acrescentar `term=xterm-256color` em
 `[main]`.
+
+Aberto de dentro de outro terminal (`foot top`), o foot 1.28 escreve `compositor does not implement the xdg-toplevel-icon protocol`. É só um
+aviso, e nada deixa de funcionar: o river não tem esse protocolo, que dá um ícone próprio a cada janela. O `foot.ini` não tem opção para
+calá-lo; uma linha no `~/.bashrc` tem, e os erros de verdade continuam aparecendo:
+
+```sh
+alias foot='foot --log-level=error'
+```
 
 ## Consumo de energia
 

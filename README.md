@@ -91,6 +91,7 @@ and cursor settings you made in it, but changes nothing in its configuration.
 | Super+F11 | Full screen |
 | Super+Shift+Space | Next keyboard layout |
 | Print, Shift+Print | Screenshot (or part of the screen) to Pictures and to the clipboard, with a sound and a flash |
+| Click on a bar launcher | Opens the program, or goes to its window if it is already open. Ctrl+click or the middle button open one more; terminals open one more on every click |
 | Volume and brightness keys | Change by 5% and show a percentage bar; volume also plays a short sound |
 | Super+Shift+R | Reread the configuration without closing anything |
 
@@ -191,6 +192,14 @@ It is also what we recommend for programs such as Claude Code. Compared using it
 
 The program itself fetches the image, with `wl-paste` (package `wl-clipboard`), so this works for programs running on your computer, not
 for those on the other side of an ssh connection. If you already have a `foot.ini`, just add `term=xterm-256color` under `[main]`.
+
+When started from another terminal (`foot top`), foot 1.28 prints `compositor does not implement the xdg-toplevel-icon protocol`. It is only a
+warning and nothing stops working: river does not have this protocol, which gives each window an icon of its own. `foot.ini` has no option to
+silence it; a line in `~/.bashrc` does, and real errors still show up:
+
+```sh
+alias foot='foot --log-level=error'
+```
 
 ## Power consumption
 

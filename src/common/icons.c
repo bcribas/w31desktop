@@ -30,6 +30,7 @@ static char *cur_wmclass;
 static int cur_rank; // idioma do Name ja lido: 0 nenhum, 1 generico, 2 exato
 static void add_words(char **to, const char *v) { char *t = *to ? fmt("%s;%s", *to, v) : strdup(v); free(*to); *to = t; } // nos dois idiomas
 static void desk_cb(const char *sec, const char *k, const char *v) {
+	if (!strcmp(sec, "Desktop Action new-window") && !strcmp(k, "Exec")) setstr(&cur_app->more, v); // "ptyxis" sozinho so mostra a que ja existe
 	if (strcmp(sec, "Desktop Entry")) return;
 	if (!strcmp(k, "Icon")) setstr(&cur_app->icon, v);
 	else if (!strcmp(k, "Exec")) setstr(&cur_app->exec, v);
@@ -58,7 +59,7 @@ static struct app *app_read(const char *path) {
 void app_free(struct app *a) {
 	if (!a) return;
 	free(a->id); free(a->name); free(a->icon); free(a->exec); free(a->categories);
-	free(a->path); free(a->tryexec); free(a->generic); free(a->keywords);
+	free(a->path); free(a->tryexec); free(a->more); free(a->generic); free(a->keywords);
 	free(a);
 }
 

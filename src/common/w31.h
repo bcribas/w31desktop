@@ -97,7 +97,7 @@ void d_frame(cairo_t *c, double W, double H, const char *title, int flags, int p
 int frame_zone(double W, double H, double x, double y, int flags);
 
 // ---- icons.c
-struct app { char *id, *name, *icon, *exec, *path, *categories, *tryexec, *generic, *keywords; bool terminal, nodisplay; };
+struct app { char *id, *name, *icon, *exec, *more, *path, *categories, *tryexec, *generic, *keywords; bool terminal, nodisplay; }; // more: abre mais uma janela, se for outro comando
 struct app *app_load(const char *id);            // le de novo do disco (sem cache); app_free depois
 void app_free(struct app *a);
 int apps_scan(struct app ***out);                 // todos os visiveis no menu, em ordem alfabetica

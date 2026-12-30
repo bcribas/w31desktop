@@ -672,6 +672,7 @@ static void keyed(struct uiwin *u, uint32_t sym, uint32_t mods, const char *utf)
 	else if (vol_win && (up || dn)) vol_step(up ? -1 : 1);
 }
 
+static bool many(const struct app *a) { return a->categories && strstr(a->categories, "TerminalEmulator"); } // terminais: cada clique abre mais um, como o Super+Enter
 static void button(struct uiwin *u, double x, double y, int b, bool down, bool dbl) {
 	int i = seg_at(x);
 	tip_close();
@@ -682,9 +683,9 @@ static void button(struct uiwin *u, double x, double y, int b, bool down, bool d
 		if (was < 0 || was != i) return;
 		if (seg[i].t == S_CUT) {
 			struct app *a = cuts[seg[i].i].app;
-			struct wmwin *w = b == 1 && !(ui_mods & UM_CTRL) ? find_win(a->id, NULL) : NULL;
+			struct wmwin *w = b == 1 && !(ui_mods & UM_CTRL) && !many(a) ? find_win(a->id, NULL) : NULL;
 			if (w) wm_cmd("win-focus %s\n", w->id); // ja aberto: vai ate ele; Ctrl ou botao do meio abre outro
-			else app_run(a->exec, a->path, a->terminal);
+			else app_run(a->more && find_win(a->id, NULL) ? a->more : a->exec, a->path, a->terminal);
 		} else if (seg[i].t == S_DESK) wm_cmd("overview%s\n", "");
 		else if (seg[i].t == S_TRAY) tray_click(seg[i].i, b, seg[i].x);
 		return;

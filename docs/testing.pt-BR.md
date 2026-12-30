@@ -102,7 +102,7 @@ As suítes contam com tela de 1600×1000 e interface em inglês; a `pt1` repete 
 | `fm1` `fm2` `fm3`* | Gerenciador de Arquivos; na `fm3`, pastas de rede e pen drive |
 | `ctl1` `ctl2` `ctl3` `net1`* `mon2` `dflt1` | Painel de Controle; na `net1`, Wi‑Fi simulado e impressora; dois monitores; OK sem mexer não muda nada |
 | `en1` `pt1` | Todos os diálogos em inglês e em português |
-| `bar1` `bar2` `note1` `osd1` `bat1` | Barra, notificações, volume e brilho, bateria (simulada) |
+| `bar1` `bar2` `bar3` `note1` `osd1` `bat1` | Barra e os atalhos dela, notificações, volume e brilho, bateria (simulada) |
 | `sav1` `lock1` `awake1` | Protetores, bloqueio, vídeo que não deixa a tela apagar |
 | `share1` `xdpw1` `obs1` `shot1` | Compartilhar a tela no Firefox, no Chromium e no OBS; foto da tela |
 | `theme1` `dark1` `csd1` `xdg1` `foot1` | Os programas dos outros: tema, modo escuro, moldura e acentos, programas padrão, a configuração do foot |

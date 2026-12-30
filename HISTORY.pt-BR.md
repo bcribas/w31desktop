@@ -108,7 +108,7 @@ O segundo uso no laptop rendeu oito notas:
 Os testes acharam mais dois defeitos: um programa desinstalado e instalado de novo não voltava ao Gerenciador de Programas, e as
 teclas de volume ficavam mudas entre atualizar o pacote e sair da sessão.
 
-## 28 e 29 de dezembro: 0.1.0-8 a 0.1.0-10
+## 28 a 30 de dezembro: 0.1.0-8 a 0.1.0-11
 
 A 0.1.0-8 trouxe o repositório e a documentação em inglês. A 0.1.0-9 fez valer a frequência escolhida em Monitores, e foi a primeira publicada.
 Um dia de uso num computador de mesa, com monitor por HDMI e mouse Bluetooth, rendeu mais cinco notas, atendidas na 0.1.0-10:
@@ -120,6 +120,13 @@ Um dia de uso num computador de mesa, com monitor por HDMI e mouse Bluetooth, re
 | Alt+Tab passa pelas minimizadas | Não passa mais, nem o Alt+Esc. Uma borda mostra para onde vai o foco |
 | Depois do bloqueio, o monitor volta a 59 Hz | O monitor se desconecta ao dormir. O arranjo guardado era pedido antes de ele estar pronto; agora espera, e insiste |
 | O window manager parou de responder ao mouse | O mouse Bluetooth dormiu e voltou como outro aparelho, e nós continuávamos ouvindo o antigo. Valia também para os nossos programas e os protetores |
+
+E, com a 0.1.0-10 instalada, mais duas, atendidas na 0.1.0-11:
+
+| Nota | O que mudou |
+|---|---|
+| O foot na barra não abre uma janela nova a cada clique | A barra ia até a janela já aberta. Nos terminais, agora cada clique abre mais uma; nos outros programas continua como era |
+| `foot top` escreve um aviso sobre `xdg-toplevel-icon` | É do foot, por algo que o river não tem, e não atrapalha nada. O README mostra como calá-lo |
 
 ## O que se aprendeu
 
