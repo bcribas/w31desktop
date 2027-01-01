@@ -1,0 +1,42 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-SHOT 1 "2027\-01\-01" "w31 0.1.0" "Manual do w31"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NOME
+w31\-shot \- tira uma foto da tela do desktop w31
+.SH SINOPSE
+.B w31\-shot
+.RB [ \-\-area ]
+.SH DESCRIÇÃO
+Salva a tela inteira como uma imagem PNG na pasta de imagens, com a data e a hora no nome, e a copia para a área de transferência. O som
+e o clarão só vêm depois que o arquivo está pronto. Se não der certo, um aviso diz por quê.
+.PP
+As teclas Print e Shift+Print o chamam.
+.SH OPÇÕES
+.TP
+.B \-\-area
+Só um pedaço da tela, escolhido arrastando o mouse. Esc desiste.
+.SH CÓDIGO DE SAÍDA
+.TP
+.B 0
+A foto está salva, ou a pessoa desistiu.
+.TP
+.B 1
+Não foi possível tirá-la ou salvá-la.
+.SH NOTAS
+Usa o
+.BR grim (1)
+para a foto, o
+.BR slurp (1)
+para escolher o pedaço e o
+.BR wl\-copy (1)
+para a área de transferência.
+.SH VEJA TAMBÉM
+.BR w31 (7),
+.BR xdg\-user\-dir (1),
+.BR grim (1),
+.BR slurp (1)

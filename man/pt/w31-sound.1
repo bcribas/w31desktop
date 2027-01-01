@@ -1,0 +1,97 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-SOUND 1 "2027\-01\-01" "w31 0.1.0" "Manual do w31"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NOME
+w31\-sound \- toca o som de um acontecimento do desktop w31
+.SH SINOPSE
+.B w31\-sound
+.I evento
+.br
+.B w31\-sound \-\-file
+.I caminho\-ou\-nome
+.SH DESCRIÇÃO
+Toca o que o Painel de Controle, Som, diz para aquele evento, e espera terminar. Um evento de cada vez: enquanto um toca, os outros são
+pulados, para que uma rajada de avisos não vire barulho. Usa o
+.BR pw\-play (1),
+o
+.BR paplay (1)
+ou o
+.BR aplay (1),
+o primeiro que funcionar.
+.SH OPÇÕES
+.TP
+.BI \-\-file " caminho\-ou\-nome"
+Toca um arquivo, ou um dos sons que vêm no pacote, pelo nome, mesmo com os sons desligados.
+.SS Eventos
+.TP
+.B start
+Início da sessão.
+.TP
+.B exit
+Fim da sessão.
+.TP
+.B notify
+Aviso de um programa.
+.TP
+.B asterisk
+Janela de mensagem.
+.TP
+.B question
+Janela de pergunta.
+.TP
+.B exclamation
+Alerta.
+.TP
+.B stop
+Erro.
+.TP
+.B shot
+Foto da tela.
+.TP
+.B volume
+Mudança de volume.
+.TP
+.B mines\-win
+Campo Minado: venceu.
+.TP
+.B mines\-boom
+Campo Minado: uma mina.
+.SH CÓDIGO DE SAÍDA
+.TP
+.B 0
+Tocou, ou não havia nada a tocar.
+.TP
+.B 1
+O arquivo não pode ser lido, ou nenhum programa conseguiu tocá-lo.
+.SH VARIÁVEIS DE AMBIENTE
+.TP
+.B W31_SHARE
+Onde estão os sons de fábrica. Sem ela,
+.IR /usr/share/w31 .
+.SH ARQUIVOS
+.TP
+.I \(ti/.config/w31/sounds.ini
+O que toca em cada evento. Veja
+.BR w31.ini (5).
+.TP
+.I /usr/share/w31/sounds.ini
+As escolhas de fábrica.
+.TP
+.I /usr/share/w31/sounds
+Os sons que vêm no pacote.
+.SH EXEMPLOS
+.TP
+.B w31\-sound \-\-file bell.wav
+Um dos nossos.
+.TP
+.B make; w31\-sound asterisk
+Um sino no fim de uma tarefa demorada.
+.SH VEJA TAMBÉM
+.BR w31 (7),
+.BR w31.ini (5),
+.BR w31\-control (1)

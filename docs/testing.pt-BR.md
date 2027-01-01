@@ -6,7 +6,7 @@ A regra do projeto: **toda mudança traz um teste, que fica e roda nas versões 
 
 | Camada | Onde roda | O que confere |
 |---|---|---|
-| Sem tela (`tests/unit`) | No computador, na VM e ao gerar o RPM | Leitura de arquivos, inclusive estragados de propósito; regras do Campo Minado; bateria; protetores; configuração dos monitores; scripts da sessão; se ícones, sons, textos, atalhos e documentação combinam entre si |
+| Sem tela (`tests/unit`) | No computador, na VM e ao gerar o RPM | Leitura de arquivos, inclusive estragados de propósito; regras do Campo Minado; bateria; protetores; configuração dos monitores; scripts da sessão; se ícones, sons, textos, atalhos e documentação combinam entre si; se os manuais contam tudo o que os programas aceitam |
 | Com tela (`tests/*.py`) | Em máquinas virtuais | O desktop de verdade, usado com teclado e mouse, com os programas de todo dia abertos |
 
 Nada das suítes de tela mexe no seu computador: elas compilam, instalam e reiniciam a sessão dentro das VMs, que só escutam em `127.0.0.1`.
@@ -108,6 +108,7 @@ As suítes contam com tela de 1600×1000 e interface em inglês; a `pt1` repete 
 | `theme1` `dark1` `csd1` `xdg1` `foot1` | Os programas dos outros: tema, modo escuro, moldura e acentos, programas padrão, a configuração do foot |
 | `snd1` `imp1` `mines1` `gpg1` | Sons, trazer do Windows 3.1, Campo Minado, senhas do gpg e do ssh |
 | `ses1` `conf1` `out1` | Quedas do river e do window manager, pasta de configuração trocada, monitor que some |
+| `man1` | O que os manuais prometem na linha de comando: códigos de saída, saída do `w31ctl`, exemplos |
 | `hot1` `off1` `mouse1` | O monitor e o único mouse que somem e voltam, como os que dormem; a tela apagada por inatividade continua apagada |
 | `power1` | Parado, nada acorda o processador |
 | `lid1` `pwr1` | Tampa e botão de ligar. Suspendem e reiniciam a VM: vão por último |
@@ -155,6 +156,8 @@ finish()
 
 Acrescente o nome dela à lista de `tests/run.sh`. O que não precisa de tela vai em `tests/unit`: funções em C na `base.c`, scripts da sessão na
 `session.py`, coisas que têm de combinar entre si na `consist.py`.
+
+Uma opção, ação, atalho, chave de configuração ou programa novo faz a `manual.py` falhar até que as páginas de `man/` e de `man/pt` falem dele.
 
 O que já custou tempo:
 

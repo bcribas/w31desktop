@@ -36,5 +36,8 @@ if [ -f antigo.rpm ]; then
 	check "a configuracao da pessoa ficou como estava" 'cmp ini.antes ~/.config/w31/wm.ini'
 fi
 check "o pacote esta inteiro no disco" 'rpm -V w31'
+inst man-db glibc-langpack-pt; le() { LC_ALL=$1 MANWIDTH=80 man $2 2>&1 | head -12; } # as paginas, como cada pessoa as ve
+check "man w31 em ingles" 'le en_US.UTF-8 w31 | grep -q "^NAME" && le en_US.UTF-8 w31-wm.ini | grep -q "^SYNOPSIS"'
+check "man w31 em portugues" 'le pt_BR.UTF-8 w31 | grep -q "^DESCRIÇÃO" && le pt_PT.UTF-8 w31-wm.ini | grep -q "^SINOPSE"'
 check "nada caiu" '! coredumpctl list --no-pager 2>/dev/null | grep -E "w31|river"'
 echo fim

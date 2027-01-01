@@ -1,0 +1,91 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-WM 1 "2027\-01\-01" "w31 0.1.0" "Manual do w31"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NOME
+w31\-wm \- gerenciador de janelas do desktop w31
+.SH SINOPSE
+.B w31\-wm
+.SH DESCRIÇÃO
+.B w31\-wm
+desenha a moldura das janelas e o menu de controle, põe as janelas minimizadas no fundo como ícones e cuida da Lista de
+Tarefas, do Alt+Tab, dos desktops, da tela com todos eles, das animações, do papel de parede, dos atalhos de teclado e dos gestos de
+três dedos.
+.PP
+Não é um compositor: é um cliente do
+.BR river (1),
+versão 0.5 ou mais nova, e quem o inicia é o
+.BR w31\-session (1).
+Não há nada a escolher na linha de comando. Tudo está em
+.BR w31\-wm.ini (5),
+e o
+.BR w31ctl (1)
+lhe dá ordens enquanto ele roda.
+.PP
+Ele pode parar, ou ser reiniciado com
+.BR "w31ctl restart" ,
+sem fechar programa nenhum: o river guarda as janelas, e cada uma volta ao seu desktop, lugar e tamanho. Se ele cair, a sessão o
+inicia de novo.
+.PP
+Para acompanhar os dedos no touchpad ele lê o aparelho por conta própria, porque o river só conta os gestos à janela que está debaixo
+do ponteiro. Uma regra udev que vem no pacote dá esse acesso, só ao touchpad, a quem está sentado ao computador.
+.SH CÓDIGO DE SAÍDA
+.TP
+.B 0
+O river encerrou a sessão.
+.TP
+.B 1
+Não há servidor Wayland, o river é antigo demais, ou já existe outro gerenciador de janelas no lugar.
+.TP
+.B 2
+A conexão com o river se perdeu por causa de um erro.
+.SH VARIÁVEIS DE AMBIENTE
+.TP
+.B W31_INPUT
+Ajustes de teclado e mouse que o
+.BR w31\-session (1)
+traz do GNOME, em pares
+.IR chave = valor
+separados por ponto e vírgula. As chaves são as da seção
+.B [input]
+de
+.BR w31\-wm.ini (5),
+que tem a última palavra.
+.TP
+.BR XKB_DEFAULT_LAYOUT ", " XKB_DEFAULT_VARIANT ", " XKB_DEFAULT_OPTIONS
+O teclado, quando a configuração não diz nada sobre ele.
+.TP
+.BR XCURSOR_THEME ", " XCURSOR_SIZE
+O ponteiro, quando a configuração não diz nada sobre ele.
+.TP
+.B W31_SOCK
+Definida pelo
+.B w31\-wm
+para os programas que ele inicia: o caminho do seu soquete.
+.SH ARQUIVOS
+.TP
+.I \(ti/.config/w31/wm.ini
+Configuração. Sem ele, vale
+.IR /usr/share/w31/wm.ini .
+.TP
+.I \(ti/.config/w31/colors.ini
+As cores de tudo. Veja
+.BR w31.ini (5).
+.TP
+.I $XDG_RUNTIME_DIR/w31.sock
+O soquete com que o
+.BR w31ctl (1)
+conversa.
+.TP
+.I $XDG_RUNTIME_DIR/w31.state
+Onde está cada janela, para sobreviver a um reinício.
+.SH VEJA TAMBÉM
+.BR w31 (7),
+.BR w31\-wm.ini (5),
+.BR w31ctl (1),
+.BR w31\-session (1),
+.BR river (1)

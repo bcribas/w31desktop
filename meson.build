@@ -81,6 +81,14 @@ install_data('session/w31-session.target', 'session/w31-gpg.socket', 'session/w3
 install_data('session/w31-share.conf', rename: 'w31', install_dir: '/etc/xdg/xdg-desktop-portal-wlr')
 install_data('session/w31-portals.conf', install_dir: get_option('datadir') / 'xdg-desktop-portal')
 
+# ---- manuais: man/ em ingles, man/pt em portugues ("pt", e nao "pt_BR": assim valem para os dois, como os textos dos programas)
+mans = ['w31.7', 'w31.ini.5', 'w31-wm.ini.5', 'w31ctl.1', 'w31-bar.1', 'w31-control.1', 'w31-fileman.1', 'w31-idle.1', 'w31-lock.1', 'w31-mines.1',
+  'w31-progman.1', 'w31-saver.1', 'w31-session.1', 'w31-share.1', 'w31-shot.1', 'w31-sound.1', 'w31-theme.1', 'w31-wm.1']
+foreach m : mans
+  install_man('man' / m)
+  install_man('man/pt' / m, locale: 'pt')
+endforeach
+
 # ---- testes que nao precisam de tela: "meson test -C build"; rodam tambem ao gerar o RPM. Os de tela estao em tests/*.py
 python = find_program('python3')
 tenv = ['W31_DATA=' + meson.project_source_root() / 'data', 'TMPDIR=' + meson.current_build_dir()]
@@ -97,3 +105,4 @@ test('windows 3.1', python, args: [files('tests/unit/import.py'), t_winres, cont
 test('monitores', python, args: [files('tests/unit/displays.py'), control], env: noleak)
 test('sessao', python, args: files('tests/unit/session.py'), env: tenv)
 test('conjunto', python, args: files('tests/unit/consist.py'), env: tenv)
+test('manuais', python, args: files('tests/unit/manual.py'), env: tenv)

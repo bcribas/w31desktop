@@ -1,0 +1,83 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-PROGMAN 1 "2027\-01\-01" "w31 0.1.0" "w31 Manual"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NAME
+w31\-progman \- Program Manager of the w31 desktop
+.SH SYNOPSIS
+.B w31\-progman
+.RB [ \-\-session ]
+.RB [ \-\-startup ]
+.br
+.B w31\-progman \-\-run
+.SH DESCRIPTION
+.B w31\-progman
+shows the installed programs as icons inside group windows, as in Windows 3.1. The groups are filled by themselves from the
+.I .desktop
+files of the system and of the user, and a program installed later shows up without a restart. Groups and items can be created, moved,
+copied, renamed and deleted; the Options menu also changes the size of the whole interface.
+.PP
+The session keeps one running: closing it ends the session, after a question.
+.SH OPTIONS
+.TP
+.B \-\-run
+Shows only the Run window, and exits when it closes. It takes a command line or part of the name, of the keywords or of the
+description of a program.
+.TP
+.B \-\-session
+This is the Program Manager of the session: closing it asks whether to end the session. Without this option, it just closes.
+.TP
+.B \-\-startup
+Also starts every item of the groups marked \(lqStart with the session\(rq in their Properties, such as the StartUp group.
+.SH KEYS
+.TP
+.B Enter
+Opens the item, or the minimized group.
+.TP
+Letters
+Go to the program whose name starts with what was typed.
+.TP
+.B Alt+Enter
+Properties.
+.TP
+.BR F7 ", " F8
+Moves or copies the item to another group.
+.TP
+.B Delete
+Deletes the item, or the empty group.
+.TP
+.BR Ctrl+F6 ", " Ctrl+Tab
+Next group.
+.TP
+.B Ctrl+F4
+Minimizes the group.
+.TP
+.BR Shift+F5 ", " Shift+F4
+Groups in cascade, or side by side.
+.TP
+.B F10
+The menu bar.
+.SH EXIT STATUS
+.TP
+.B 0
+Closed normally.
+.TP
+.B 1
+There is no Wayland server.
+.TP
+.B 2
+Unknown option.
+.SH FILES
+.TP
+.I \(ti/.config/w31/progman.ini
+The groups, written by the program itself. Without it, they are created again from scratch. See
+.BR w31.ini (5).
+.SH SEE ALSO
+.BR w31 (7),
+.BR w31.ini (5),
+.BR w31\-fileman (1),
+.BR w31\-session (1)

@@ -1,0 +1,49 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-LOCK 1 "2027\-01\-01" "w31 0.1.0" "Manual do w31"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NOME
+w31\-lock \- bloqueia a tela do desktop w31
+.SH SINOPSE
+.B w31\-lock
+.br
+.B w31\-lock \-\-wake
+.SH DESCRIÇÃO
+Bloqueia a tela com o
+.BR swaylock (1),
+nas cores escolhidas no Painel de Controle, e volta assim que ela está trancada. Para usar outro programa, crie
+.IR \(ti/.config/w31/lock ,
+executável: ele é chamado no lugar.
+.SH OPÇÕES
+.TP
+.B \-\-wake
+Acende os monitores, e insiste por alguns segundos: uma falha aqui deixaria a tela preta. Não destranca nada.
+.SH CÓDIGO DE SAÍDA
+.TP
+.B 0
+A tela está trancada; ou, com
+.BR \-\-wake ,
+todos os monitores estão acesos.
+.TP
+.B 1
+Com
+.BR \-\-wake ,
+algum monitor continua apagado.
+.PP
+Outros valores vêm do programa que bloqueia a tela.
+.SH ARQUIVOS
+.TP
+.I \(ti/.config/w31/lock
+Substitui o swaylock.
+.TP
+.I \(ti/.config/w31/colors.ini
+As cores.
+.SH VEJA TAMBÉM
+.BR w31 (7),
+.BR w31\-idle (1),
+.BR w31\-saver (1),
+.BR swaylock (1)

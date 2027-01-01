@@ -1,0 +1,96 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-SOUND 1 "2027\-01\-01" "w31 0.1.0" "w31 Manual"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NAME
+w31\-sound \- plays the sound of an event of the w31 desktop
+.SH SYNOPSIS
+.B w31\-sound
+.I event
+.br
+.B w31\-sound \-\-file
+.I path\-or\-name
+.SH DESCRIPTION
+Plays what Control Panel, Sound, says for that event, and waits for it to finish. One event at a time: while one plays, the others are
+skipped, so that a burst of notifications does not become noise. It uses
+.BR pw\-play (1),
+.BR paplay (1)
+or
+.BR aplay (1),
+the first one that works.
+.SH OPTIONS
+.TP
+.BI \-\-file " path\-or\-name"
+Plays a file, or one of the sounds that come with the package, by name, even with the sounds turned off.
+.SS Events
+.TP
+.B start
+Session start.
+.TP
+.B exit
+Session end.
+.TP
+.B notify
+Notification from a program.
+.TP
+.B asterisk
+Message window.
+.TP
+.B question
+Question window.
+.TP
+.B exclamation
+Warning.
+.TP
+.B stop
+Error.
+.TP
+.B shot
+Screenshot.
+.TP
+.B volume
+Volume changed.
+.TP
+.B mines\-win
+Minefield: won.
+.TP
+.B mines\-boom
+Minefield: a mine.
+.SH EXIT STATUS
+.TP
+.B 0
+It played, or there was nothing to play.
+.TP
+.B 1
+The file cannot be read, or no program could play it.
+.SH ENVIRONMENT
+.TP
+.B W31_SHARE
+Where the factory sounds are. Without it,
+.IR /usr/share/w31 .
+.SH FILES
+.TP
+.I \(ti/.config/w31/sounds.ini
+What plays on each event. See
+.BR w31.ini (5).
+.TP
+.I /usr/share/w31/sounds.ini
+The factory choices.
+.TP
+.I /usr/share/w31/sounds
+The sounds that come with the package.
+.SH EXAMPLES
+.TP
+.B w31\-sound \-\-file bell.wav
+One of ours.
+.TP
+.B make; w31\-sound asterisk
+A bell at the end of a long task.
+.SH SEE ALSO
+.BR w31 (7),
+.BR w31.ini (5),
+.BR w31\-control (1)

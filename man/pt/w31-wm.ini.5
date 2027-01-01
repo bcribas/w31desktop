@@ -1,0 +1,207 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-WM.INI 5 "2027\-01\-01" "w31 0.1.0" "Manual do w31"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NOME
+w31\-wm.ini \- configuração do gerenciador de janelas do desktop w31
+.SH SINOPSE
+.I \(ti/.config/w31/wm.ini
+.br
+.I /usr/share/w31/wm.ini
+.SH DESCRIÇÃO
+O que o
+.BR w31\-wm (1)
+lê: fundo, tamanho da interface, teclado, mouse, menu do fundo e atalhos. Quase tudo aqui está no Painel de Controle, que escreve neste
+arquivo sem mexer nos comentários.
+.PP
+O segundo arquivo só vale enquanto o primeiro não existe; para escrever à mão, copie-o e edite a cópia. Depois de salvar, use
+.BR "w31ctl reload" .
+O formato está descrito em
+.BR w31.ini (5).
+.SH CHAVES GERAIS
+Estas vêm antes de qualquer seção.
+.TP
+.BI "zoom = " número
+Tamanho de tudo, de 1 (pixels originais) a 4. O Painel de Controle usa 1, 1.25, 1.5, 1.75, 2, 2.5, 3 e 4. Sem ela, é escolhido pela
+densidade do monitor na primeira vez.
+.TP
+.BR "smooth\-fonts = 1" | 0
+Suaviza as bordas das letras. Sem ela, 1.
+.TP
+.BR "animation = normal" | fast | slow | off | \fImilissegundos\fP
+Velocidade das animações. Sem ela,
+.BR normal .
+.TP
+.BI "desktop = " RRGGBB
+Cor do fundo. Ganha da que está no
+.IR colors.ini .
+.TP
+.BI "wallpaper = " arquivo.png
+Papel de parede. Tem de ser uma imagem PNG; o
+.B w31\-control \-\-convert
+faz uma a partir de outro formato.
+.TP
+.BR "wallpaper\-mode = tile" | center | fill | fit | stretch
+Repete a imagem, centraliza, preenche a tela cortando o que sobra, encaixa inteira, ou estica. Sem ela,
+.BR tile .
+.TP
+.BI "wallpaper\-source = " arquivo
+A imagem que foi escolhida, antes da conversão. Só interessa ao Painel de Controle.
+.TP
+.BI "pattern = " "n n n n n n n n"
+Desenho de 8 por 8 pontos sobre o fundo: um número de 0 a 255 para cada linha.
+.TP
+.BI "font = " nome
+Fonte de toda a interface. Sem ela, Liberation Sans.
+.TP
+.BI "terminal = " comando
+O que abre um terminal. Sem ela, o Ptyxis, o foot ou o xterm, o primeiro que houver.
+.TP
+.BI "overview\-fps = " número
+Quantas vezes por segundo, no máximo, as janelas são redesenhadas na tela com todos os desktops, de 1 a 60. Sem ela, 12.
+.SH [input]
+O que não está aqui segue o GNOME; sem GNOME, o valor de fábrica. As chaves de ligar e desligar levam
+.BR 1 " ou " 0 .
+.TP
+.BI "repeat\-delay = " milissegundos
+Tempo até uma tecla apertada começar a repetir. De fábrica: 500.
+.TP
+.BI "repeat\-rate = " número
+Repetições por segundo; 0 desliga. De fábrica: 30.
+.TP
+.BI "double\-click = " milissegundos
+O maior tempo entre os dois cliques, de 100 para cima. De fábrica: 500.
+.TP
+.BR mouse\-speed ", " touchpad\-speed
+Velocidade do ponteiro, de \-1 a 1.
+.TP
+.BR mouse\-accel ", " touchpad\-accel
+.B flat
+(sempre a mesma) ou
+.B adaptive
+(depende da rapidez do movimento).
+.TP
+.BR mouse\-natural\-scroll ", " touchpad\-natural\-scroll
+O conteúdo acompanha o dedo.
+.TP
+.BR mouse\-left\-handed ", " touchpad\-left\-handed
+Troca os botões esquerdo e direito.
+.TP
+.BR mouse\-middle\-emulation ", " touchpad\-middle\-emulation
+Os dois botões juntos valem pelo do meio.
+.TP
+.B touchpad\-tap
+Um toque vale por um clique.
+.TP
+.B touchpad\-tap\-drag
+Tocar e arrastar move as coisas.
+.TP
+.BR "touchpad\-scroll = two\-finger" | edge
+Como rolar.
+.TP
+.BR "touchpad\-click = areas" | fingers
+Qual botão é um clique: pelo lugar, ou pelo número de dedos.
+.TP
+.B touchpad\-disable\-while\-typing
+Ignora o touchpad enquanto se digita.
+.TP
+.B touchpad\-gestures
+Três dedos: para os lados troca de desktop, para cima mostra todos, para baixo volta.
+.TP
+.B touchpad\-off
+Desliga o touchpad.
+.TP
+.BI "cursor\-theme = " nome
+Tema do ponteiro.
+.TP
+.BI "cursor\-size = " pixels
+Tamanho do ponteiro.
+.TP
+.BI "xkb\-layout = " "código\fR[\fP,código...\fR]\fP"
+Layouts do teclado, como
+.IR br,us .
+.TP
+.BI "xkb\-variant = " "variante\fR[\fP,variante...\fR]\fP"
+Variante de cada um, na mesma ordem.
+.TP
+.BI "xkb\-options = " "opção\fR[\fP,opção...\fR]\fP"
+Opções, como
+.IR compose:ralt .
+Os nomes estão em
+.BR xkeyboard\-config (7).
+.TP
+.BI "xkb\-model = " modelo
+Modelo do teclado.
+.TP
+.B numlock
+Liga o Num Lock ao entrar.
+.SH [menu]
+O que vem no alto do menu que o botão direito abre no fundo, nesta ordem. Cada linha é
+.IR "rótulo = comando" .
+.BR & ,
+no rótulo, vem antes da letra sublinhada. Um comando que começa com
+.B @
+é uma ação do
+.BR w31ctl (1),
+como
+.BR "@arrange tile" .
+Um rótulo que começa com
+.B \-
+desenha uma linha.
+.SH [keys]
+Cada linha é
+.IR "combinação = ação" ,
+e vale por cima dos atalhos de fábrica, que estão em
+.BR w31 (7).
+A ação
+.B none
+desliga um deles. Todas as outras estão em
+.BR w31ctl (1).
+.PP
+Uma combinação é feita de zero ou mais entre
+.BR Super ", " Ctrl ", " Alt " e " Shift ,
+e do nome de uma tecla, unidos por
+.BR + .
+Os nomes são os do XKB, em maiúsculas ou minúsculas, como
+.BR e ", " F5 ", " Page_Down ", " space ", " equal " ou " XF86AudioPlay ;
+o
+.BR wev (1)
+mostra o de cada tecla.
+.BR Button1 ", " Button2 " e " Button3
+são os botões esquerdo, do meio e direito do mouse. Um modificador sozinho, como
+.BR Super ,
+conta quando é solto sem ter sido usado com outra tecla.
+.PP
+Com a tela trancada, só funcionam as teclas de mídia e o atalho que roda o
+.BR w31\-lock .
+.SH EXEMPLOS
+.EX
+desktop = 004080
+terminal = foot
+
+[input]
+xkb\-layout = br,us
+xkb\-options = compose:ralt
+touchpad\-tap = 1
+
+[menu]
+&Terminal = @terminal
+&Firefox = firefox
+\- =
+Tile = @arrange tile
+
+[keys]
+Super+e = exec emacs
+Super+Ctrl+f = exec firefox
+Super+grave = none
+.EE
+.SH VEJA TAMBÉM
+.BR w31 (7),
+.BR w31.ini (5),
+.BR w31ctl (1),
+.BR w31\-wm (1),
+.BR w31\-control (1)

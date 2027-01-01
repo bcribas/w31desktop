@@ -6,7 +6,7 @@ The rule of the project: **every change brings a test, which stays and runs on t
 
 | Layer | Where it runs | What it checks |
 |---|---|---|
-| No screen (`tests/unit`) | On your computer, in the VM and when building the RPM | Reading of files, including deliberately broken ones; Minefield rules; battery; savers; monitor settings; session scripts; whether icons, sounds, texts, shortcuts and documentation agree with each other |
+| No screen (`tests/unit`) | On your computer, in the VM and when building the RPM | Reading of files, including deliberately broken ones; Minefield rules; battery; savers; monitor settings; session scripts; whether icons, sounds, texts, shortcuts and documentation agree with each other; whether the manuals tell everything the programs accept |
 | With a screen (`tests/*.py`) | In virtual machines | The real desktop, used with keyboard and mouse, with everyday programs open |
 
 Nothing in the screen suites touches your computer: they build, install and restart the session inside the VMs, which only listen on
@@ -110,6 +110,7 @@ The suites count on a 1600×1000 screen and an interface in English; `pt1` repea
 | `theme1` `dark1` `csd1` `xdg1` `foot1` | Other people's programs: theme, dark mode, frames and accents, default programs, the foot configuration |
 | `snd1` `imp1` `mines1` `gpg1` | Sounds, bringing from Windows 3.1, Minefield, gpg and ssh passphrases |
 | `ses1` `conf1` `out1` | Crashes of river and of the window manager, configuration folder replaced, a monitor that goes away |
+| `man1` | What the manuals promise on the command line: exit codes, output of `w31ctl`, examples |
 | `hot1` `off1` `mouse1` | The monitor and the only mouse going away and coming back, as those that sleep do; a screen turned off by inactivity stays off |
 | `power1` | Idle, nothing wakes the processor |
 | `lid1` `pwr1` | Lid and power button. They suspend and restart the VM: they go last |
@@ -157,6 +158,8 @@ finish()
 
 Add its name to the list in `tests/run.sh`. What needs no screen goes in `tests/unit`: C functions in `base.c`, session scripts in `session.py`,
 things that have to agree with each other in `consist.py`.
+
+A new option, action, shortcut, settings key or program makes `manual.py` fail until the pages in `man/` and in `man/pt` tell about it.
 
 What has already cost time:
 

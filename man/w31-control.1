@@ -1,0 +1,169 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-CONTROL 1 "2027\-01\-01" "w31 0.1.0" "w31 Manual"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NAME
+w31\-control \- Control Panel of the w31 desktop
+.SH SYNOPSIS
+.B w31\-control
+.RI [ subject ]
+.br
+.B w31\-control \-\-displays
+.br
+.B w31\-control \-\-lid
+.RB { open | lock | off }
+.br
+.B w31\-control \-\-import
+.I folder\-or\-file
+.br
+.B w31\-control \-\-convert
+.I from to
+.SH DESCRIPTION
+Without arguments, opens the Control Panel, or brings it to the front if it is already open. With a
+.IR subject ,
+opens only that window.
+.PP
+Appearance, keyboard, mouse, displays, language, sounds and default programs apply to this session only, and are kept in the files described in
+.BR w31.ini (5)
+and
+.BR w31\-wm.ini (5).
+Network, printers, Bluetooth, volume, date, time zone and computer name belong to the system, and are changed through the programs that
+already take care of them.
+.SH SUBJECTS
+.TP
+.B color
+Color scheme and palette.
+.TP
+.B fonts
+Screen font, size of the interface and font smoothing.
+.TP
+.B desktop
+Pattern, wallpaper, screen saver and animations.
+.TP
+.B mouse
+Buttons, speed and touchpad.
+.TP
+.B pointer
+Color and size of the mouse pointer. It is a window of the Mouse item, with no icon of its own.
+.TP
+.B keyboard
+Layouts, repeat rate and special keys.
+.TP
+.B shortcuts
+Keyboard shortcuts.
+.TP
+.B printers
+Printers and their queues.
+.TP
+.B network
+Wi-Fi, wired connections, addresses, VPN and hotspot.
+.TP
+.B bluetooth
+Bluetooth devices.
+.TP
+.B sounds
+What plays on each event.
+.TP
+.B sound
+Volume, speakers, microphone and programs.
+.TP
+.B icons
+Changes the icons, and brings the original ones from a copy of Windows 3.1.
+.TP
+.B display
+Resolution, refresh rate, position, scale, rotation and night light.
+.TP
+.B power
+Screen lock, screen off, suspend, lid, power button, brightness and battery.
+.TP
+.B datetime
+Date, time, time zone and format of the clock on the bar.
+.TP
+.B international
+Language and formats.
+.TP
+.B programs
+Which program opens each kind of file, and which one is the terminal.
+.TP
+.B notifications
+How messages from programs are shown.
+.TP
+.B system
+About this computer, its name and updates.
+.TP
+.B gnome
+The GNOME panels that have no equivalent here.
+.SH OPTIONS
+These open no window. They are what the other programs of the desktop call.
+.TP
+.B \-\-displays
+Applies
+.I \(ti/.config/w31/displays.ini
+to the monitors that are connected. A monitor that is waking up may not answer yet: it keeps trying for some 15 seconds.
+.BR w31\-wm (1)
+calls it when a monitor shows up.
+.TP
+.BR \-\-lid " {" open | lock | off }
+What to do with the screens when the laptop lid opens, or closes with one of the other two choices. With another monitor in use,
+closing it only turns off the built-in screen.
+.BR w31\-bar (1)
+calls it.
+.TP
+.BI \-\-import " folder\-or\-file"
+Brings icons and sounds from a copy of Windows 3.1, 3.11 or NT 3.51 that you own: the
+.I WINDOWS
+folder, the installation disks, their images
+.RI ( .img )
+or a
+.IR .zip ,
+.I .7z
+or
+.I .iso
+with them. The files are copied to
+.IR \(ti/.local/share/w31/win31 ,
+read as data and never run. Writes three numbers: icons, files with icons, and sounds found. To use them, choose them in the Icons and
+Sound windows.
+.TP
+.BI \-\-convert " from to"
+Converts an image to PNG, turned the right way up and with at most 5120 pixels on a side. It is how a wallpaper becomes a format that
+.BR w31\-wm (1)
+reads.
+.SH EXIT STATUS
+.TP
+.B 0
+Everything went well.
+.TP
+.B 1
+There is no Wayland server, or what was asked for did not work.
+.TP
+.B 2
+Unknown subject; the list of subjects is written to the error output.
+.SH ENVIRONMENT
+.TP
+.B W31_PANEL
+Name of the built-in screen of the laptop, as
+.BR wlr\-randr (1)
+shows it. Needed only when it does not start with
+.IR eDP ", " LVDS " or " DSI .
+.TP
+.B W31_IDLE
+Seconds until the screen is locked, when
+.I power.ini
+says nothing. See
+.BR w31\-idle (1).
+.SH EXAMPLES
+.TP
+.B w31\-control network
+Opens the network window.
+.TP
+.B w31\-control \-\-import \(ti/disks
+Brings icons and sounds from the disk images in that folder.
+.SH SEE ALSO
+.BR w31 (7),
+.BR w31.ini (5),
+.BR w31\-wm.ini (5),
+.BR wlr\-randr (1)

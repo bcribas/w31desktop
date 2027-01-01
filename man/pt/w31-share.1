@@ -1,0 +1,56 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-SHARE 1 "2027\-01\-01" "w31 0.1.0" "Manual do w31"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NOME
+w31\-share \- pergunta o que compartilhar quando um programa quer ver a tela
+.SH SINOPSE
+.B w31\-share
+.SH DESCRIÇÃO
+Quando um navegador, o OBS ou outro programa pede para gravar a tela, o
+.BR xdg\-desktop\-portal\-wlr (5)
+chama o
+.BR w31\-share ,
+que mostra uma lista com cada monitor e cada janela aberta. A última escolha já vem marcada, porque alguns navegadores perguntam duas
+vezes: para a prévia e para valer.
+.PP
+Ninguém precisa chamá-lo à mão, mas não há mal nenhum nisso: ele só escreve a escolha.
+.SH SAÍDA
+Uma linha, no formato de
+.BR chooser_type=simple :
+.TP
+.BI "Monitor: " nome
+Um monitor inteiro.
+.TP
+.BI "Window: " identificador
+Uma janela, pelo identificador que o
+.B w31ctl list
+mostra.
+.PP
+Se a pessoa desiste, nada é escrito, e o portal então recusa o pedido.
+.SH CÓDIGO DE SAÍDA
+.TP
+.B 0
+Houve uma escolha, ou a pessoa desistiu.
+.TP
+.B 1
+Não há servidor Wayland.
+.SH ARQUIVOS
+.TP
+.I /etc/xdg/xdg\-desktop\-portal\-wlr/w31
+Diz ao portal para chamar o
+.BR w31\-share .
+.TP
+.I /usr/share/xdg\-desktop\-portal/w31\-portals.conf
+Qual portal atende cada tipo de pedido nesta sessão.
+.TP
+.I $XDG_RUNTIME_DIR/w31\-share.last
+A última escolha.
+.SH VEJA TAMBÉM
+.BR w31 (7),
+.BR w31ctl (1),
+.BR xdg\-desktop\-portal\-wlr (5)

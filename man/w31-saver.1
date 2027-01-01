@@ -1,0 +1,70 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-SAVER 1 "2027\-01\-01" "w31 0.1.0" "w31 Manual"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NAME
+w31\-saver \- screen savers of the w31 desktop
+.SH SYNOPSIS
+.B w31\-saver
+.br
+.B w31\-saver \-\-test
+.RI [ section . key = value ...]
+.br
+.B w31\-saver \-\-lock
+.br
+.B w31\-saver \-\-stop
+.SH DESCRIPTION
+Covers every monitor with the screen saver chosen in Control Panel, Desktop: starfield, marquee, colored lines or blank screen. Any
+key, click or mouse movement removes it.
+.BR w31\-idle (1)
+calls it after the time without use.
+.PP
+With a password, the drawing itself is the lock screen: the desktop is already locked under it, and when someone comes back
+.BR w31\-lock (1)
+takes over and asks for the password. The desktop is never shown in between.
+.PP
+On battery, it draws half as many frames.
+.SH OPTIONS
+.TP
+.BR \-\-test " [\fIsection\fP.\fIkey\fP=\fIvalue\fP...]"
+Shows it now, without asking for a password. The values replace those in
+.IR saver.ini ,
+without writing them.
+.TP
+.B \-\-lock
+If there is one on screen, locks the session underneath it. Fails if there is none: then it is time to call
+.BR w31\-lock (1).
+.TP
+.B \-\-stop
+Removes the one on screen. If it had locked the session, the password is asked for.
+.SH EXIT STATUS
+.TP
+.B 0
+Someone came back; or there is no saver chosen; or there was already one on screen; or the order was obeyed.
+.TP
+.B 1
+There is no Wayland server, or there was none on screen to lock or to remove.
+.TP
+.B 2
+Unknown option.
+.SH FILES
+.TP
+.I \(ti/.config/w31/saver.ini
+Which one, after how long, and its options. See
+.BR w31.ini (5).
+.TP
+.I $XDG_RUNTIME_DIR/w31\-saver.pid
+The one on screen, and whether it is locked.
+.SH EXAMPLES
+.TP
+.B w31\-saver \-\-test saver.name=marquee """marquee.text=Out to lunch"""
+Tries another saver, with another text.
+.SH SEE ALSO
+.BR w31 (7),
+.BR w31.ini (5),
+.BR w31\-idle (1),
+.BR w31\-lock (1)

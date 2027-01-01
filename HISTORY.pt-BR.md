@@ -128,11 +128,15 @@ E, com a 0.1.0-10 instalada, mais duas, atendidas na 0.1.0-11:
 | O foot na barra não abre uma janela nova a cada clique | A barra ia até a janela já aberta. Nos terminais, agora cada clique abre mais uma; nos outros programas continua como era |
 | `foot top` escreve um aviso sobre `xdg-toplevel-icon` | É do foot, por algo que o river não tem, e não atrapalha nada. O README mostra como calá-lo |
 
-## 1º de janeiro de 2027: 0.1.0-12
+## 1º de janeiro de 2027: 0.1.0-12 e 0.1.0-13
 
 O monitor, ao apagar por inatividade, acendia de novo uns segundos depois, com o protetor de tela. É o mesmo monitor que se desconecta ao
 dormir: quando volta, para o river é um monitor novo, e monitor novo nasce aceso. Apagar outra vez não resolveria, porque o instante de
 sinal já o acorda. Agora o window manager segura a resposta que o river espera para ligá-lo, até alguém tocar no teclado ou no mouse.
+
+Depois, os manuais: uma página para cada programa, duas para os arquivos de configuração e uma para começar, `man w31`. Foram escritos a
+partir do que o código aceita, não do README, e daqui em diante um teste compara os dois: toda opção, ação, atalho, chave de configuração
+e variável tem de estar lá, nas duas línguas, e nada que já não exista.
 
 ## O que se aprendeu
 

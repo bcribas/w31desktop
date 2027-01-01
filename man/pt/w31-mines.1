@@ -1,0 +1,49 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-MINES 1 "2027\-01\-01" "w31 0.1.0" "Manual do w31"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NOME
+w31\-mines \- Campo Minado, o jogo do desktop w31
+.SH SINOPSE
+.B w31\-mines
+.SH DESCRIÇÃO
+Abra todas as casas que não têm mina. Um número diz quantas minas encostam naquela casa. A primeira casa aberta nunca tem mina.
+.PP
+O menu Jogo tem três níveis (8\(mu8 com 10 minas, 16\(mu16 com 40, 30\(mu16 com 99) e um campo personalizado, as interrogações, os
+sons, o dobro do tamanho e os melhores tempos.
+.SH TECLAS
+.TP
+.B F2
+Jogo novo.
+.TP
+.B F1
+Como jogar.
+.SS Mouse
+.TP
+Botão esquerdo
+Abre a casa.
+.TP
+Botão direito
+Bandeira, interrogação, nada.
+.TP
+Botão do meio, ou os dois juntos
+Num número que já tem todas as suas bandeiras, abre as casas em volta.
+.SH CÓDIGO DE SAÍDA
+.TP
+.B 0
+Fechado normalmente.
+.TP
+.B 1
+Não há servidor Wayland.
+.SH ARQUIVOS
+.TP
+.I \(ti/.config/w31/mines.ini
+Nível, opções e melhores tempos. Veja
+.BR w31.ini (5).
+.SH VEJA TAMBÉM
+.BR w31 (7),
+.BR w31.ini (5)

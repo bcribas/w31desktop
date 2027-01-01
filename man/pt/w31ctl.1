@@ -1,0 +1,309 @@
+.\" -*- coding: utf-8 -*-
+.TH W31CTL 1 "2027\-01\-01" "w31 0.1.0" "Manual do w31"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NOME
+w31ctl \- comanda o gerenciador de janelas do desktop w31 pela linha de comando
+.SH SINOPSE
+.B w31ctl list
+.br
+.B w31ctl subscribe
+.RB [ keys ]
+.br
+.B w31ctl
+.I ação
+.RI [ argumento ...]
+.br
+.BR "w31ctl win\-focus" | win\-close | win\-minimize | win\-restore | win\-maximize
+.I id
+.br
+.B w31ctl win\-send
+.I id N
+.br
+.B w31ctl win\-at
+.I id x y largura altura
+.br
+.B w31ctl inhibit
+.SH DESCRIÇÃO
+.B w31ctl
+manda um comando ao
+.BR w31\-wm (1)
+e escreve a resposta. As ações são as mesmas que um atalho de teclado pode ter no
+.BR w31\-wm.ini (5).
+.SH COMANDOS
+.TP
+.B list
+Escreve os desktops e as janelas, no formato descrito em SAÍDA.
+.TP
+.BR subscribe " [" keys ]
+Escreve o mesmo, e de novo a cada vez que algo muda, até ser interrompido. Com
+.BR keys ,
+diz ao gerenciador de janelas que quem está ouvindo cuida das teclas de volume e de brilho; é o que a
+.BR w31\-bar (1)
+faz.
+.TP
+.BI "win\-focus " id
+Vai até a janela, onde quer que ela esteja.
+.TP
+.BI "win\-close " id
+Pede à janela que feche.
+.TP
+.BI "win\-minimize " id
+Transforma-a em ícone.
+.TP
+.BI "win\-restore " id
+Traz de volta do ícone, ou ao tamanho de antes de maximizar.
+.TP
+.BI "win\-maximize " id
+Maximiza.
+.TP
+.BI "win\-send " "id N"
+Leva-a ao desktop
+.IR N ,
+sem ir até lá.
+.TP
+.BI "win\-at " "id x y largura altura"
+Põe-na ali, com aquele tamanho.
+.TP
+.B inhibit
+Desliga os atalhos de teclado enquanto o
+.B w31ctl
+estiver rodando.
+.SH AÇÕES
+As que falam de uma janela valem para a ativa. Se não há nada a fazer, nada acontece.
+.SS Janelas
+.TP
+.B close
+Fecha.
+.TP
+.B minimize
+Transforma em ícone.
+.TP
+.B maximize
+Ocupa a tela.
+.TP
+.B toggle\-maximize
+Maximiza, ou restaura se já estiver maximizada.
+.TP
+.B restore
+Volta ao tamanho de antes.
+.TP
+.B fullscreen
+Cobre o monitor inteiro, sem moldura; de novo, volta.
+.TP
+.B lower
+Põe embaixo das outras.
+.TP
+.BR "tile left" | right | top | bottom | top\-left | top\-right | bottom\-left | bottom\-right
+Metade ou quarto da tela.
+.TP
+.BR "snap left" | right | up | down
+Metade, quarto, maximizada ou restaurada, conforme onde a janela está: a ação das setas.
+.TP
+.BR "monitor left" | right | up | down
+Leva ao monitor daquele lado.
+.TP
+.B move
+Move com as setas. Enter termina, Esc desiste.
+.TP
+.B size
+Muda o tamanho, do mesmo jeito.
+.TP
+.B menu
+Abre o menu de controle.
+.TP
+.BR "switch " [ all "] [" back ]
+Alt+Tab: mostra a próxima janela enquanto a tecla modificadora estiver apertada.
+.B all
+passa por todos os desktops;
+.BR back ,
+no outro sentido.
+.B switch cancel
+desiste; se não houver troca em andamento, vai direto à próxima janela.
+.TP
+.B pointer\-move
+Move a janela que está sob o ponteiro. Só faz sentido num atalho com botão do mouse.
+.TP
+.B pointer\-size
+Muda o tamanho dela, do mesmo jeito.
+.SS Desktops
+.TP
+.BI "desktop " N \fR|\fPnext\fR|\fPprev\fR|\fPlast\fR|\fPnew
+Vai a um desktop: pelo número, o seguinte, o anterior, aquele de onde você veio, o vazio do fim.
+.TP
+.BI "desktop insert " \fR[\fPN\fR]\fP
+Abre um novo logo depois deste, ou como número
+.IR N .
+Os seguintes andam uma casa.
+.TP
+.BI "send " N \fR|\fPnext\fR|\fPprev\fR|\fPnew
+Leva a janela junto.
+.TP
+.BI "send insert " \fR[\fPN\fR]\fP
+Leva-a a um desktop novo, aberto como acima.
+.TP
+.B all\-desktops
+A janela aparece em todos os desktops; de novo, só neste.
+.TP
+.B overview
+A tela com todos os desktops; de novo, sai dela.
+.SS As janelas abertas em conjunto
+.TP
+.BR "arrange tile" | cascade | columns | rows | main | undo
+Arranja todas as janelas do desktop que não estão minimizadas:
+.B main
+deixa a ativa grande à esquerda e as outras empilhadas à direita.
+.B undo
+põe tudo de volta onde estava.
+.TP
+.B show\-desktop
+Minimiza todas; de novo, traz de volta.
+.TP
+.B restore\-all
+Restaura todas as minimizadas.
+.TP
+.B arrange\-icons
+Alinha os ícones das minimizadas.
+.TP
+.B tasks
+A Lista de Tarefas.
+.SS Programas
+.TP
+.BI "exec " comando
+Roda um comando, pelo
+.BR sh (1).
+.TP
+.B terminal
+Abre o terminal escolhido no Painel de Controle, Programas Padrão.
+.TP
+.B progman
+Traz o Gerenciador de Programas; se ele já é a janela ativa, minimiza.
+.TP
+.B root\-menu
+O menu do fundo, onde está o ponteiro.
+.SS Interface e sessão
+.TP
+.BR "zoom in" | out | reset | \fInúmero\fP
+Tamanho de toda a interface, de 1 a 4, até onde as janelas cabem no monitor.
+.TP
+.BR "layout next" | prev | \fIN\fP
+Layout do teclado.
+.TP
+.B reload
+Relê a configuração.
+.TP
+.B restart
+Reinicia o gerenciador de janelas, sem fechar nada.
+.TP
+.BR "quit " [ now ]
+Encerra a sessão, depois de perguntar; com
+.BR now ,
+sem perguntar.
+.TP
+.B power
+A janela que pergunta se é para suspender, reiniciar ou desligar.
+.SS Som e tela
+.TP
+.BR "volume up" | down | mute | mic
+5% para cima ou para baixo; emudece o som; emudece o microfone.
+.TP
+.BR "brightness up" | down
+5% para cima ou para baixo. Nunca chega a zero.
+.TP
+.BR "screen off" | on
+Avisa o gerenciador de janelas que as telas foram apagadas por inatividade, ou que vão voltar. Não apaga nada: quem apaga é o
+.BR "w31\-idle \-\-off" ,
+que a chama.
+.TP
+.BI "flash " "\fR[\fPx y largura altura\fR]\fP"
+O clarão branco da foto de tela, em todos os monitores ou só ali.
+.TP
+.BR "bar\-keys 1" | 0
+Dá o teclado à barra enquanto ela tem um menu aberto. De uso interno.
+.TP
+.B none
+Nada. No
+.BR w31\-wm.ini (5),
+desliga um atalho de fábrica.
+.SH SAÍDA
+.B list
+escreve estas linhas; as coordenadas são em pixels do conjunto dos monitores, e as janelas vêm da mais de baixo para a mais de cima.
+.TP
+.BI "desk " "atual total"
+Os desktops, contando a partir de 1.
+.TP
+.BI "zoom " "atual maior"
+Tamanho da interface, e o maior que cabe.
+.TP
+.BI "layout " "atual total código nome"
+Layout do teclado. O river só o conta quando uma tecla é apertada: depois de uma mudança, o nome é o antigo até lá, e no começo da
+sessão falta a linha.
+.TP
+.BI "bar " "x y largura altura"
+Onde está a barra.
+.TP
+.BI "win " "id desktop marcas x y largura altura programa" "\fR<Tab>\fP" título
+Uma janela. No desktop 0 se ela aparece em todos. As marcas terminam com um ponto:
+.B f
+ativa,
+.B m
+minimizada (aí
+.I x y
+é o ícone),
+.B M
+maximizada,
+.B F
+tela cheia,
+.B t
+numa metade ou num quarto da tela,
+.B d
+caixa de diálogo de outra janela.
+.TP
+.BI "op " "a b c"
+Só enquanto uma janela está sendo movida ou redimensionada.
+.TP
+.B end
+Fim da lista.
+.PP
+.B subscribe
+escreve, além disso, acontecimentos de uma linha só:
+.BR "locked 1" " e " "locked 0"
+quando a tela é trancada e destrancada,
+.BR "power 0" " ou " "power 1"
+para o botão de ligar (1: com a tela trancada), e as ações de volume e de brilho.
+.PP
+Os outros comandos respondem
+.BR ok .
+.SH CÓDIGO DE SAÍDA
+.TP
+.B 0
+O comando foi aceito.
+.TP
+.B 1
+O gerenciador de janelas não está no ar, ou não conhece o comando, ou não há janela com aquele
+.IR id .
+.TP
+.B 2
+Falta o comando, ou ele é longo demais.
+.SH ARQUIVOS
+.TP
+.I $XDG_RUNTIME_DIR/w31.sock
+O soquete. Cada conexão leva uma linha, e recebe a resposta.
+.SH EXEMPLOS
+.TP
+.B w31ctl desktop insert 2
+Abre um desktop vazio na segunda posição.
+.TP
+.B w31ctl arrange columns
+As janelas abertas em colunas.
+.TP
+.B w31ctl list | grep \(hawin
+Só as janelas.
+.SH VEJA TAMBÉM
+.BR w31 (7),
+.BR w31\-wm.ini (5),
+.BR w31\-wm (1)

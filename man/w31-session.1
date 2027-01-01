@@ -1,0 +1,108 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-SESSION 1 "2027\-01\-01" "w31 0.1.0" "w31 Manual"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NAME
+w31\-session \- starts the w31 desktop
+.SH SYNOPSIS
+.B w31\-session
+.SH DESCRIPTION
+.B w31\-session
+is what the login screen calls when W31 is chosen. It can also be called from a text console. It stays until the session ends.
+.PP
+First it prepares the environment: goes through the login shell, so that
+.I \(ti/.bash_profile
+and
+.I \(ti/.local/bin
+apply; takes the keyboard, the mouse and the pointer that were set in GNOME, without changing anything there; applies the language chosen in Control
+Panel; reads
+.IR \(ti/.config/w31/env ;
+and prepares the gray theme for GTK and Qt programs with
+.BR w31\-theme (1).
+.PP
+Then it starts
+.BR river (1)
+and, inside it, the systemd unit
+.IR w31\-session.target ,
+.BR w31\-progman (1),
+.BR w31\-bar (1),
+a program that asks for the administrator password,
+.BR w31\-idle (1)
+and
+.BR w31\-wm (1).
+Those that crash are started again. If the window manager crashes five times in a row within seconds, the session ends and the login
+screen comes back.
+.SH OPTIONS
+.TP
+.B inner
+Internal: how the script calls itself inside river.
+.SH EXIT STATUS
+That of river.
+.SH ENVIRONMENT
+These can be set in
+.IR \(ti/.config/w31/env ,
+which is read by
+.BR bash (1)
+and has the last word.
+.TP
+.BR W31_THEME=0
+Leaves GTK and Qt programs with their own looks.
+.TP
+.BI W31_IDLE= seconds
+Time without use until the screen is locked, if
+.I power.ini
+says nothing; 0 turns it off. Without it, 900.
+.TP
+.BI W31_PANEL= name
+The built-in screen of the laptop, if its name does not start with
+.IR eDP ", " LVDS " or " DSI .
+.TP
+.BI W31_RIVER_ARGS=( options )
+More options for river, as a bash array.
+.TP
+.BI W31_SHARE= folder
+Where the icons, the sounds and the themes are. Without it,
+.IR /usr/share/w31 .
+.TP
+.BR XKB_DEFAULT_LAYOUT ", " XKB_DEFAULT_VARIANT ", " XKB_DEFAULT_OPTIONS
+Keyboard. Without them, GNOME's; without GNOME, the one of the system
+.RI ( /etc/vconsole.conf ).
+.TP
+.B GTK_IM_MODULE
+Input method of GTK programs. The session uses
+.IR gtk\-im\-context\-simple ,
+which takes care of accents and of the compose key; whoever uses fcitx or ibus sets their own.
+.PP
+Programs can recognize the session by
+.BR XDG_CURRENT_DESKTOP=w31:wlroots .
+.SH FILES
+.TP
+.I /usr/share/wayland\-sessions/w31.desktop
+The entry on the login screen.
+.TP
+.I \(ti/.config/w31/env
+Variables of the session.
+.TP
+.I \(ti/.config/w31/autostart
+If it is executable, it is called when the session starts.
+.TP
+.I \(ti/.config/w31/session.ini
+Language and formats. See
+.BR w31.ini (5).
+.TP
+.I /usr/lib/systemd/user/w31\-session.target
+Starts the programs of
+.I \(ti/.config/autostart
+and whatever else waits for a graphical session.
+.TP
+.IR /usr/lib/systemd/user/w31\-gpg.socket ", " w31\-gpg.service
+The gpg agent that remembers the passphrases until the end of the session.
+.SH SEE ALSO
+.BR w31 (7),
+.BR w31.ini (5),
+.BR w31\-wm (1),
+.BR river (1)

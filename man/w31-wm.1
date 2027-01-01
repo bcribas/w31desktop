@@ -1,0 +1,91 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-WM 1 "2027\-01\-01" "w31 0.1.0" "w31 Manual"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NAME
+w31\-wm \- window manager of the w31 desktop
+.SH SYNOPSIS
+.B w31\-wm
+.SH DESCRIPTION
+.B w31\-wm
+draws the window frames and the control menu, puts minimized windows on the background as icons, and takes care of
+the Task List, Alt+Tab, the desktops, the screen with all of them, the animations, the wallpaper, the keyboard shortcuts and
+the three-finger gestures.
+.PP
+It is not a compositor: it is a client of
+.BR river (1),
+version 0.5 or newer, and
+.BR w31\-session (1)
+starts it. There is nothing to choose on the command line. Everything is in
+.BR w31\-wm.ini (5),
+and
+.BR w31ctl (1)
+gives it orders while it runs.
+.PP
+It can stop, or be restarted with
+.BR "w31ctl restart" ,
+without closing any program: river keeps the windows, and each one returns to its desktop, place and size. If it crashes, the
+session starts it again.
+.PP
+To follow the fingers on the touchpad it reads the device by itself, since river only reports gestures to the window under the
+pointer. A udev rule that comes with the package grants this access, to the touchpad only, to whoever is sitting at the computer.
+.SH EXIT STATUS
+.TP
+.B 0
+River ended the session.
+.TP
+.B 1
+There is no Wayland server, river is too old, or another window manager is already in place.
+.TP
+.B 2
+The connection to river was lost because of an error.
+.SH ENVIRONMENT
+.TP
+.B W31_INPUT
+Keyboard and mouse settings taken from GNOME by
+.BR w31\-session (1),
+as
+.IR key = value
+pairs separated by semicolons. The keys are those of the
+.B [input]
+section of
+.BR w31\-wm.ini (5),
+which wins.
+.TP
+.BR XKB_DEFAULT_LAYOUT ", " XKB_DEFAULT_VARIANT ", " XKB_DEFAULT_OPTIONS
+The keyboard, when the settings say nothing about it.
+.TP
+.BR XCURSOR_THEME ", " XCURSOR_SIZE
+The pointer, when the settings say nothing about it.
+.TP
+.B W31_SOCK
+Set by
+.B w31\-wm
+for the programs it starts: the path of its socket.
+.SH FILES
+.TP
+.I \(ti/.config/w31/wm.ini
+Settings. Without it,
+.IR /usr/share/w31/wm.ini .
+.TP
+.I \(ti/.config/w31/colors.ini
+The colors of everything. See
+.BR w31.ini (5).
+.TP
+.I $XDG_RUNTIME_DIR/w31.sock
+The socket that
+.BR w31ctl (1)
+talks to.
+.TP
+.I $XDG_RUNTIME_DIR/w31.state
+Where each window is, to survive a restart.
+.SH SEE ALSO
+.BR w31 (7),
+.BR w31\-wm.ini (5),
+.BR w31ctl (1),
+.BR w31\-session (1),
+.BR river (1)

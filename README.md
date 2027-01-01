@@ -251,6 +251,12 @@ In the Main group, or Super+E. The windows, the tree, the drives and the keys (F
 zip/tar/7z, network drives (`\\server\folder`, sftp, ftp, WebDAV), bookmarks, recent files, USB drives and dragging between
 programs. Bookmarks are shared with Nautilus (`~/.config/gtk-3.0/bookmarks`), and the browser's "show in folder" opens here.
 
+## Manuals
+
+`man w31` is the starting point: keys, mouse and the list of the other pages. There is one for each program, including those the session
+calls by itself, and two for the settings: `man w31.ini` and `man w31-wm.ini`. They are in English and in Portuguese, following the
+language of the session.
+
 ## Configuration
 
 Everything is in `~/.config/w31/` (Control Panel writes almost all of it):
@@ -281,6 +287,7 @@ Everything is in `~/.config/w31/` (Control Panel writes almost all of it):
 | `src/bar` | The bar and what it serves: notifications, tray, battery, volume and brightness, lid, night light, keep-the-screen-on requests |
 | `src/saver`, `src/mines`, `src/share` | Screen savers, Minefield, the sharing window |
 | `src/common` | The shared library: drawing, menus, dialogs, inner windows (MDI), icons, reading of Windows 3.1 files |
+| `man/` | The manual pages in English; those in Portuguese are in `man/pt` |
 | `session/` | The session scripts: startup, lock, theme for GTK and Qt programs, sounds, screenshot |
 | `data/`, `tools/` | Icons, sounds, themes and factory defaults; the programs that generate the icons and the sounds |
 | `protocol/` | The river and wlroots Wayland protocols |

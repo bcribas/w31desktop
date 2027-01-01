@@ -1,0 +1,73 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-IDLE 1 "2027\-01\-01" "w31 0.1.0" "Manual do w31"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NOME
+w31\-idle \- bloqueia, apaga a tela e suspende depois de um tempo sem uso
+.SH SINOPSE
+.B w31\-idle
+.br
+.BR "w31\-idle \-\-off" | \-\-on
+.br
+.B w31\-idle \-\-suspend
+.BR ac | battery
+.SH DESCRIÇÃO
+Sem argumentos, lê os tempos escolhidos no Painel de Controle (Energia, e Área de Trabalho para o protetor de tela) e os entrega ao
+.BR swayidle (1),
+em cujo lugar continua rodando. Rodar de novo troca o que estava valendo: é assim que o Painel de Controle aplica uma mudança. Sem o
+swayidle instalado, não faz nada.
+.PP
+A tela apagada por inatividade fica apagada até alguém tocar no teclado ou no mouse, mesmo que o monitor se desconecte ao dormir e volte
+em seguida.
+.PP
+Os programas que pedem para a tela não apagar, como os de vídeo, são atendidos: nenhum tempo corre enquanto eles pedem.
+.SH OPÇÕES
+.TP
+.B \-\-off
+Apaga já todas as telas. Chamado à mão, é preciso
+.B \-\-on
+para acendê-las.
+.TP
+.B \-\-on
+Acende de novo.
+.TP
+.BR \-\-suspend " " ac | battery
+Suspende o computador se ele estiver na tomada
+.RB ( ac )
+ou na bateria
+.RB ( battery );
+senão, não faz nada. De uso interno: quem a chama é o swayidle, no tempo escolhido para cada caso.
+.SH VARIÁVEIS DE AMBIENTE
+.TP
+.B W31_IDLE
+Segundos até bloquear a tela, quando o
+.I power.ini
+não diz nada; a tela apaga 5 minutos depois. 0 desliga os dois. Sem ela, 900.
+.SH ARQUIVOS
+.TP
+.I \(ti/.config/w31/power.ini
+Os tempos, em minutos. Veja
+.BR w31.ini (5).
+.TP
+.I \(ti/.config/w31/saver.ini
+O protetor de tela.
+.TP
+.I $XDG_RUNTIME_DIR/w31\-dark
+Existe enquanto a tela está apagada. Aí o botão de ligar só a acende.
+.TP
+.I $XDG_RUNTIME_DIR/w31\-idle.pid
+O processo que está valendo.
+.SH EXEMPLOS
+.TP
+.B sleep 2; w31\-idle \-\-off; sleep 20; w31\-idle \-\-on
+Experimenta se o monitor fica apagado por 20 segundos.
+.SH VEJA TAMBÉM
+.BR w31 (7),
+.BR w31.ini (5),
+.BR w31\-lock (1),
+.BR w31\-saver (1),
+.BR swayidle (1)

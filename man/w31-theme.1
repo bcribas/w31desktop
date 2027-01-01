@@ -1,0 +1,52 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-THEME 1 "2027\-01\-01" "w31 0.1.0" "w31 Manual"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NAME
+w31\-theme \- makes the gray theme of GTK programs for the w31 desktop
+.SH SYNOPSIS
+.B w31\-theme
+.SH DESCRIPTION
+Writes style sheets for GTK 3, GTK 4 and libadwaita with the colors chosen in Control Panel, and says where they are.
+.BR w31\-session (1)
+calls it when the session starts, and Control Panel when the colors change. They apply to programs opened from then on.
+.PP
+The GNOME settings are not touched: the session points programs to these files through
+.BR G_RESOURCE_OVERLAYS .
+To turn it off, put
+.B W31_THEME=0
+in
+.IR \(ti/.config/w31/env .
+.SH OUTPUT
+The path of the folder.
+.SH EXIT STATUS
+.TP
+.B 0
+The theme is ready.
+.TP
+.B 1
+It was not possible to write it; the session then uses the ready-made one, in the factory colors.
+.SH ENVIRONMENT
+.TP
+.B W31_SHARE
+Where the models are. Without it,
+.IR /usr/share/w31 .
+.SH FILES
+.TP
+.I \(ti/.config/w31/colors.ini
+The colors. See
+.BR w31.ini (5).
+.TP
+.I /usr/share/w31/theme
+The models.
+.TP
+.I $XDG_RUNTIME_DIR/w31\-theme
+The result.
+.SH SEE ALSO
+.BR w31 (7),
+.BR w31.ini (5),
+.BR w31\-session (1)

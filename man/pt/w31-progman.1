@@ -1,0 +1,84 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-PROGMAN 1 "2027\-01\-01" "w31 0.1.0" "Manual do w31"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NOME
+w31\-progman \- Gerenciador de Programas do desktop w31
+.SH SINOPSE
+.B w31\-progman
+.RB [ \-\-session ]
+.RB [ \-\-startup ]
+.br
+.B w31\-progman \-\-run
+.SH DESCRIÇÃO
+.B w31\-progman
+mostra os programas instalados como ícones dentro de janelas de grupo, como no Windows 3.1. Os grupos se enchem sozinhos a partir
+dos arquivos
+.I .desktop
+do sistema e da pessoa, e um programa instalado depois aparece sem reiniciar nada. Grupos e itens podem ser criados, movidos,
+copiados, renomeados e excluídos; o menu Opções também muda o tamanho de toda a interface.
+.PP
+A sessão mantém um no ar: fechá-lo encerra a sessão, depois de perguntar.
+.SH OPÇÕES
+.TP
+.B \-\-run
+Mostra só a janela Executar, e termina quando ela fecha. Ela aceita uma linha de comando ou parte do nome, das palavras-chave ou da
+descrição de um programa.
+.TP
+.B \-\-session
+Este é o Gerenciador de Programas da sessão: ao fechá-lo, pergunta se é para encerrar a sessão. Sem esta opção, só fecha.
+.TP
+.B \-\-startup
+Também abre todos os itens dos grupos marcados com \(lqIniciar com a sessão\(rq nas Propriedades, como o grupo Iniciar.
+.SH TECLAS
+.TP
+.B Enter
+Abre o item, ou o grupo minimizado.
+.TP
+Letras
+Vão ao programa cujo nome começa com o que foi digitado.
+.TP
+.B Alt+Enter
+Propriedades.
+.TP
+.BR F7 ", " F8
+Move ou copia o item para outro grupo.
+.TP
+.B Delete
+Exclui o item, ou o grupo vazio.
+.TP
+.BR Ctrl+F6 ", " Ctrl+Tab
+Próximo grupo.
+.TP
+.B Ctrl+F4
+Minimiza o grupo.
+.TP
+.BR Shift+F5 ", " Shift+F4
+Grupos em cascata, ou lado a lado.
+.TP
+.B F10
+A barra de menus.
+.SH CÓDIGO DE SAÍDA
+.TP
+.B 0
+Fechado normalmente.
+.TP
+.B 1
+Não há servidor Wayland.
+.TP
+.B 2
+Opção desconhecida.
+.SH ARQUIVOS
+.TP
+.I \(ti/.config/w31/progman.ini
+Os grupos, gravados pelo próprio programa. Sem ele, são criados de novo do zero. Veja
+.BR w31.ini (5).
+.SH VEJA TAMBÉM
+.BR w31 (7),
+.BR w31.ini (5),
+.BR w31\-fileman (1),
+.BR w31\-session (1)

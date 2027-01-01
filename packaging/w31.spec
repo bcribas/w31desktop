@@ -1,6 +1,6 @@
 Name:           w31
 Version:        0.1.0
-Release:        12%{?dist}
+Release:        13%{?dist}
 Summary:        Classic early-90s desktop with modern plumbing, on top of the river compositor
 License:        GPL-3.0-or-later
 Source0:        %{name}-%{version}.tar.gz
@@ -51,6 +51,12 @@ udevadm control --reload >/dev/null 2>&1 || :
 %license LICENSE
 %doc README.md README.pt-BR.md
 %{_bindir}/w31*
+%{_mandir}/man1/w31*
+%{_mandir}/man5/w31*
+%{_mandir}/man7/w31*
+%lang(pt) %{_mandir}/pt/man1/w31*
+%lang(pt) %{_mandir}/pt/man5/w31*
+%lang(pt) %{_mandir}/pt/man7/w31*
 %{_datadir}/w31/
 %{_datadir}/applications/w31-*.desktop
 %{_datadir}/applications/w31-mimeapps.list
@@ -64,6 +70,9 @@ udevadm control --reload >/dev/null 2>&1 || :
 %config(noreplace) %{_sysconfdir}/xdg/xdg-desktop-portal-wlr/w31
 
 %changelog
+* Fri Jan 01 2027 w31 <w31@localhost> - 0.1.0-13
+- Manuais: uma pagina para cada programa, duas para os arquivos de configuracao e uma de visao geral (man w31), em ingles e portugues
+
 * Fri Jan 01 2027 w31 <w31@localhost> - 0.1.0-12
 - A tela apagada por inatividade continua apagada nos monitores que se desconectam ao dormir e voltam em seguida
 

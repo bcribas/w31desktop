@@ -1,0 +1,425 @@
+.\" -*- coding: utf-8 -*-
+.TH W31.INI 5 "2027\-01\-01" "w31 0.1.0" "Manual do w31"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NOME
+w31.ini \- arquivos de configuração do desktop w31
+.SH SINOPSE
+.I \(ti/.config/w31/*.ini
+.SH DESCRIÇÃO
+Cada parte do desktop guarda a sua configuração num arquivo de texto próprio em
+.I \(ti/.config/w31
+.RI ( $XDG_CONFIG_HOME/w31 ,
+se a variável existir). O Painel de Controle escreve quase todos, e não há outro lugar: copiar a pasta leva o desktop para outro
+computador, e apagar um arquivo traz de volta os valores de fábrica.
+.PP
+Cada linha é
+.IR "chave = valor" .
+Um nome entre colchetes começa uma seção. Linhas vazias, e as que começam com
+.BR # " ou " ; ,
+são ignoradas, assim como as chaves desconhecidas. As chaves de ligar e desligar levam
+.BR 1 " ou " 0 .
+As cores são seis dígitos hexadecimais, vermelho, verde e azul.
+.PP
+Quase toda mudança vale assim que o arquivo é salvo. As exceções estão ditas em cada um.
+.SS wm.ini
+Gerenciador de janelas: fundo, tamanho, teclado, mouse, menu do fundo e atalhos. Tem uma página só dele,
+.BR w31\-wm.ini (5).
+.SS bar.ini
+A barra,
+.BR w31\-bar (1).
+.PP
+Seção
+.BR [bar] :
+.TP
+.BI "icon\-size = " pixels
+Tamanho da barra, de 16 a 48. De fábrica: 16.
+.TP
+.B icons\-16
+Ícones nas 16 cores do VGA. De fábrica: 0.
+.TP
+.B battery\-percent
+Escreve a porcentagem ao lado da bateria. De fábrica: 1.
+.TP
+.BI "clock = " formato
+Formato do relógio, como no
+.BR strftime (3).
+De fábrica:
+.BR %H:%M .
+.PP
+Seção
+.BR [shortcuts] :
+.TP
+.BI "item = " programa
+Uma linha para cada atalho, na ordem: o nome de um arquivo
+.IR .desktop ,
+sem a extensão. Sem linha nenhuma, a barra escolhe entre os programas mais comuns; uma só linha vazia a deixa sem atalhos.
+.PP
+Seção
+.BR [notify] :
+.TP
+.B quiet
+Não perturbe: só aparecem os avisos urgentes. De fábrica: 0.
+.TP
+.BI "time = " segundos
+Quanto tempo cada um fica na tela. De fábrica: 7.
+.TP
+.BR "corner = 0" | 1 | 2 | 3
+Em cima à direita, em cima à esquerda, embaixo à direita, embaixo à esquerda. De fábrica: 0.
+.TP
+.BI "keep = " minutos
+Quanto tempo ele fica na lista do envelope; 0 é até você limpar. De fábrica: 60.
+.PP
+Seção
+.BR [mute] :
+.TP
+.IB programa " = 1"
+Não mostra os avisos deste programa.
+.SS bar.pos
+Onde está a barra: dois números,
+.I x
+e
+.IR y .
+Um
+.I x
+negativo conta a partir da borda direita. Lido quando a barra começa.
+.SS colors.ini
+As cores de todo o desktop, na seção
+.BR [colors] .
+O Painel de Controle, Cores, também as passa para os programas GTK, com o
+.BR w31\-theme (1).
+.TP
+.BR desktop ", " workspace
+Fundo da tela; fundo das janelas que têm janelas dentro.
+.TP
+.BR window ", " window\-text
+Conteúdo das janelas.
+.TP
+.BR menu ", " menu\-text
+Menus.
+.TP
+.BR title ", " title\-text
+Barra de título da janela ativa.
+.TP
+.BR inactive\-title ", " inactive\-title\-text
+Barra de título das outras.
+.TP
+.BR border ", " inactive\-border ", " frame
+Borda da janela ativa, das outras, e as linhas finas em volta.
+.TP
+.B scrollbar
+Barras de rolagem.
+.TP
+.BR button\-face ", " button\-shadow ", " button\-light ", " button\-text
+Botões: face, borda escura, borda clara, letras.
+.TP
+.B gray\-text
+O que está desligado.
+.TP
+.BR highlight ", " highlight\-text
+O que está escolhido.
+.SS schemes.ini
+O que o Painel de Controle, Cores, guarda para si:
+.B [schemes]
+tem os esquemas salvos, cada um com as 21 cores acima, nessa ordem;
+.B [custom]
+tem as 16 cores feitas à mão; e
+.BR [pattern] ,
+o padrão do fundo desenhado à mão.
+.SS pointer.ini
+As cores do ponteiro feito no Painel de Controle, Mouse. Só valem quando ele é feito de novo lá.
+.TP
+.BI "fill = " RRGGBB
+Dentro.
+.TP
+.BI "outline = " RRGGBB
+Em volta.
+.SS displays.ini
+Uma seção para cada monitor já visto, pela marca, pelo modelo e pelo número de série, para que a configuração o acompanhe em qualquer
+conector; ou pelo conector, se ele não os diz. Valem quando a sessão começa, quando um monitor aparece, e com
+.BR "w31\-control \-\-displays" .
+.TP
+.B on
+Se está em uso.
+.TP
+.BI "mode = " LARGURA x ALTURA @ FREQUÊNCIA
+Resolução e frequência, como
+.BR 3440x1440@99.982 .
+Vale a frequência mais próxima.
+.TP
+.BI "pos = " x , y
+Posição entre os monitores.
+.TP
+.BI "scale = " número
+Escala, de 0.5 a 4.
+.TP
+.BR "transform = normal" | 90 | 180 | 270 | flipped | flipped\-90 | flipped\-180 | flipped\-270
+Rotação.
+.SS night.ini
+Luz noturna, na seção
+.BR [night] .
+.TP
+.B on
+Esquenta as cores à noite. De fábrica: 0.
+.TP
+.B always
+O dia todo. De fábrica: 0.
+.TP
+.BI "from = " HH:MM
+Quando começa. De fábrica: 20:00.
+.TP
+.BI "to = " HH:MM
+Quando termina. De fábrica: 06:00.
+.TP
+.BI "temp = " kelvin
+Cor, de 1500 (laranja) a 6500 (nenhuma). De fábrica: 4000.
+.TP
+.B test
+A prévia do Painel de Controle. De uso interno.
+.SS power.ini
+Os tempos, em minutos, são lidos pelo
+.BR w31\-idle (1),
+que precisa ser chamado de novo depois de uma mudança; 0 é nunca. O resto é da barra, e vale na hora.
+.TP
+.BI "lock = " minutos
+Bloqueia a tela. De fábrica: 15, ou o que a
+.B W31_IDLE
+disser.
+.TP
+.BI "screen\-off = " minutos
+Apaga a tela. De fábrica: 5 minutos depois do bloqueio.
+.TP
+.BI "suspend\-ac = " minutos
+Suspende na tomada. De fábrica: 0.
+.TP
+.BI "suspend\-battery = " minutos
+Suspende na bateria. De fábrica: 0.
+.TP
+.B lock\-on\-suspend
+Pede a senha depois de suspender. De fábrica: 1.
+.TP
+.BR "lid\-ac = suspend" | lock | off
+Fechar a tampa, na tomada: suspende, bloqueia a tela, ou só a apaga. De fábrica:
+.BR suspend .
+.TP
+.BR "lid\-battery = suspend" | lock | off
+O mesmo, na bateria.
+.TP
+.BR "power\-button = ask" | suspend | off | none
+Botão de ligar: pergunta, suspende, desliga, ou não faz nada. De fábrica:
+.BR ask .
+.SS saver.ini
+Protetor de tela,
+.BR w31\-saver (1).
+.PP
+Seção
+.BR [saver] :
+.TP
+.BR "name = stars" | marquee | lines | blank | none
+Qual. De fábrica:
+.BR stars .
+.TP
+.BI "delay = " minutos
+Depois de quanto tempo, de 1 a 180. De fábrica: 5. Depois de mudá-lo aqui, chame o
+.BR w31\-idle (1).
+.TP
+.B password
+Pede a senha ao voltar. De fábrica: 0.
+.PP
+Seção
+.BR [stars] :
+.TP
+.BR speed ", " count
+Velocidade, de 1 a 10, e quantas, de 10 a 200. De fábrica: 5 e 80.
+.PP
+Seção
+.BR [marquee] :
+.TP
+.BI "text = " texto
+O que ele diz.
+.TP
+.BR speed ", " size
+Velocidade, de 1 a 10, e tamanho, de 0 a 3. De fábrica: 5 e 2.
+.TP
+.BR color ", " background
+Cores. De fábrica: FFFF00 sobre 000080.
+.TP
+.B random
+Cada vez numa altura. De fábrica: 0.
+.PP
+Seção
+.BR [lines] :
+.TP
+.BR shapes ", " count ", " speed
+Quantas formas, de 1 a 4; quantas linhas em cada uma, de 1 a 20; velocidade, de 1 a 10. De fábrica: 2, 8 e 5.
+.SS sounds.ini
+O que o
+.BR w31\-sound (1)
+toca.
+.TP
+.B enabled
+Antes de qualquer seção: 0 desliga todos os sons.
+.PP
+Seção
+.BR [events] :
+.TP
+.IB evento " = " arquivo
+O caminho de um arquivo de som, o nome de um dos que vêm no pacote, ou
+.BR none .
+Os eventos estão em
+.BR w31\-sound (1);
+as escolhas de fábrica, em
+.IR /usr/share/w31/sounds.ini .
+.SS icons.ini
+Ícones trocados pela pessoa, na seção
+.BR [icons] .
+.TP
+.IB nome " = " arquivo
+.I nome
+é o do ícone de um programa, ou o de um assunto do
+.BR w31\-control (1).
+.I arquivo
+é uma imagem PNG ou SVG, um arquivo
+.IR .ico ,
+ou um programa do Windows seguido de uma vírgula e do número do ícone dentro dele.
+.SS session.ini
+Idioma e formatos da sessão. Lido quando ela começa.
+.TP
+.BR LANG ", " LC_TIME ", " LC_NUMERIC ", " LC_MONETARY ", " LC_MEASUREMENT ", " LC_PAPER
+Como em
+.BR locale (7).
+.SS fileman.ini
+Gerenciador de Arquivos,
+.BR w31\-fileman (1).
+Lido quando ele abre; quem grava o arquivo é ele mesmo.
+.PP
+Seção
+.BR [settings] :
+.TP
+.BR toolbar ", " status ", " drives
+A barra de ferramentas, a de status e as unidades. De fábrica: 1.
+.TP
+.B hidden
+Arquivos ocultos. De fábrica: 0.
+.TP
+.B expandable
+Um + nas pastas que têm outras dentro. De fábrica: 1.
+.TP
+.B save
+Guarda as janelas abertas para a próxima vez. De fábrica: 1.
+.TP
+.BR confirm\-trash ", " confirm\-delete ", " confirm\-mouse ", " confirm\-replace
+Pergunta antes de mandar para a lixeira, apagar de vez, mover ou copiar com o mouse, e substituir arquivos. De fábrica: 0 a primeira, 1
+as outras.
+.TP
+.BI "size = " LARGURA x ALTURA
+Tamanho da janela.
+.PP
+As janelas abertas ficam em
+.BR [windows] ,
+e os últimos servidores de rede em
+.BR [servers] .
+.SS progman.ini
+Gerenciador de Programas,
+.BR w31\-progman (1).
+Lido quando ele abre; quem grava o arquivo é ele mesmo.
+.PP
+Seção
+.BR [settings] :
+.TP
+.B minimize\-on\-use
+Minimiza-se ao abrir um programa. De fábrica: 0.
+.TP
+.B icons\-16
+Ícones nas 16 cores do VGA. De fábrica: 0.
+.PP
+Uma seção
+.B [group]
+para cada grupo:
+.TP
+.BI "name = " texto
+Vem primeiro.
+.TP
+.BI "rect = " "x y largura altura"
+Lugar e tamanho.
+.TP
+.BR "state = 0" | 1 | 2
+Normal, minimizado, maximizado.
+.TP
+.B startup
+Os itens dele são abertos com a sessão.
+.TP
+.BI "item = " programa
+Uma linha para cada: o nome de um arquivo
+.IR .desktop ,
+sem a extensão; ou, para os feitos à mão, um asterisco e depois nome, comando, ícone, pasta e 1 se roda num terminal, separados por
+tabulações.
+.PP
+Seção
+.BR [known] :
+.TP
+.BI "id = " programa
+Programas já distribuídos pelos grupos: um que foi tirado de um grupo não volta.
+.SS mines.ini
+Campo Minado,
+.BR w31\-mines (1).
+Lido quando ele abre.
+.TP
+.BR "level = 0" | 1 | 2 | 3
+Iniciante, intermediário, experiente, personalizado.
+.TP
+.BI "custom = " "largura altura minas"
+O campo personalizado.
+.TP
+.BR marks ", " color ", " sound ", " large
+Interrogações, cor, som, dobro do tamanho.
+.TP
+.BR best0 ", " best1 ", " best2
+Melhor tempo de cada nível: segundos e nome.
+.SH ARQUIVOS
+.TP
+.I \(ti/.config/w31/env
+Variáveis da sessão, lidas pelo
+.BR bash (1).
+Estão em
+.BR w31\-session (1).
+.TP
+.I \(ti/.config/w31/autostart
+Programa chamado quando a sessão começa.
+.TP
+.I \(ti/.config/w31/lock
+Programa que substitui o swaylock. Veja
+.BR w31\-lock (1).
+.TP
+.I \(ti/.config/w31\-mimeapps.list
+Programas padrão desta sessão, no formato que todo desktop usa. Os do GNOME não são tocados.
+.TP
+.I \(ti/.local/share/w31/win31
+Ícones e sons trazidos de uma cópia do Windows 3.1.
+.TP
+.I /usr/share/w31
+Valores de fábrica, ícones, sons e temas.
+.SH EXEMPLOS
+Uma barra com três atalhos, um relógio com a data, e silêncio para um programa:
+.PP
+.EX
+[bar]
+clock = %a %d %H:%M
+
+[shortcuts]
+item = org.gnome.Ptyxis
+item = org.mozilla.firefox
+item = emacs
+
+[mute]
+org.telegram.desktop = 1
+.EE
+.SH VEJA TAMBÉM
+.BR w31 (7),
+.BR w31\-wm.ini (5),
+.BR w31\-control (1),
+.BR w31\-session (1)

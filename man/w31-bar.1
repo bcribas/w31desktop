@@ -1,0 +1,69 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-BAR 1 "2027\-01\-01" "w31 0.1.0" "w31 Manual"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NAME
+w31\-bar \- floating bar of the w31 desktop
+.SH SYNOPSIS
+.B w31\-bar
+.SH DESCRIPTION
+.B w31\-bar
+is a small bar that can be dragged anywhere by its left end, like the one Microsoft Office installed on Windows 3.1. From left to
+right: program shortcuts, number of the current desktop, notifications, tray, volume, network, battery, keyboard layout and clock.
+What the computer does not have is not shown.
+.BR w31\-session (1)
+starts it, one per session.
+.PP
+It also does what nobody sees: it is the notification server
+.RI ( org.freedesktop.Notifications )
+and the tray of the session, warms the colors of the screen at night, shows the percentage when volume or brightness change, warns
+about a low battery, and takes care of the laptop lid, of the power button and of the programs that ask to keep the screen on.
+.SS Mouse
+.TP
+Shortcut
+A click opens the program, or goes to its window if it is already open. Ctrl+click and the middle button open another one.
+Terminals open another window on each click.
+.TP
+Desktop number
+A click shows all desktops; the right button lists them; the wheel moves between them.
+.TP
+Volume
+The wheel changes it in steps of 5%; the middle button mutes it; the right button opens the Volume item of Control Panel.
+.TP
+Left end
+Drags the bar. The right button opens the menu with Customize, Change Bar Size, Lock Screen and Shut Down; a double click brings
+Program Manager.
+.SH EXIT STATUS
+.TP
+.B 0
+Closed normally.
+.TP
+.B 1
+There is no Wayland server, or no D-Bus session bus.
+.SH FILES
+.TP
+.I \(ti/.config/w31/bar.ini
+Shortcuts, clock and notifications.
+.TP
+.I \(ti/.config/w31/night.ini
+Night light.
+.TP
+.I \(ti/.config/w31/power.ini
+Lid and power button.
+.TP
+.I \(ti/.config/w31/bar.pos
+Where the bar was left.
+.PP
+All of them are described in
+.BR w31.ini (5),
+and a change applies at once.
+.SH SEE ALSO
+.BR w31 (7),
+.BR w31.ini (5),
+.BR w31\-control (1),
+.BR w31\-idle (1),
+.BR notify\-send (1)

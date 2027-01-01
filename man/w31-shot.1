@@ -1,0 +1,42 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-SHOT 1 "2027\-01\-01" "w31 0.1.0" "w31 Manual"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NAME
+w31\-shot \- takes a screenshot of the w31 desktop
+.SH SYNOPSIS
+.B w31\-shot
+.RB [ \-\-area ]
+.SH DESCRIPTION
+Saves the whole screen as a PNG image in the pictures folder, with the date and the time as its name, and copies it to the clipboard.
+The sound and the flash only come after the file is ready. If it fails, a notification says why.
+.PP
+The Print and Shift+Print keys call it.
+.SH OPTIONS
+.TP
+.B \-\-area
+Only a piece of the screen, chosen by dragging the mouse. Esc gives up.
+.SH EXIT STATUS
+.TP
+.B 0
+The picture is saved, or the person gave up.
+.TP
+.B 1
+It was not possible to take or to save it.
+.SH NOTES
+Uses
+.BR grim (1)
+for the picture,
+.BR slurp (1)
+to choose the area and
+.BR wl\-copy (1)
+for the clipboard.
+.SH SEE ALSO
+.BR w31 (7),
+.BR xdg\-user\-dir (1),
+.BR grim (1),
+.BR slurp (1)

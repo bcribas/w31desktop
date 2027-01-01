@@ -1,0 +1,49 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-MINES 1 "2027\-01\-01" "w31 0.1.0" "w31 Manual"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NAME
+w31\-mines \- Minefield, the game of the w31 desktop
+.SH SYNOPSIS
+.B w31\-mines
+.SH DESCRIPTION
+Open every square without a mine. A number tells how many mines touch that square. The first square opened never has a mine.
+.PP
+The Game menu has three levels (8\(mu8 with 10 mines, 16\(mu16 with 40, 30\(mu16 with 99) and a custom field, the question marks, the
+sounds, the double size and the best times.
+.SH KEYS
+.TP
+.B F2
+New game.
+.TP
+.B F1
+How to play.
+.SS Mouse
+.TP
+Left button
+Opens the square.
+.TP
+Right button
+Flag, question mark, nothing.
+.TP
+Middle button, or both at once
+On a number that already has all its flags, opens the squares around it.
+.SH EXIT STATUS
+.TP
+.B 0
+Closed normally.
+.TP
+.B 1
+There is no Wayland server.
+.SH FILES
+.TP
+.I \(ti/.config/w31/mines.ini
+Level, options and best times. See
+.BR w31.ini (5).
+.SH SEE ALSO
+.BR w31 (7),
+.BR w31.ini (5)

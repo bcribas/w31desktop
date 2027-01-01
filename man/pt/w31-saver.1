@@ -1,0 +1,69 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-SAVER 1 "2027\-01\-01" "w31 0.1.0" "Manual do w31"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NOME
+w31\-saver \- protetores de tela do desktop w31
+.SH SINOPSE
+.B w31\-saver
+.br
+.B w31\-saver \-\-test
+.RI [ seção . chave = valor ...]
+.br
+.B w31\-saver \-\-lock
+.br
+.B w31\-saver \-\-stop
+.SH DESCRIÇÃO
+Cobre todos os monitores com o protetor escolhido no Painel de Controle, Área de Trabalho: campo de estrelas, letreiro, linhas
+coloridas ou tela preta. Qualquer tecla, clique ou movimento do mouse o tira. Quem o chama, depois do tempo sem uso, é o
+.BR w31\-idle (1).
+.PP
+Com senha, o próprio desenho é a tela de bloqueio: a sessão já está trancada por baixo dele, e quando alguém volta o
+.BR w31\-lock (1)
+assume e pede a senha. Em nenhum momento a área de trabalho aparece.
+.PP
+Na bateria, desenha metade dos quadros.
+.SH OPÇÕES
+.TP
+.BR \-\-test " [\fIseção\fP.\fIchave\fP=\fIvalor\fP...]"
+Mostra já, sem pedir senha. Os valores ficam no lugar dos que estão no
+.IR saver.ini ,
+sem gravá-los.
+.TP
+.B \-\-lock
+Se houver um na tela, tranca a sessão por baixo dele. Falha se não houver: aí é hora de chamar o
+.BR w31\-lock (1).
+.TP
+.B \-\-stop
+Tira o que estiver na tela. Se ele tinha trancado a sessão, a senha é pedida.
+.SH CÓDIGO DE SAÍDA
+.TP
+.B 0
+Alguém voltou; ou nenhum protetor está escolhido; ou já havia um na tela; ou a ordem foi cumprida.
+.TP
+.B 1
+Não há servidor Wayland, ou não havia nenhum na tela para trancar ou tirar.
+.TP
+.B 2
+Opção desconhecida.
+.SH ARQUIVOS
+.TP
+.I \(ti/.config/w31/saver.ini
+Qual, depois de quanto tempo, e as opções dele. Veja
+.BR w31.ini (5).
+.TP
+.I $XDG_RUNTIME_DIR/w31\-saver.pid
+O que está na tela, e se está trancado.
+.SH EXEMPLOS
+.TP
+.B w31\-saver \-\-test saver.name=marquee """marquee.text=Out to lunch"""
+Experimenta outro protetor, com outro texto.
+.SH VEJA TAMBÉM
+.BR w31 (7),
+.BR w31.ini (5),
+.BR w31\-idle (1),
+.BR w31\-lock (1)

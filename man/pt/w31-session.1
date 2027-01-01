@@ -1,0 +1,111 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-SESSION 1 "2027\-01\-01" "w31 0.1.0" "Manual do w31"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NOME
+w31\-session \- inicia o desktop w31
+.SH SINOPSE
+.B w31\-session
+.SH DESCRIÇÃO
+.B w31\-session
+é o que a tela de login chama quando se escolhe W31. Também pode ser chamado de um console de texto. Fica no ar até a sessão
+terminar.
+.PP
+Primeiro ele prepara o ambiente: passa pelo shell de login, para que o
+.I \(ti/.bash_profile
+e o
+.I \(ti/.local/bin
+valham; aproveita o teclado, o mouse e o ponteiro ajustados no GNOME, sem mudar nada lá; aplica o idioma escolhido no Painel de
+Controle; lê o
+.IR \(ti/.config/w31/env ;
+e prepara o tema cinza dos programas GTK e Qt com o
+.BR w31\-theme (1).
+.PP
+Depois inicia o
+.BR river (1)
+e, dentro dele, a unidade do systemd
+.IR w31\-session.target ,
+o
+.BR w31\-progman (1),
+a
+.BR w31\-bar (1),
+um programa que pede a senha de administrador, o
+.BR w31\-idle (1)
+e o
+.BR w31\-wm (1).
+Os que caem são iniciados de novo. Se o gerenciador de janelas cair cinco vezes seguidas em poucos segundos, a sessão termina e volta a tela de
+login.
+.SH OPÇÕES
+.TP
+.B inner
+De uso interno: é como o script chama a si mesmo dentro do river.
+.SH CÓDIGO DE SAÍDA
+O do river.
+.SH VARIÁVEIS DE AMBIENTE
+Podem ser definidas em
+.IR \(ti/.config/w31/env ,
+que é lido pelo
+.BR bash (1)
+e tem a última palavra.
+.TP
+.BR W31_THEME=0
+Deixa os programas GTK e Qt com a aparência deles.
+.TP
+.BI W31_IDLE= segundos
+Tempo sem uso até bloquear a tela, se o
+.I power.ini
+não diz nada; 0 desliga. Sem ela, 900.
+.TP
+.BI W31_PANEL= nome
+A tela embutida do laptop, se o nome dela não começa com
+.IR eDP ", " LVDS " ou " DSI .
+.TP
+.BI W31_RIVER_ARGS=( opções )
+Mais opções para o river, num array do bash.
+.TP
+.BI W31_SHARE= pasta
+Onde estão os ícones, os sons e os temas. Sem ela,
+.IR /usr/share/w31 .
+.TP
+.BR XKB_DEFAULT_LAYOUT ", " XKB_DEFAULT_VARIANT ", " XKB_DEFAULT_OPTIONS
+Teclado. Sem elas, o do GNOME; sem GNOME, o do sistema
+.RI ( /etc/vconsole.conf ).
+.TP
+.B GTK_IM_MODULE
+Método de entrada dos programas GTK. A sessão usa
+.IR gtk\-im\-context\-simple ,
+que cuida dos acentos e da tecla compor; quem usa fcitx ou ibus põe o seu.
+.PP
+Os programas podem reconhecer a sessão por
+.BR XDG_CURRENT_DESKTOP=w31:wlroots .
+.SH ARQUIVOS
+.TP
+.I /usr/share/wayland\-sessions/w31.desktop
+A entrada na tela de login.
+.TP
+.I \(ti/.config/w31/env
+Variáveis da sessão.
+.TP
+.I \(ti/.config/w31/autostart
+Se for executável, é chamado quando a sessão começa.
+.TP
+.I \(ti/.config/w31/session.ini
+Idioma e formatos. Veja
+.BR w31.ini (5).
+.TP
+.I /usr/lib/systemd/user/w31\-session.target
+Inicia os programas de
+.I \(ti/.config/autostart
+e o mais que espera por uma sessão gráfica.
+.TP
+.IR /usr/lib/systemd/user/w31\-gpg.socket ", " w31\-gpg.service
+O agente do gpg que lembra as senhas até o fim da sessão.
+.SH VEJA TAMBÉM
+.BR w31 (7),
+.BR w31.ini (5),
+.BR w31\-wm (1),
+.BR river (1)

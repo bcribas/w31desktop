@@ -251,6 +251,11 @@ em lote, zip/tar/7z, unidades de rede (`\\servidor\pasta`, sftp, ftp, WebDAV), f
 arrastar entre programas. Os favoritos são os mesmos do Nautilus (`~/.config/gtk-3.0/bookmarks`), e o "mostrar na
 pasta" do navegador abre aqui.
 
+## Manuais
+
+`man w31` é o ponto de partida: teclas, mouse e a lista das outras páginas. Há uma para cada programa, inclusive os que a sessão chama
+sozinha, e duas para a configuração: `man w31.ini` e `man w31-wm.ini`. Estão em português e em inglês, conforme o idioma da sessão.
+
 ## Configurar
 
 Tudo em `~/.config/w31/` (o Painel de Controle escreve quase tudo):
@@ -281,6 +286,7 @@ Tudo em `~/.config/w31/` (o Painel de Controle escreve quase tudo):
 | `src/bar` | A barra e o que ela serve: notificações, bandeja, bateria, volume e brilho, tampa, luz noturna, pedidos de tela acesa |
 | `src/saver`, `src/mines`, `src/share` | Protetores de tela, Campo Minado, a janela de compartilhar |
 | `src/common` | A biblioteca comum: desenho, menus, diálogos, janelas internas (MDI), ícones, leitura dos arquivos do Windows 3.1 |
+| `man/` | Os manuais em inglês; os em português estão em `man/pt` |
 | `session/` | Os scripts da sessão: entrada, bloqueio, tema dos programas GTK e Qt, sons, foto da tela |
 | `data/`, `tools/` | Ícones, sons, temas e padrões de fábrica; os programas que geram os ícones e os sons |
 | `protocol/` | Os protocolos Wayland do river e do wlroots |

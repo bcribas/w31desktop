@@ -1,0 +1,68 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-BAR 1 "2027\-01\-01" "w31 0.1.0" "Manual do w31"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NOME
+w31\-bar \- barra flutuante do desktop w31
+.SH SINOPSE
+.B w31\-bar
+.SH DESCRIÇÃO
+.B w31\-bar
+é uma barra pequena que se arrasta para qualquer lugar pela ponta esquerda, como a que o Microsoft Office instalava no Windows 3.1.
+Da esquerda para a direita: atalhos de programas, número do desktop atual, avisos, bandeja, volume, rede, bateria, layout do
+teclado e relógio. O que o computador não tem não aparece. Quem a inicia, uma por sessão, é o
+.BR w31\-session (1).
+.PP
+Ela também faz o que ninguém vê: é o servidor de notificações
+.RI ( org.freedesktop.Notifications )
+e a bandeja da sessão, esquenta as cores da tela à noite, mostra a porcentagem quando o volume ou o brilho mudam, avisa da bateria
+fraca, e cuida da tampa do laptop, do botão de ligar e dos programas que pedem para a tela não apagar.
+.SS Mouse
+.TP
+Atalho
+Um clique abre o programa, ou vai até a janela dele se já estiver aberto. Ctrl+clique e o botão do meio abrem mais um.
+Os terminais abrem mais uma janela a cada clique.
+.TP
+Número do desktop
+Um clique mostra todos os desktops; o botão direito faz a lista deles; a roda passa de um para outro.
+.TP
+Volume
+A roda muda de 5 em 5%; o botão do meio emudece; o botão direito abre o item Volume do Painel de Controle.
+.TP
+Ponta esquerda
+Arrasta a barra. O botão direito abre o menu com Personalizar, Mudar o Tamanho da Barra, Bloquear a Tela e Desligar; dois cliques
+trazem o Gerenciador de Programas.
+.SH CÓDIGO DE SAÍDA
+.TP
+.B 0
+Fechada normalmente.
+.TP
+.B 1
+Não há servidor Wayland, ou não há D-Bus da sessão.
+.SH ARQUIVOS
+.TP
+.I \(ti/.config/w31/bar.ini
+Atalhos, relógio e avisos.
+.TP
+.I \(ti/.config/w31/night.ini
+Luz noturna.
+.TP
+.I \(ti/.config/w31/power.ini
+Tampa e botão de ligar.
+.TP
+.I \(ti/.config/w31/bar.pos
+Onde a barra foi deixada.
+.PP
+Todos estão descritos em
+.BR w31.ini (5),
+e uma mudança vale na hora.
+.SH VEJA TAMBÉM
+.BR w31 (7),
+.BR w31.ini (5),
+.BR w31\-control (1),
+.BR w31\-idle (1),
+.BR notify\-send (1)

@@ -1,0 +1,310 @@
+.\" -*- coding: utf-8 -*-
+.TH W31CTL 1 "2027\-01\-01" "w31 0.1.0" "w31 Manual"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NAME
+w31ctl \- drives the window manager of the w31 desktop from the command line
+.SH SYNOPSIS
+.B w31ctl list
+.br
+.B w31ctl subscribe
+.RB [ keys ]
+.br
+.B w31ctl
+.I action
+.RI [ argument ...]
+.br
+.BR "w31ctl win\-focus" | win\-close | win\-minimize | win\-restore | win\-maximize
+.I id
+.br
+.B w31ctl win\-send
+.I id N
+.br
+.B w31ctl win\-at
+.I id x y width height
+.br
+.B w31ctl inhibit
+.SH DESCRIPTION
+.B w31ctl
+sends one command to
+.BR w31\-wm (1)
+and writes the answer. The actions are the same that a keyboard shortcut can have in
+.BR w31\-wm.ini (5).
+.SH COMMANDS
+.TP
+.B list
+Writes the desktops and the windows, in the format described under OUTPUT.
+.TP
+.BR subscribe " [" keys ]
+Writes the same, and again every time something changes, until it is interrupted. With
+.BR keys ,
+it tells the window manager that whoever is listening takes care of the volume and brightness keys; it is what
+.BR w31\-bar (1)
+does.
+.TP
+.BI "win\-focus " id
+Goes to the window, wherever it is.
+.TP
+.BI "win\-close " id
+Asks the window to close.
+.TP
+.BI "win\-minimize " id
+Turns it into an icon.
+.TP
+.BI "win\-restore " id
+Brings it back from the icon, or to the size it had before being maximized.
+.TP
+.BI "win\-maximize " id
+Maximizes it.
+.TP
+.BI "win\-send " "id N"
+Takes it to desktop
+.IR N ,
+without going there.
+.TP
+.BI "win\-at " "id x y width height"
+Puts it there, with that size.
+.TP
+.B inhibit
+Turns off the keyboard shortcuts while
+.B w31ctl
+runs.
+.SH ACTIONS
+Those about a window act on the active one. If there is nothing to be done, nothing happens.
+.SS Windows
+.TP
+.B close
+Closes it.
+.TP
+.B minimize
+Turns it into an icon.
+.TP
+.B maximize
+Fills the screen.
+.TP
+.B toggle\-maximize
+Maximizes it, or restores it if it already is.
+.TP
+.B restore
+Back to the previous size.
+.TP
+.B fullscreen
+Covers the whole monitor, without a frame; again, goes back.
+.TP
+.B lower
+Puts it under the others.
+.TP
+.BR "tile left" | right | top | bottom | top\-left | top\-right | bottom\-left | bottom\-right
+Half or quarter of the screen.
+.TP
+.BR "snap left" | right | up | down
+Half, quarter, maximized or restored, depending on where the window is: the action of the arrow keys.
+.TP
+.BR "monitor left" | right | up | down
+Takes it to the monitor on that side.
+.TP
+.B move
+Moves it with the arrow keys. Enter finishes, Esc gives up.
+.TP
+.B size
+Changes its size, in the same way.
+.TP
+.B menu
+Opens its control menu.
+.TP
+.BR "switch " [ all "] [" back ]
+Alt+Tab: shows the next window while the modifier key is held down.
+.B all
+goes through every desktop;
+.BR back ,
+in the other direction.
+.B switch cancel
+gives up; if no switch is going on, goes straight to the next window.
+.TP
+.B pointer\-move
+Moves the window under the pointer. It only makes sense in a shortcut with a mouse button.
+.TP
+.B pointer\-size
+Changes its size, in the same way.
+.SS Desktops
+.TP
+.BI "desktop " N \fR|\fPnext\fR|\fPprev\fR|\fPlast\fR|\fPnew
+Goes to a desktop: by its number, the next one, the previous one, the one you came from, the empty one at the end.
+.TP
+.BI "desktop insert " \fR[\fPN\fR]\fP
+Opens a new one right after this one, or as number
+.IR N .
+The following ones move one place.
+.TP
+.BI "send " N \fR|\fPnext\fR|\fPprev\fR|\fPnew
+Takes the window along.
+.TP
+.BI "send insert " \fR[\fPN\fR]\fP
+Takes it to a new desktop, opened as above.
+.TP
+.B all\-desktops
+The window shows up on every desktop; again, only on this one.
+.TP
+.B overview
+The screen with all desktops; again, leaves it.
+.SS The open windows together
+.TP
+.BR "arrange tile" | cascade | columns | rows | main | undo
+Arranges every window of the desktop that is not minimized:
+.B main
+leaves the active one large on the left and the others stacked on the right.
+.B undo
+puts everything back where it was.
+.TP
+.B show\-desktop
+Minimizes all of them; again, brings them back.
+.TP
+.B restore\-all
+Restores every minimized window.
+.TP
+.B arrange\-icons
+Lines up the icons of the minimized ones.
+.TP
+.B tasks
+The Task List.
+.SS Programs
+.TP
+.BI "exec " command
+Runs a command, through
+.BR sh (1).
+.TP
+.B terminal
+Opens the terminal chosen in Control Panel, Default Programs.
+.TP
+.B progman
+Brings Program Manager; if it is already the active window, minimizes it.
+.TP
+.B root\-menu
+The background menu, where the pointer is.
+.SS Interface and session
+.TP
+.BR "zoom in" | out | reset | \fInumber\fP
+Size of the whole interface, from 1 to 4, as far as the windows fit the monitor.
+.TP
+.BR "layout next" | prev | \fIN\fP
+Keyboard layout.
+.TP
+.B reload
+Reads the settings again.
+.TP
+.B restart
+Restarts the window manager, without closing anything.
+.TP
+.BR "quit " [ now ]
+Ends the session, after a question; with
+.BR now ,
+without it.
+.TP
+.B power
+The window that asks whether to suspend, restart or shut down.
+.SS Sound and screen
+.TP
+.BR "volume up" | down | mute | mic
+5% up or down; mutes the sound; mutes the microphone.
+.TP
+.BR "brightness up" | down
+5% up or down. It never reaches zero.
+.TP
+.BR "screen off" | on
+Tells the window manager that the screens were turned off by inactivity, or that they are about to come back. It does not turn
+anything off: that is
+.BR "w31\-idle \-\-off" ,
+which calls it.
+.TP
+.BI "flash " "\fR[\fPx y width height\fR]\fP"
+The white flash of a screenshot, on every monitor or only there.
+.TP
+.BR "bar\-keys 1" | 0
+Gives the keyboard to the bar while it has a menu open. Internal.
+.TP
+.B none
+Nothing. In
+.BR w31\-wm.ini (5),
+it turns a factory shortcut off.
+.SH OUTPUT
+.B list
+writes these lines; coordinates are in pixels of the whole set of monitors, and windows come from the bottom one to the top one.
+.TP
+.BI "desk " "current total"
+The desktops, counting from 1.
+.TP
+.BI "zoom " "current largest"
+Size of the interface, and the largest one that fits.
+.TP
+.BI "layout " "current total code name"
+Keyboard layout. River only tells it when a key is pressed: after a change, the name is the old one until then, and at the beginning of the
+session the line is missing.
+.TP
+.BI "bar " "x y width height"
+Where the bar is.
+.TP
+.BI "win " "id desktop flags x y width height program" "\fR<Tab>\fP" title
+A window. On desktop 0 if it shows up on all of them. The flags end with a dot:
+.B f
+active,
+.B m
+minimized (then
+.I x y
+is the icon),
+.B M
+maximized,
+.B F
+full screen,
+.B t
+on a half or quarter of the screen,
+.B d
+dialog box of another window.
+.TP
+.BI "op " "a b c"
+Only while a window is being moved or resized.
+.TP
+.B end
+End of the list.
+.PP
+.B subscribe
+writes, besides that, events of a single line:
+.BR "locked 1" " and " "locked 0"
+when the screen is locked and unlocked,
+.BR "power 0" " or " "power 1"
+for the power button (1: with the screen locked), and the volume and brightness actions.
+.PP
+Other commands answer
+.BR ok .
+.SH EXIT STATUS
+.TP
+.B 0
+The command was accepted.
+.TP
+.B 1
+The window manager is not running, or does not know the command, or there is no window with that
+.IR id .
+.TP
+.B 2
+The command is missing, or too long.
+.SH FILES
+.TP
+.I $XDG_RUNTIME_DIR/w31.sock
+The socket. Each connection takes one line, and gets the answer.
+.SH EXAMPLES
+.TP
+.B w31ctl desktop insert 2
+Opens an empty desktop in the second position.
+.TP
+.B w31ctl arrange columns
+The open windows in columns.
+.TP
+.B w31ctl list | grep \(hawin
+Only the windows.
+.SH SEE ALSO
+.BR w31 (7),
+.BR w31\-wm.ini (5),
+.BR w31\-wm (1)

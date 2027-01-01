@@ -1,0 +1,120 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-FILEMAN 1 "2027\-01\-01" "w31 0.1.0" "Manual do w31"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NOME
+w31\-fileman \- Gerenciador de Arquivos do desktop w31
+.SH SINOPSE
+.B w31\-fileman
+.RB [ \-\-select | \-\-props ]
+.RI [ pasta\-ou\-arquivo ...]
+.SH DESCRIÇÃO
+.B w31\-fileman
+mostra a árvore e a pasta lado a lado, em janelas dentro da janela, com as unidades em cima, como em 1992. O resto é de hoje:
+miniaturas, lixeira com restaurar, desfazer, voltar e avançar, busca por nome e conteúdo, renomear em lote, zip, tar e 7z, unidades de
+rede, favoritos, recentes e arrastar entre programas.
+.PP
+Cada argumento abre uma janela: uma pasta, ou a pasta de um arquivo, com o arquivo escolhido. Endereços como
+.I sftp://servidor/pasta
+e
+.I smb://servidor/pasta
+também valem. Sem argumentos, voltam as janelas da última vez, ou abre a pasta pessoal.
+.PP
+É quem mostra pastas nesta sessão, e quem atende quando um navegador diz \(lqmostrar na pasta\(rq.
+.SH OPÇÕES
+.TP
+.B \-\-select
+Abre a pasta onde está cada argumento, com ele escolhido, mesmo que também seja uma pasta.
+.TP
+.B \-\-props
+O mesmo, e abre as Propriedades.
+.TP
+.BI \-\-thumb " arquivo saída tamanho"
+Faz uma miniatura e termina. De uso interno: é assim que as imagens são lidas por um processo à parte.
+.SH TECLAS
+.TP
+.BR F2 ", " F5
+Renomeia; atualiza.
+.TP
+.BR F7 ", " F8
+Move; copia.
+.TP
+.BR Delete ", " Shift+Delete
+Manda para a lixeira; apaga de vez, depois de perguntar.
+.TP
+.BR Ctrl+C ", " Ctrl+X ", " Ctrl+V ", " Ctrl+Z
+Copiar, recortar, colar, desfazer.
+.TP
+.BR Ctrl+A ", " Ctrl+S
+Escolhe tudo; escolhe por um padrão, como
+.IR *.txt .
+.TP
+.BR Ctrl+F ", " Ctrl+L
+Procura; vai para uma pasta ou endereço.
+.TP
+.BR Ctrl+H ", " Ctrl+Shift+N
+Mostra os ocultos; cria uma pasta.
+.TP
+.BR Ctrl+1 ", " Ctrl+2 ", " Ctrl+3
+Nomes, detalhes, ícones.
+.TP
+.B Ctrl+T
+Abre o terminal nesta pasta.
+.TP
+.BR Ctrl+N ", " Ctrl+Tab
+Nova janela; próxima janela.
+.TP
+.B Tab
+Entre a árvore e os arquivos.
+.TP
+.BR BackSpace ", " Alt+Up
+Pasta de cima.
+.TP
+.BR Alt+Left ", " Alt+Right
+Volta, avança.
+.TP
+.B Alt+Enter
+Propriedades.
+.TP
+.BR + ", " \- ", " *
+Na árvore: expande, recolhe, expande o ramo inteiro.
+.TP
+.B F1
+Mostra esta lista.
+.SH CÓDIGO DE SAÍDA
+.TP
+.B 0
+Fechado normalmente.
+.TP
+.B 1
+Não há servidor Wayland.
+.TP
+.B 2
+Opção desconhecida.
+.SH ARQUIVOS
+.TP
+.I \(ti/.config/w31/fileman.ini
+Opções, janelas abertas e servidores. Veja
+.BR w31.ini (5).
+.TP
+.I \(ti/.config/gtk\-3.0/bookmarks
+Favoritos, os mesmos do gerenciador de arquivos do GNOME.
+.TP
+.I \(ti/.cache/thumbnails
+Miniaturas, compartilhadas com os outros programas.
+.SH EXEMPLOS
+.TP
+.B w31\-fileman \(ti/Downloads /tmp
+Duas janelas, prontas para arrastar de uma para a outra.
+.TP
+.B w31\-fileman \-\-select \(ti/notes.txt
+Mostra onde está o arquivo.
+.SH VEJA TAMBÉM
+.BR w31 (7),
+.BR w31.ini (5),
+.BR w31\-progman (1),
+.BR gio (1)

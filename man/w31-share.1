@@ -1,0 +1,56 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-SHARE 1 "2027\-01\-01" "w31 0.1.0" "w31 Manual"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NAME
+w31\-share \- asks what to share when a program wants to see the screen
+.SH SYNOPSIS
+.B w31\-share
+.SH DESCRIPTION
+When a browser, OBS or another program asks to record the screen,
+.BR xdg\-desktop\-portal\-wlr (5)
+runs
+.BR w31\-share ,
+which shows a list with each monitor and each open window. The last choice comes selected, because some browsers ask twice: for the
+preview and for the real thing.
+.PP
+Nobody needs to run it by hand, but doing so is harmless: it only writes the choice.
+.SH OUTPUT
+One line, in the format of
+.BR chooser_type=simple :
+.TP
+.BI "Monitor: " name
+A whole monitor.
+.TP
+.BI "Window: " identifier
+A window, by the identifier that
+.B w31ctl list
+shows.
+.PP
+Nothing is written if the person gives up, and the portal then refuses the request.
+.SH EXIT STATUS
+.TP
+.B 0
+There was a choice, or the person gave up.
+.TP
+.B 1
+There is no Wayland server.
+.SH FILES
+.TP
+.I /etc/xdg/xdg\-desktop\-portal\-wlr/w31
+Tells the portal to call
+.BR w31\-share .
+.TP
+.I /usr/share/xdg\-desktop\-portal/w31\-portals.conf
+Which portal serves each kind of request in this session.
+.TP
+.I $XDG_RUNTIME_DIR/w31\-share.last
+The last choice.
+.SH SEE ALSO
+.BR w31 (7),
+.BR w31ctl (1),
+.BR xdg\-desktop\-portal\-wlr (5)

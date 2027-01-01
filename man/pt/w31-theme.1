@@ -1,0 +1,53 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-THEME 1 "2027\-01\-01" "w31 0.1.0" "Manual do w31"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NOME
+w31\-theme \- gera o tema cinza dos programas GTK para o desktop w31
+.SH SINOPSE
+.B w31\-theme
+.SH DESCRIÇÃO
+Escreve folhas de estilo para GTK 3, GTK 4 e libadwaita com as cores escolhidas no Painel de Controle, e diz onde ficaram. Quem o chama é
+o
+.BR w31\-session (1),
+quando a sessão começa, e o Painel de Controle, quando as cores mudam. Valem para os programas abertos dali em diante.
+.PP
+A configuração do GNOME não é tocada: a sessão aponta os programas para estes arquivos pela variável
+.BR G_RESOURCE_OVERLAYS .
+Para desligar, ponha
+.B W31_THEME=0
+em
+.IR \(ti/.config/w31/env .
+.SH SAÍDA
+O caminho da pasta.
+.SH CÓDIGO DE SAÍDA
+.TP
+.B 0
+O tema está pronto.
+.TP
+.B 1
+Não foi possível gravá-lo; a sessão então usa o que já vem pronto, nas cores de fábrica.
+.SH VARIÁVEIS DE AMBIENTE
+.TP
+.B W31_SHARE
+Onde estão os modelos. Sem ela,
+.IR /usr/share/w31 .
+.SH ARQUIVOS
+.TP
+.I \(ti/.config/w31/colors.ini
+As cores. Veja
+.BR w31.ini (5).
+.TP
+.I /usr/share/w31/theme
+Os modelos.
+.TP
+.I $XDG_RUNTIME_DIR/w31\-theme
+O resultado.
+.SH VEJA TAMBÉM
+.BR w31 (7),
+.BR w31.ini (5),
+.BR w31\-session (1)

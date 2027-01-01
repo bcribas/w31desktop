@@ -1,0 +1,255 @@
+.\" -*- coding: utf-8 -*-
+.TH W31 7 "2027\-01\-01" "w31 0.1.0" "Manual do w31"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NOME
+w31 \- um desktop com a cara do começo dos anos 90, sobre o river
+.SH DESCRIÇÃO
+.B w31
+é um desktop para Linux com a cara e o jeito do Windows 3.11 e do NT 3.51, e os recursos de hoje: desktops criados conforme o uso, uma tela
+com todos eles, notificações, bandeja, compartilhamento de tela, tampa do laptop e bateria. Escolha W31 na tela de login, ou chame o
+.BR w31\-session (1).
+.PP
+É feito de programas pequenos sobre o compositor
+.BR river (1):
+.TP
+.BR w31\-wm (1)
+Gerenciador de janelas: molduras, ícones no fundo, Lista de Tarefas, desktops.
+.TP
+.BR w31\-progman (1)
+Gerenciador de Programas.
+.TP
+.BR w31\-fileman (1)
+Gerenciador de Arquivos.
+.TP
+.BR w31\-control (1)
+Painel de Controle.
+.TP
+.BR w31\-bar (1)
+A barra flutuante: atalhos, avisos, bandeja, volume, bateria, relógio.
+.TP
+.BR w31\-mines (1)
+Campo Minado.
+.TP
+.BR w31ctl (1)
+Comanda o gerenciador de janelas pela linha de comando.
+.PP
+E de partes que os outros chamam:
+.BR w31\-session (1),
+.BR w31\-idle (1),
+.BR w31\-lock (1),
+.BR w31\-saver (1),
+.BR w31\-share (1),
+.BR w31\-shot (1),
+.BR w31\-sound (1)
+e
+.BR w31\-theme (1).
+.PP
+A interface é em inglês ou em português, conforme o idioma da sessão. A configuração fica em
+.IR \(ti/.config/w31 ,
+descrita em
+.BR w31.ini (5)
+e
+.BR w31\-wm.ini (5).
+.SH TECLAS
+Os atalhos de fábrica, com a ação de cada um no
+.BR w31ctl (1).
+Os nomes das teclas estão escritos como na seção
+.B [keys]
+do
+.BR w31\-wm.ini (5),
+que é onde se mudam, assim como no Painel de Controle, Atalhos.
+.SS Desktops
+.TP
+.B Super
+A tela com todos os desktops
+.RB ( overview ).
+.TP
+.BR Super+1 " ... " Super+9 ", " Super+0 ", " Super+minus ", " Super+equal
+Desktop 1 a 12
+.RB ( "desktop " "\fIN\fR)."
+.TP
+.BR Super+Shift+1 " ... " Super+Shift+9 ", " Super+Shift+0 ", " Super+Shift+minus ", " Super+Shift+equal
+Leva a janela ao desktop 1 a 12
+.RB ( "send " "\fIN\fR)."
+.TP
+.BR Super+Page_Down ", " Super+Page_Up ", " Ctrl+Alt+Right ", " Ctrl+Alt+Left
+Seguinte, anterior
+.RB ( "desktop next" ", " "desktop prev" ).
+.TP
+.BR Super+Shift+Page_Down ", " Super+Shift+Page_Up ", " Ctrl+Alt+Shift+Right ", " Ctrl+Alt+Shift+Left
+Leva a janela ao seguinte, ao anterior
+.RB ( "send next" ", " "send prev" ).
+.TP
+.B Super+grave
+Volta àquele de onde você veio
+.RB ( "desktop last" ).
+.TP
+.BR Super+n ", " Super+Shift+n
+Um desktop novo logo depois deste; leva a janela para um novo
+.RB ( "desktop insert" ", " "send insert" ).
+.SS Janelas
+.TP
+.BR Alt+Tab ", " Alt+Shift+Tab
+Próxima janela e anterior, neste desktop
+.RB ( switch ", " "switch back" ).
+.TP
+.BR Super+Tab ", " Super+Shift+Tab
+O mesmo, em todos os desktops
+.RB ( "switch all" ", " "switch all back" ).
+.TP
+.BR Alt+Escape ", " Super+Escape
+Desiste da troca; sem troca em andamento, vai direto à próxima janela
+.RB ( "switch cancel" ).
+.TP
+.B Alt+space
+Menu de controle
+.RB ( menu ).
+.TP
+.B Ctrl+Escape
+Lista de Tarefas
+.RB ( tasks ).
+.TP
+.BR Alt+F4 ", " Alt+F5 ", " Alt+F7 ", " Alt+F8 ", " Alt+F9 ", " Alt+F10
+Fecha, restaura, move, muda o tamanho, minimiza, maximiza
+.RB ( close ", " restore ", " move ", " size ", " minimize ", " maximize ).
+.TP
+.BR Super+Left ", " Super+Right ", " Super+Up ", " Super+Down
+Metade da tela; maximizada ou restaurada. A partir de uma metade, para cima e para baixo vão ao quarto
+.RB ( "snap left" ", " "snap right" ", " "snap up" ", " "snap down" ).
+.TP
+.BR Super+Ctrl+Up ", " Super+Ctrl+Down
+Metade de cima, metade de baixo
+.RB ( "tile top" ", " "tile bottom" ).
+.TP
+.BR Super+Ctrl+u ", " Super+Ctrl+i ", " Super+Ctrl+j ", " Super+Ctrl+k
+Os quartos, dispostos no teclado como na tela
+.RB ( "tile top\-left" ", " "tile top\-right" ", " "tile bottom\-left" ", " "tile bottom\-right" ).
+.TP
+.BR Super+Shift+Left ", " Super+Shift+Right ", " Super+Shift+Up ", " Super+Shift+Down
+Para o monitor daquele lado
+.RB ( "monitor left" ", " "monitor right" ", " "monitor up" ", " "monitor down" ).
+.TP
+.B Super+F11
+Tela cheia
+.RB ( fullscreen ).
+.TP
+.BR Super+t ", " Super+c ", " Super+v ", " Super+h ", " Super+m
+Todas as janelas lado a lado, em cascata, em colunas, em linhas, ou com a ativa grande
+.RB ( "arrange tile" ", " "arrange cascade" ", " "arrange columns" ", " "arrange rows" ", " "arrange main" ).
+.TP
+.B Super+z
+Desfaz o último arranjo
+.RB ( "arrange undo" ).
+.TP
+.BR Super+d ", " Super+Shift+d
+Mostra o fundo; restaura todas as minimizadas
+.RB ( show\-desktop ", " restore\-all ).
+.TP
+.BR Super+Button1 ", " Super+Button3
+Arrastar em qualquer ponto da janela a move, ou muda o tamanho
+.RB ( pointer\-move ", " pointer\-size ).
+.SS Programas
+.TP
+.B Super+p
+Gerenciador de Programas
+.RB ( progman ).
+.TP
+.B Super+space
+Executar
+.RB ( "exec w31\-progman \-\-run" ).
+.TP
+.BR Super+e ", " Super+i
+Gerenciador de Arquivos, Painel de Controle
+.RB ( "exec w31\-fileman" ", " "exec w31\-control" ).
+.TP
+.B Super+Return
+Terminal
+.RB ( terminal ).
+.TP
+.BR Print ", " Shift+Print
+Foto da tela, inteira ou de um pedaço
+.RB ( "exec w31\-shot" ", " "exec w31\-shot \-\-area" ).
+.SS Interface e sessão
+.TP
+.BR Super+Ctrl+equal ", " Super+Ctrl+minus ", " Super+Ctrl+0
+Maior, menor e tamanho original
+.RB ( "zoom in" ", " "zoom out" ", " "zoom reset" ).
+.TP
+.B Super+Shift+space
+Próximo layout de teclado
+.RB ( "layout next" ).
+.TP
+.B Super+l
+Bloqueia a tela
+.RB ( "exec w31\-lock" ).
+.TP
+.BR Super+Shift+r ", " Super+Shift+q
+Reinicia o gerenciador de janelas, sem fechar nada; encerra a sessão
+.RB ( restart ", " quit ).
+.TP
+.B XF86PowerOff
+Botão de ligar
+.RB ( power ).
+.TP
+.BR XF86AudioRaiseVolume ", " XF86AudioLowerVolume ", " XF86AudioMute ", " XF86AudioMicMute
+Volume e microfone
+.RB ( "volume up" ", " "volume down" ", " "volume mute" ", " "volume mic" ).
+.TP
+.BR XF86MonBrightnessUp ", " XF86MonBrightnessDown
+Brilho
+.RB ( "brightness up" ", " "brightness down" ).
+.TP
+.BR XF86AudioPlay ", " XF86AudioNext ", " XF86AudioPrev
+Música
+.RB ( "exec playerctl play\-pause" ", " "exec playerctl next" ", " "exec playerctl previous" ).
+.SH MOUSE
+.TP
+Barra de título
+Arrastar move a janela; dois cliques maximizam ou restauram; o botão direito abre o menu de controle; o do meio a põe embaixo das outras.
+.TP
+Caixa de controle
+O botão da esquerda: um clique abre o menu de controle, dois cliques fecham a janela.
+.TP
+Borda da tela
+Uma janela arrastada até ali fica na borda, e passa se você insistir. Com o ponteiro na própria borda, uma moldura mostra onde ela encaixa ao soltar:
+uma metade, ou um quarto perto dos cantos.
+.TP
+Fundo
+O botão direito abre o menu de programas e arranjos; dois cliques abrem a Lista de Tarefas.
+.TP
+Tela com todos os desktops
+Um clique vai até a janela ou o desktop; arrastar uma janela a leva para outro; soltá-la no vão entre dois abre um novo ali.
+.TP
+Touchpad
+Três dedos: para os lados troca de desktop, para cima mostra todos, para baixo volta.
+.SH DESKTOPS
+São criados conforme o uso: há sempre um vazio no fim, e os que ficam vazios somem.
+.SH ARQUIVOS
+.TP
+.I \(ti/.config/w31
+A configuração da pessoa.
+.TP
+.I /usr/share/w31
+Valores de fábrica, ícones, sons e temas.
+.SH EXEMPLOS
+.TP
+.B man w31\-wm.ini
+Como mudar os atalhos.
+.TP
+.B man \-k w31
+Todas as páginas deste manual.
+.SH NOTAS
+Não tem ligação com a Microsoft nem usa arte dela. Licença: GPL 3 ou posterior.
+.PP
+.I https://github.com/bcribas/w31desktop
+.SH VEJA TAMBÉM
+.BR w31\-session (1),
+.BR w31ctl (1),
+.BR w31.ini (5),
+.BR w31\-wm.ini (5),
+.BR river (1)

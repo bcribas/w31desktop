@@ -1,0 +1,207 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-WM.INI 5 "2027\-01\-01" "w31 0.1.0" "w31 Manual"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NAME
+w31\-wm.ini \- settings of the window manager of the w31 desktop
+.SH SYNOPSIS
+.I \(ti/.config/w31/wm.ini
+.br
+.I /usr/share/w31/wm.ini
+.SH DESCRIPTION
+What
+.BR w31\-wm (1)
+reads: background, size of the interface, keyboard, mouse, background menu and shortcuts. Almost everything here is in Control Panel, which
+writes in this file without touching the comments.
+.PP
+The second file only applies while the first does not exist; to write by hand, copy it and edit the copy. After saving, run
+.BR "w31ctl reload" .
+The format is described in
+.BR w31.ini (5).
+.SH GENERAL KEYS
+These come before any section.
+.TP
+.BI "zoom = " number
+Size of everything, from 1 (original pixels) to 4. Control Panel uses 1, 1.25, 1.5, 1.75, 2, 2.5, 3 and 4. Without it, it is chosen from
+the density of the monitor the first time.
+.TP
+.BR "smooth\-fonts = 1" | 0
+Smooths the edges of the letters. Without it, 1.
+.TP
+.BR "animation = normal" | fast | slow | off | \fImilliseconds\fP
+Speed of the animations. Without it,
+.BR normal .
+.TP
+.BI "desktop = " RRGGBB
+Color of the background. Wins over the one in
+.IR colors.ini .
+.TP
+.BI "wallpaper = " file.png
+Wallpaper. It has to be a PNG image;
+.B w31\-control \-\-convert
+makes one out of another format.
+.TP
+.BR "wallpaper\-mode = tile" | center | fill | fit | stretch
+Repeats the image, centers it, fills the screen cutting what is left over, fits it whole, or stretches it. Without it,
+.BR tile .
+.TP
+.BI "wallpaper\-source = " file
+The image that was chosen, before the conversion. Only Control Panel uses it.
+.TP
+.BI "pattern = " "n n n n n n n n"
+Drawing of 8 by 8 dots over the background: one number from 0 to 255 for each row.
+.TP
+.BI "font = " name
+Font of the whole interface. Without it, Liberation Sans.
+.TP
+.BI "terminal = " command
+What opens a terminal. Without it, Ptyxis, foot or xterm, the first one there is.
+.TP
+.BI "overview\-fps = " number
+How many times per second, at most, the windows are redrawn on the screen with all desktops, from 1 to 60. Without it, 12.
+.SH [input]
+Whatever is not here follows GNOME; without GNOME, the factory value. The keys that are on or off take
+.BR 1 " or " 0 .
+.TP
+.BI "repeat\-delay = " milliseconds
+Time until a key that is held down starts to repeat. Factory: 500.
+.TP
+.BI "repeat\-rate = " number
+Repetitions per second; 0 turns them off. Factory: 30.
+.TP
+.BI "double\-click = " milliseconds
+Longest time between the two clicks, from 100 up. Factory: 500.
+.TP
+.BR mouse\-speed ", " touchpad\-speed
+Speed of the pointer, from \-1 to 1.
+.TP
+.BR mouse\-accel ", " touchpad\-accel
+.B flat
+(always the same) or
+.B adaptive
+(depends on how fast you move).
+.TP
+.BR mouse\-natural\-scroll ", " touchpad\-natural\-scroll
+The contents follow the finger.
+.TP
+.BR mouse\-left\-handed ", " touchpad\-left\-handed
+Swaps the left and right buttons.
+.TP
+.BR mouse\-middle\-emulation ", " touchpad\-middle\-emulation
+Both buttons at once count as the middle one.
+.TP
+.B touchpad\-tap
+A tap counts as a click.
+.TP
+.B touchpad\-tap\-drag
+Tapping and dragging moves things.
+.TP
+.BR "touchpad\-scroll = two\-finger" | edge
+How to scroll.
+.TP
+.BR "touchpad\-click = areas" | fingers
+Which button a click is: by the place, or by the number of fingers.
+.TP
+.B touchpad\-disable\-while\-typing
+Ignores the touchpad while you type.
+.TP
+.B touchpad\-gestures
+Three fingers: sideways changes desktops, up shows all of them, down goes back.
+.TP
+.B touchpad\-off
+Turns the touchpad off.
+.TP
+.BI "cursor\-theme = " name
+Theme of the pointer.
+.TP
+.BI "cursor\-size = " pixels
+Size of the pointer.
+.TP
+.BI "xkb\-layout = " "code\fR[\fP,code...\fR]\fP"
+Keyboard layouts, such as
+.IR br,us .
+.TP
+.BI "xkb\-variant = " "variant\fR[\fP,variant...\fR]\fP"
+Variant of each one, in the same order.
+.TP
+.BI "xkb\-options = " "option\fR[\fP,option...\fR]\fP"
+Options, such as
+.IR compose:ralt .
+The names are in
+.BR xkeyboard\-config (7).
+.TP
+.BI "xkb\-model = " model
+Model of the keyboard.
+.TP
+.B numlock
+Turns Num Lock on at login.
+.SH [menu]
+What comes at the top of the menu that the right button opens on the background, in this order. Each line is
+.IR "label = command" .
+.BR & ,
+in the label, comes before the underlined letter. A command that starts with
+.B @
+is an action of
+.BR w31ctl (1),
+such as
+.BR "@arrange tile" .
+A label that starts with
+.B \-
+draws a line.
+.SH [keys]
+Each line is
+.IR "combination = action" ,
+and applies on top of the factory shortcuts, which are in
+.BR w31 (7).
+The action
+.B none
+turns one of them off. All the others are in
+.BR w31ctl (1).
+.PP
+A combination is made of zero or more of
+.BR Super ", " Ctrl ", " Alt " and " Shift ,
+and the name of a key, joined by
+.BR + .
+The names are those of XKB, in upper or lower case, such as
+.BR e ", " F5 ", " Page_Down ", " space ", " equal " or " XF86AudioPlay ;
+.BR wev (1)
+shows the one of each key.
+.BR Button1 ", " Button2 " and " Button3
+are the left, middle and right mouse buttons. A modifier alone, such as
+.BR Super ,
+counts when it is released without having been used with another key.
+.PP
+With the screen locked, only the media keys and the shortcut that runs
+.B w31\-lock
+work.
+.SH EXAMPLES
+.EX
+desktop = 004080
+terminal = foot
+
+[input]
+xkb\-layout = br,us
+xkb\-options = compose:ralt
+touchpad\-tap = 1
+
+[menu]
+&Terminal = @terminal
+&Firefox = firefox
+\- =
+Tile = @arrange tile
+
+[keys]
+Super+e = exec emacs
+Super+Ctrl+f = exec firefox
+Super+grave = none
+.EE
+.SH SEE ALSO
+.BR w31 (7),
+.BR w31.ini (5),
+.BR w31ctl (1),
+.BR w31\-wm (1),
+.BR w31\-control (1)

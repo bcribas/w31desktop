@@ -128,12 +128,16 @@ And, with 0.1.0-10 installed, two more, answered in 0.1.0-11:
 | foot on the bar does not open a new window on every click | The bar went to the window already open. For terminals, every click now opens one more; other programs stay as they were |
 | `foot top` prints a warning about `xdg-toplevel-icon` | It comes from foot, about something river does not have, and does no harm. The README shows how to silence it |
 
-## January 1, 2027: 0.1.0-12
+## January 1, 2027: 0.1.0-12 and 0.1.0-13
 
 The monitor, turned off by inactivity, came back on a few seconds later, showing the screen saver. It is the same monitor that disconnects
 when it sleeps: when it returns, river sees a new monitor, and new monitors start on. Turning it off again would not help, since that
 instant of signal already wakes it. Now the window manager holds the answer river waits for before lighting it, until someone touches the
 keyboard or the mouse.
+
+Then the manuals: one page for each program, two for the settings files and one to start from, `man w31`. They were written from what the
+code accepts, not from the README, and a test compares the two from now on: every option, action, shortcut, settings key and variable has
+to be there, in both languages, and nothing that no longer exists.
 
 ## What was learned
 

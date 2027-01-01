@@ -1,0 +1,73 @@
+.\" -*- coding: utf-8 -*-
+.TH W31\-IDLE 1 "2027\-01\-01" "w31 0.1.0" "w31 Manual"
+.\" sem hifenizar nem justificar: ha nomes para copiar
+.nh
+.nr HY 0
+.ad l
+.ds AD l
+.ss 12 0
+.SH NAME
+w31\-idle \- locks, turns the screen off and suspends after a time without use
+.SH SYNOPSIS
+.B w31\-idle
+.br
+.BR "w31\-idle \-\-off" | \-\-on
+.br
+.B w31\-idle \-\-suspend
+.BR ac | battery
+.SH DESCRIPTION
+Without arguments, reads the times chosen in Control Panel (Power, and Desktop for the screen saver) and hands them over to
+.BR swayidle (1),
+in whose place it stays running. Running it again replaces what was in force: it is how Control Panel applies a change. Without swayidle
+installed, it does nothing.
+.PP
+A screen turned off by inactivity stays off until someone touches the keyboard or the mouse, even if the monitor disconnects when it
+sleeps and comes right back.
+.PP
+Programs that ask to keep the screen on, such as video players, are heard: no time runs while they ask.
+.SH OPTIONS
+.TP
+.B \-\-off
+Turns every screen off now. Called by hand, it takes
+.B \-\-on
+to turn them back on.
+.TP
+.B \-\-on
+Turns them on again.
+.TP
+.BR \-\-suspend " " ac | battery
+Suspends the computer if it is plugged in
+.RB ( ac )
+or on battery
+.RB ( battery );
+otherwise does nothing. Internal: called by swayidle at the time set for each case.
+.SH ENVIRONMENT
+.TP
+.B W31_IDLE
+Seconds until the screen is locked, when
+.I power.ini
+says nothing; the screen turns off 5 minutes later. 0 turns both off. Without it, 900.
+.SH FILES
+.TP
+.I \(ti/.config/w31/power.ini
+The times, in minutes. See
+.BR w31.ini (5).
+.TP
+.I \(ti/.config/w31/saver.ini
+The screen saver.
+.TP
+.I $XDG_RUNTIME_DIR/w31\-dark
+Exists while the screen is off. The power button then only turns it on.
+.TP
+.I $XDG_RUNTIME_DIR/w31\-idle.pid
+The process in force.
+.SH EXAMPLES
+.TP
+.B sleep 2; w31\-idle \-\-off; sleep 20; w31\-idle \-\-on
+Tests whether the monitor stays off for 20 seconds.
+.SH SEE ALSO
+.BR w31 (7),
+.BR w31.ini (5),
+.BR w31\-lock (1),
+.BR w31\-saver (1),
+.BR swayidle (1)
