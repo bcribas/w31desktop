@@ -3,6 +3,7 @@
 export XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
 B=${W31_BUILD:-build} # W31_BUILD=build-rel: otimizada e sem ASan, para medir consumo (tests/power1.py)
 cd ~/w31 && { [ -d $B ] || meson setup $B -Dbuildtype=debugoptimized -Dprefix=/usr >/dev/null; } && ninja -C $B >/dev/null && sudo meson install -C $B --no-rebuild >/dev/null || { echo "nao compilou"; exit 1; }
+sudo rm -f /etc/polkit-1/rules.d/00-teste.rules # a suite net1 (ap.sh) autoriza tudo: com ela a lock1 nunca veria a janela de senha
 sudo mkdir -p /etc/systemd/system/getty@tty1.service.d
 printf '[Service]\nExecStart=\nExecStart=-/sbin/agetty --autologin dev --noclear %%I linux\nType=simple\n' | sudo tee /etc/systemd/system/getty@tty1.service.d/auto.conf >/dev/null
 cat > ~/.bash_profile <<'E'

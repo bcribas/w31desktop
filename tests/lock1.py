@@ -1,6 +1,7 @@
 # Bloqueio (Super+L e por inatividade), monitor desligado/ligado, senha de administrador.
 from lib import *
 PW = 'teste31'
+hang_up(); time.sleep(1) # um ssh mais antigo que a sessao (a suite anterior a reiniciou) passa por "a sessao" da pessoa, e o polkit nao acha quem mostre a janela de senha
 sh(f'echo dev:{PW} | sudo chpasswd; sudo passwd -u dev; echo root:{PW} | sudo chpasswd; killapps; w31ctl desktop 1; w31ctl win-minimize $(idof w31-progman); app t1 foot; waitwin 1; sleep .4')
 def locked(): return bool(sh('pgrep -x swaylock').strip())
 def until(f, t=5):

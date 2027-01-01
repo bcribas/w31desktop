@@ -16,7 +16,8 @@ try:
         t = open(S + f).read()
         if t.startswith('#!'): r = subprocess.run(['bash', '-n', S + f], capture_output=True, text=True); check('sintaxe de ' + f, not r.returncode, r.stderr)
     os.makedirs(T + '/run'); os.makedirs(T + '/bat')
-    for n in ('swayidle', 'pw-play', 'wlopm', 'systemctl', 'w31-lock', 'w31-saver', 'wpctl'): put('bin/' + n, f'#!/bin/bash\n[ {n} = wpctl ] && exit 0\nprintf "%s|" {n} "$@" >> {T}/log; echo >> {T}/log\n', True)
+    # cada chamada anotada numa escrita so: dois programas ao mesmo tempo (o som e o clarao da foto) nao se misturam na mesma linha
+    for n in ('swayidle', 'pw-play', 'wlopm', 'systemctl', 'w31-lock', 'w31-saver', 'wpctl'): put('bin/' + n, f'#!/bin/bash\n[ {n} = wpctl ] && exit 0\nprintf -v l "%s|" {n} "$@"; echo "$l" >> {T}/log\n', True)
     # ---- w31-idle
     o, _ = run('w31-idle'); check('de fabrica: protetor aos 5, tranca aos 15, apaga aos 20', all(x in o for x in ('|timeout|300|w31-saver ', '|resume|w31-saver --stop|', '|timeout|900|w31-saver --lock || w31-lock|', '|timeout|1200|w31-idle --off|resume|w31-idle --on|')) and '--suspend' not in o, o)
     check('tranca antes de dormir', '|before-sleep|w31-saver --stop; w31-lock|' in o, o)
@@ -44,7 +45,7 @@ try:
     p = fora()['PATH']; check('~/.local/bin entra no fim do PATH quando o perfil nao o poe, mesmo sem existir ainda', p.endswith(f':{T}/.local/bin'), p); check('e nao se repete', fora(PATH=f'{T}/.local/bin:{T}/bin:/usr/bin:/bin')['PATH'].count('.local/bin') == 1)
     # o agente de chaves SSH: no primeiro login depois de ligar, o systemd ainda nao o pos no ar
     velho = open(T + '/bin/systemctl').read(); put('bin/systemctl', f"""#!/bin/bash
-printf "%s|" systemctl "$@" >> {T}/log; echo >> {T}/log
+printf -v l "%s|" systemctl "$@"; echo "$l" >> {T}/log
 case "$*" in *show-environment*) cat {T}/amb-systemd 2>/dev/null ;; *"start gcr-ssh-agent.socket"*) [ -e {T}/sem-gcr ] && exit 5
 cd {T}/run; python3 -c 'import socket; socket.socket(socket.AF_UNIX).bind("chaves")' 2>/dev/null; echo SSH_AUTH_SOCK={T}/run/chaves > {T}/amb-systemd ;; esac
 """, True)
@@ -52,8 +53,8 @@ cd {T}/run; python3 -c 'import socket; socket.socket(socket.AF_UNIX).bind("chave
     fora(SSH_AUTH_SOCK=''); check('ja no ar: so pergunta', 'gcr-ssh-agent' not in open(T + '/log').read() and fora(SSH_AUTH_SOCK='').get('SSH_AUTH_SOCK') == T + '/run/chaves')
     check('quem ja tem o seu fica com ele', fora(SSH_AUTH_SOCK='/meu/agente').get('SSH_AUTH_SOCK') == '/meu/agente'); put('amb-systemd', ''); put('sem-gcr', ''); check('sem agente nenhum: entra do mesmo jeito', not fora(SSH_AUTH_SOCK='').get('SSH_AUTH_SOCK')); put('bin/systemctl', velho, True)
     # ---- w31-shot: a foto da tela
-    put('bin/grim', f'#!/bin/bash\nprintf "%s|" grim "$@" >> {T}/log; echo >> {T}/log\n[ -n "$GRIM_FALHA" ] && {{ echo "sem tela" >&2; exit 1; }}\necho foto > "${{@: -1}}"\n', True); put('bin/slurp', '#!/bin/bash\n[ -n "$SLURP" ] && echo "$SLURP" || exit 1\n', True); put('bin/xdg-user-dir', f'#!/bin/bash\necho "{T}/minhas fotos"\n', True)
-    for n in ('wl-copy', 'w31ctl', 'w31-sound', 'notify-send'): put('bin/' + n, f'#!/bin/bash\nprintf "%s|" {n} "$@" >> {T}/log; echo >> {T}/log\n', True)
+    put('bin/grim', f'#!/bin/bash\nprintf -v l "%s|" grim "$@"; echo "$l" >> {T}/log\n[ -n "$GRIM_FALHA" ] && {{ echo "sem tela" >&2; exit 1; }}\necho foto > "${{@: -1}}"\n', True); put('bin/slurp', '#!/bin/bash\n[ -n "$SLURP" ] && echo "$SLURP" || exit 1\n', True); put('bin/xdg-user-dir', f'#!/bin/bash\necho "{T}/minhas fotos"\n', True)
+    for n in ('wl-copy', 'w31ctl', 'w31-sound', 'notify-send'): put('bin/' + n, f'#!/bin/bash\nprintf -v l "%s|" {n} "$@"; echo "$l" >> {T}/log\n', True)
     F = T + '/minhas fotos/'; o, _ = run('w31-shot'); fs = os.listdir(F); check('foto: guarda, copia, pisca e toca', len(fs) == 1 and f'grim|{F}{fs[0]}|' in o and 'wl-copy|--type|image/png|' in o and 'w31ctl|flash|\n' in o and 'w31-sound|shot|' in o and 'notify' not in o, (o, fs)); check('o clarao so depois da foto', 0 <= o.find('grim') < o.find('w31ctl'), o)
     o, _ = run('w31-shot', '--area', SLURP='-10,20 300x200'); check('um pedaco: so ele pisca', 'grim|-g|-10,20 300x200|' in o and 'w31ctl|flash|-10|20|300|200|' in o, o); o, _ = run('w31-shot', '--area'); check('desistir: nada acontece', not o and len(os.listdir(F)) == 2, o); o, _ = run('w31-shot', '--area', SLURP='$(touch x) 1x1'); check('resposta estranha: nada', not o, o)
     o, r = run('w31-shot', GRIM_FALHA='1', LANG='pt_BR.UTF-8'); check('falhou: avisa, sem clarao nem arquivo vazio', 'notify-send|' in o and 'não foi salva|sem tela|' in o and 'w31ctl' not in o and 'w31-sound|exclamation|' in o and r.returncode == 1 and len(os.listdir(F)) == 2, (o, os.listdir(F)))
