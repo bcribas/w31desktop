@@ -4,6 +4,7 @@
 #include <signal.h>
 #include <unistd.h>
 #include "wm.h"
+#include "ext-idle-notify-v1-client-protocol.h"
 #include "river-input-management-v1-client-protocol.h"
 #include "river-libinput-config-v1-client-protocol.h"
 #include "river-xkb-config-v1-client-protocol.h"
@@ -356,6 +357,37 @@ static void on_manage(void *d, struct river_window_manager_v1 *m) {
 	river_window_manager_v1_manage_finish(m);
 }
 
+// Muitos monitores se desconectam ao dormir e voltam logo em seguida. Para o river o que volta e' um monitor novo, e ele o acende: a tela apagada
+// por inatividade ficava acesa o resto da noite. Apagar de novo nao serve, porque o sinal que chega por um instante ja o acorda, e tudo recomeca.
+// Mas a saida nova so e' ligada depois do nosso render_finish: com a tela apagada, ele fica para quando alguem voltar.
+static struct ext_idle_notifier_v1 *idler;
+static struct ext_idle_notification_v1 *back;
+static struct wl_seat *seat;
+static struct river_window_manager_v1 *held;
+
+void screen_dark(bool on) {
+	wm.dark = on;
+	if (on || !held) return;
+	ext_idle_notification_v1_destroy(back);
+	back = NULL;
+	river_window_manager_v1_render_finish(held);
+	held = NULL;
+}
+static void back_idled(void *d, struct ext_idle_notification_v1 *n) {}
+static void back_resumed(void *d, struct ext_idle_notification_v1 *n) { screen_dark(false); }
+static const struct ext_idle_notification_v1_listener back_l = { back_idled, back_resumed };
+static bool hold_dark(struct river_window_manager_v1 *m) {
+	struct output *o;
+	bool fresh = false;
+	wl_list_for_each(o, &wm.outputs, link) fresh |= !o->wl && !o->removed; // ainda sem wl_output: o river nao a ligou
+	if (!wm.dark || !fresh || !idler || !seat) return false;
+	held = m;
+	// tecla ou mouse soltam daqui mesmo, sem depender do swayidle: uma falha aqui seria uma tela preta para sempre
+	back = ext_idle_notifier_v1_get_version(idler) >= 2 ? ext_idle_notifier_v1_get_input_idle_notification(idler, 0, seat) : ext_idle_notifier_v1_get_idle_notification(idler, 0, seat);
+	ext_idle_notification_v1_add_listener(back, &back_l, NULL);
+	return true;
+}
+
 static void on_render(void *d, struct river_window_manager_v1 *m) {
 	reap();
 	anim_begin();
@@ -384,7 +416,7 @@ static void on_render(void *d, struct river_window_manager_v1 *m) {
 			else wl_list_for_each(s, &wm.surfs, link) if (s->hit.kind == k) river_node_v1_place_top(s->node);
 		}
 	}
-	river_window_manager_v1_render_finish(m);
+	if (!hold_dark(m)) river_window_manager_v1_render_finish(m);
 }
 
 static void on_unavailable(void *d, struct river_window_manager_v1 *m) {
@@ -440,11 +472,12 @@ static void on_global(void *d, struct wl_registry *r, uint32_t n, const char *i,
 	G(wm.ccm, ext_image_copy_capture_manager_v1_interface, 1);
 	G(wm.csm, ext_foreign_toplevel_image_capture_source_manager_v1_interface, 1);
 	G(wm.shapes, wp_cursor_shape_manager_v1_interface, 1);
+	G(idler, ext_idle_notifier_v1_interface, 2);
 	if (!strcmp(i, river_input_manager_v1_interface.name)) devices_input(wl_registry_bind(r, n, &river_input_manager_v1_interface, 1));
 	if (!strcmp(i, river_libinput_config_v1_interface.name)) devices_libinput(wl_registry_bind(r, n, &river_libinput_config_v1_interface, 1));
 	if (!strcmp(i, river_xkb_config_v1_interface.name)) keymap_init(wl_registry_bind(r, n, &river_xkb_config_v1_interface, 1));
 	static bool got_seat;
-	if (!strcmp(i, "wl_seat") && !got_seat) { got_seat = true; input_init(wl_registry_bind(r, n, &wl_seat_interface, v < 4 ? v : 4)); }
+	if (!strcmp(i, "wl_seat") && !got_seat) { got_seat = true; input_init(seat = wl_registry_bind(r, n, &wl_seat_interface, v < 4 ? v : 4)); }
 }
 static void on_global_rm(void *d, struct wl_registry *r, uint32_t n) { for (int k = 0; k < 16; k++) if (wlo[k].name == n) wlo[k] = (struct wlout){ 0 }; }
 static const struct wl_registry_listener reg_l = { on_global, on_global_rm };
@@ -490,7 +523,7 @@ int main(int argc, char **argv) {
 		if (wl_display_flush(wm.dpy) < 0 && errno != EAGAIN) { wl_display_cancel_read(wm.dpy); break; }
 		struct pollfd p[32] = { { wl_display_get_fd(wm.dpy), POLLIN, 0 } };
 		int n = 1 + ipc_poll(p + 1, 29), ng = gest_poll(p + n);
-		int to = min_timeout(min_timeout(input_timeout(), gest_timeout()), min_timeout(min_timeout(popups_timeout(), overview_timeout()), anim_timeout()));
+		int to = min_timeout(min_timeout(input_timeout(), gest_timeout()), min_timeout(min_timeout(popups_timeout(), overview_timeout()), held ? -1 : anim_timeout())); // segurando um quadro, a animacao nao anda
 		int r = poll(p, n + ng, to);
 		if (r > 0 && p[0].revents) { if (wl_display_read_events(wm.dpy) < 0) break; }
 		else wl_display_cancel_read(wm.dpy);
@@ -502,7 +535,7 @@ int main(int argc, char **argv) {
 		input_tick();
 		popups_tick();
 		overview_tick();
-		anim_tick();
+		if (!held) anim_tick();
 		if (wm.changed && !wm.op.type) { wm.changed = false; state_save(); ipc_changed(); tasks_refresh(); }
 	}
 	int e = wl_display_get_error(wm.dpy);

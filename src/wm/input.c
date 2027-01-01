@@ -147,6 +147,7 @@ static void a_progman(const char *a) { // traz o Program Manager; se ja esta ati
 	}
 	spawn("w31-progman --session");
 }
+static void a_screen(const char *a) { screen_dark(!strcmp(a, "off")); } // w31-idle avisa que apagou a tela; w31-lock --wake, que e' para acender
 static void a_none(const char *a) {}
 
 static const struct { const char *name; void (*fn)(const char *); } actions[] = {
@@ -156,7 +157,7 @@ static const struct { const char *name; void (*fn)(const char *); } actions[] = 
 	{ "overview", a_overview }, { "desktop", a_desk }, { "send", a_send }, { "all-desktops", a_sticky }, { "tile", a_tile }, { "snap", a_snap }, { "zoom", a_zoom },
 	{ "arrange", a_arrange }, { "restore-all", a_restoreall }, { "monitor", a_monitor }, { "layout", a_layout }, { "reload", a_reload },
 	{ "lower", a_lower }, { "show-desktop", a_showdesk }, { "restart", a_restart }, { "quit", a_quit }, { "power", a_power },
-	{ "volume", a_volume }, { "brightness", a_bright }, { "flash", a_flash },
+	{ "volume", a_volume }, { "brightness", a_bright }, { "flash", a_flash }, { "screen", a_screen },
 	{ "pointer-move", a_ptr_move }, { "pointer-size", a_ptr_size }, { "arrange-icons", a_icons }, { "progman", a_progman }, { "bar-keys", a_barkeys }, { "none", a_none },
 };
 bool action_run(const char *name, const char *arg) {

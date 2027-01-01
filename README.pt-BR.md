@@ -148,6 +148,10 @@ acende; com a tela trancada, suspende. Se a barra não estiver no ar, vale o com
 **Protetor de tela** (Área de Trabalho): campo de estrelas, letreiro, linhas coloridas ou tela preta; com senha, a tela já
 fica trancada por baixo do desenho. De fábrica, estrelas depois de 5 minutos, sem senha.
 
+**Tela apagada por inatividade** (Energia): fica apagada até alguém tocar no teclado ou no mouse, também nos monitores que se
+desconectam ao dormir e voltam em seguida. Enquanto isso, para os programas, não há monitor nenhum: os abertos continuam, mas o foot
+não abre uma janela nova.
+
 **Vídeos e apresentações**: quem pede para a tela não apagar é atendido (Firefox, Chrome, VLC, mpv, programas em Flatpak,
 `systemd-inhibit --what=idle`): nem protetor, nem bloqueio, nem suspensão por tempo, até o vídeo parar. Com a tela trancada à mão,
 ela apaga do mesmo jeito.

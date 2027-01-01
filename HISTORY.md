@@ -128,6 +128,13 @@ And, with 0.1.0-10 installed, two more, answered in 0.1.0-11:
 | foot on the bar does not open a new window on every click | The bar went to the window already open. For terminals, every click now opens one more; other programs stay as they were |
 | `foot top` prints a warning about `xdg-toplevel-icon` | It comes from foot, about something river does not have, and does no harm. The README shows how to silence it |
 
+## January 1, 2027: 0.1.0-12
+
+The monitor, turned off by inactivity, came back on a few seconds later, showing the screen saver. It is the same monitor that disconnects
+when it sleeps: when it returns, river sees a new monitor, and new monitors start on. Turning it off again would not help, since that
+instant of signal already wakes it. Now the window manager holds the answer river waits for before lighting it, until someone touches the
+keyboard or the mouse.
+
 ## What was learned
 
 - **No internal clock.** No process that stays open uses a periodic timer: just one alarm, for the next thing that is due.
@@ -140,6 +147,8 @@ And, with 0.1.0-10 installed, two more, answered in 0.1.0-11:
   previous version on the other side.
 - **Devices come and go.** A wireless mouse that sleeps, or a monitor that turns off, disappears from Wayland and comes back as another object.
   Everything kept from the old one has to be requested again.
+- **River only lights a new monitor after the window manager answers**, and it waits with no time limit. Locking the screen and noticing that
+  someone is back do not depend on it.
 - **River accepts neither contributions nor bug reports made with AI.** Nothing from here should be sent there.
 
 ## Not yet seen on real hardware

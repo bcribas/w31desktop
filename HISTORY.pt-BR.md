@@ -128,6 +128,12 @@ E, com a 0.1.0-10 instalada, mais duas, atendidas na 0.1.0-11:
 | O foot na barra não abre uma janela nova a cada clique | A barra ia até a janela já aberta. Nos terminais, agora cada clique abre mais uma; nos outros programas continua como era |
 | `foot top` escreve um aviso sobre `xdg-toplevel-icon` | É do foot, por algo que o river não tem, e não atrapalha nada. O README mostra como calá-lo |
 
+## 1º de janeiro de 2027: 0.1.0-12
+
+O monitor, ao apagar por inatividade, acendia de novo uns segundos depois, com o protetor de tela. É o mesmo monitor que se desconecta ao
+dormir: quando volta, para o river é um monitor novo, e monitor novo nasce aceso. Apagar outra vez não resolveria, porque o instante de
+sinal já o acorda. Agora o window manager segura a resposta que o river espera para ligá-lo, até alguém tocar no teclado ou no mouse.
+
 ## O que se aprendeu
 
 - **Nada de relógio interno.** Nenhum processo que fica aberto usa temporizador periódico: um alarme só, para a próxima coisa que vence.
@@ -140,6 +146,8 @@ E, com a 0.1.0-10 instalada, mais duas, atendidas na 0.1.0-11:
   anterior do outro lado.
 - **Aparelhos vão e voltam.** Um mouse sem fio que dorme, ou um monitor que apaga, some para o Wayland e volta como outro objeto. Tudo o que
   se guardou do antigo tem de ser pedido de novo.
+- **O river só liga um monitor novo depois da resposta do window manager**, e a espera por ela não tem prazo. Trancar a tela e perceber que
+  alguém voltou não dependem disso.
 - **O river não aceita contribuições nem relatos de defeito feitos com IA.** Nada daqui deve ser mandado para lá.
 
 ## O que ainda não foi visto em equipamento de verdade

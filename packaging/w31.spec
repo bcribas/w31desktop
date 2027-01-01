@@ -1,6 +1,6 @@
 Name:           w31
 Version:        0.1.0
-Release:        11%{?dist}
+Release:        12%{?dist}
 Summary:        Classic early-90s desktop with modern plumbing, on top of the river compositor
 License:        GPL-3.0-or-later
 Source0:        %{name}-%{version}.tar.gz
@@ -64,6 +64,9 @@ udevadm control --reload >/dev/null 2>&1 || :
 %config(noreplace) %{_sysconfdir}/xdg/xdg-desktop-portal-wlr/w31
 
 %changelog
+* Fri Jan 01 2027 w31 <w31@localhost> - 0.1.0-12
+- A tela apagada por inatividade continua apagada nos monitores que se desconectam ao dormir e voltam em seguida
+
 * Wed Dec 30 2026 w31 <w31@localhost> - 0.1.0-11
 - Atalhos da barra: num terminal, cada clique abre mais uma janela; Ctrl+clique e o botao do meio abrem outra tambem no Ptyxis
 

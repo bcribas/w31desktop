@@ -108,7 +108,7 @@ As suítes contam com tela de 1600×1000 e interface em inglês; a `pt1` repete 
 | `theme1` `dark1` `csd1` `xdg1` `foot1` | Os programas dos outros: tema, modo escuro, moldura e acentos, programas padrão, a configuração do foot |
 | `snd1` `imp1` `mines1` `gpg1` | Sons, trazer do Windows 3.1, Campo Minado, senhas do gpg e do ssh |
 | `ses1` `conf1` `out1` | Quedas do river e do window manager, pasta de configuração trocada, monitor que some |
-| `hot1` `mouse1` | O monitor e o único mouse que somem e voltam, como os que dormem |
+| `hot1` `off1` `mouse1` | O monitor e o único mouse que somem e voltam, como os que dormem; a tela apagada por inatividade continua apagada |
 | `power1` | Parado, nada acorda o processador |
 | `lid1` `pwr1` | Tampa e botão de ligar. Suspendem e reiniciam a VM: vão por último |
 

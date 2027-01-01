@@ -150,6 +150,10 @@ turns it on; with the screen locked, it suspends. If the bar is not running, the
 **Screen saver** (Desktop): starfield, marquee, colored lines or blank screen; with a password, the screen is already locked
 underneath the drawing. Out of the box: stars after 5 minutes, no password.
 
+**Screen turned off by inactivity** (Power): it stays off until someone touches the keyboard or the mouse, also on monitors that
+disconnect when they go to sleep and come right back. Until then programs see no monitor at all: the open ones carry on, but foot
+does not open a new window.
+
 **Videos and presentations**: programs that ask to keep the screen on are heard (Firefox, Chrome, VLC, mpv, Flatpak programs,
 `systemd-inhibit --what=idle`): no saver, no lock, no idle suspend until the video stops. If you locked the screen yourself, it
 turns off all the same.

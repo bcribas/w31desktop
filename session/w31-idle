@@ -19,7 +19,7 @@ if [ "$1" = --suspend ]; then
 	if on_battery; then [ "$2" = battery ]; else [ "$2" = ac ]; fi && exec systemctl suspend
 	exit 0
 fi
-[ "$1" = --off ] && { : > "$dark"; exec wlopm --off '*'; }
+[ "$1" = --off ] && { : > "$dark"; w31ctl screen off >/dev/null 2>&1; exec wlopm --off '*'; } # o aviso vem antes: o monitor que se desconecta ao dormir volta sem acender
 [ "$1" = --on ] && { w31-lock --wake; rm -f "$dark"; exit; }
 command -v swayidle >/dev/null || exit 0
 idle=$(( ${W31_IDLE:-900} / 60 ))
@@ -34,7 +34,7 @@ while IFS='=' read -r k x; do # so a secao [saver] tem estas chaves
 	[ "$k" = name ] && saver=$x
 	[[ $k = delay && $x =~ ^[0-9]{1,3}$ ]] && delay=$((10#$x))
 done < <(cat "$sconf" 2>/dev/null)
-rm -f "$dark"
+rm -f "$dark"; w31ctl screen on >/dev/null 2>&1
 read -r old 2>/dev/null < "$pid" && [ "$(cat "/proc/$old/comm" 2>/dev/null)" = swayidle ] && kill "$old"
 a=(lock "w31-saver --lock || w31-lock")
 [ "${v[lock-on-suspend]}" != 0 ] && a+=(before-sleep "w31-saver --stop; w31-lock")

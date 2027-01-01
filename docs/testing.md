@@ -110,7 +110,7 @@ The suites count on a 1600×1000 screen and an interface in English; `pt1` repea
 | `theme1` `dark1` `csd1` `xdg1` `foot1` | Other people's programs: theme, dark mode, frames and accents, default programs, the foot configuration |
 | `snd1` `imp1` `mines1` `gpg1` | Sounds, bringing from Windows 3.1, Minefield, gpg and ssh passphrases |
 | `ses1` `conf1` `out1` | Crashes of river and of the window manager, configuration folder replaced, a monitor that goes away |
-| `hot1` `mouse1` | The monitor and the only mouse going away and coming back, as those that sleep do |
+| `hot1` `off1` `mouse1` | The monitor and the only mouse going away and coming back, as those that sleep do; a screen turned off by inactivity stays off |
 | `power1` | Idle, nothing wakes the processor |
 | `lid1` `pwr1` | Lid and power button. They suspend and restart the VM: they go last |
 

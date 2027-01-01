@@ -117,6 +117,7 @@ struct wm {
 	bool outs_new;     // um monitor novo ja publicado: por nele o arranjo guardado
 	bool bar_keys; // a barra abriu um menu e pediu o teclado
 	bool locked; // tela bloqueada: atalhos desligados, menos os de volume
+	bool dark;   // a tela foi apagada porque nao ha ninguem: um monitor que chega agora espera para acender
 	bool in_manage, dirty_sent;
 	bool ready;   // ja houve uma sequencia manage: conhecemos todas as janelas
 	bool reload;  // relê a configuracao na proxima volta do laco
@@ -182,6 +183,7 @@ void bg_paint(cairo_t *c, double w, double h); // a mesa em miniatura: c ja na e
 void dirty(void);
 struct surf *surf_new(enum hit_kind k, void *data, int x, int y, int w, int h);
 void surf_free(struct surf **s);
+void screen_dark(bool on);              // apagada por inatividade (w31-idle), ou acordando
 void surf_move(struct surf *s, int x, int y);
 void surf_deaf(struct surf *s); // os cliques passam direto por ela
 void surf_paint(struct surf *s, draw_fn fn, void *data);

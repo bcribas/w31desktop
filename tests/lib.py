@@ -117,3 +117,12 @@ def pad(cmd=None, wait=True):
     if cmd: sh(f'echo {cmd} > /run/touchpad'); time.sleep((float(cmd.split()[4]) if len(cmd.split()) > 4 else 290) / 1000 + .7 if wait else 0)
 def ini(k, v, f='wm.ini'): # muda uma chave fora de secao e relê
     sh(f"mkdir -p ~/.config/w31; [ -e ~/.config/w31/{f} ] || cp /usr/share/w31/{f} ~/.config/w31/ 2>/dev/null || touch ~/.config/w31/{f}; sed -i '/^{k} *=/d' ~/.config/w31/{f}; sed -i '1i {k} = {v}' ~/.config/w31/{f}; w31ctl reload"); time.sleep(.4)
+# ---- o cabo do monitor: cai() o desconecta e liga de novo, como faz sozinho um monitor que dorme. Antes, cabo(True); no fim, cabo(False)
+REGRA = '/etc/udev/rules.d/99-w31-teste.rules'
+def cabo(on):
+    if on: sh(f'''echo 'SUBSYSTEM=="drm", ENV{{SYNTH_ARG_HOTPLUG}}=="1", ENV{{HOTPLUG}}="1"' | sudo tee {REGRA}; sudo udevadm control --reload''')
+    else: sh(f'sudo rm -f {REGRA}; sudo udevadm control --reload'); renew() # o monitor da VM volta sem a lista de resolucoes, e so a recupera ao ligar: a suite seguinte sentiria falta
+def cai(): # o kernel da' o conector por vazio, e depois procura de novo
+    n = sh('grep -ac "Virtual-1. disconnected" ~/w31.log').strip()
+    sh('''S=$(ls -d /sys/class/drm/card*-Virtual-1); C=$(dirname $(readlink -f $S)); ev() { echo "change $(cat /proc/sys/kernel/random/uuid) HOTPLUG=1" | sudo tee $C/uevent; }
+echo off | sudo tee $S/status; ev; sleep .6; echo detect | sudo tee $S/status; ev; sleep .5'''); return sh('grep -ac "Virtual-1. disconnected" ~/w31.log').strip() != n
