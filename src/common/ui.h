@@ -47,6 +47,7 @@ struct uiwin *ui_open(const struct uiops *op, void *data, const char *title, int
 enum { LY_TOP = 1, LY_BOTTOM = 2, LY_LEFT = 4, LY_RIGHT = 8, LY_OVER = 16 }; // LY_OVER: por cima ate de uma janela em tela cheia
 // Superficie layer-shell (avisos). anchor: a que bordas se prende (LY_*); margens em pixels reais.
 struct uiwin *ui_layer(const struct uiops *op, void *data, const char *ns, int w, int h, uint32_t anchor, int mt, int mr, int mb, int ml);
+void ui_on_output(void (*cb)(void));                       // chegou um monitor: as que ui_layer recusou (NULL: nao ha nenhum) ja podem ser criadas
 void ui_layer_margin(struct uiwin *w, int mt, int mr, int mb, int ml);
 void ui_through(struct uiwin *w);                         // o mouse passa direto, como se nao estivesse ali
 void ui_title(struct uiwin *w, const char *title);

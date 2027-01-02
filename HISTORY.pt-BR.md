@@ -138,6 +138,16 @@ Depois, os manuais: uma página para cada programa, duas para os arquivos de con
 partir do que o código aceita, não do README, e daqui em diante um teste compara os dois: toda opção, ação, atalho, chave de configuração
 e variável tem de estar lá, nas duas línguas, e nada que já não exista.
 
+## 2 de janeiro de 2027: 0.1.0-14
+
+A sessão caiu, e a culpa era da 0.1.0-12. Enquanto o window manager segura a resposta que acenderia a tela, o river não tira da lista dele os
+monitores que se foram. Uma desconexão não fazia mal; naquele dia o monitor se desconectou mais duas vezes no escuro, e o aviso seguinte foi
+posto num monitor que já não existia, e aí o river aborta. Agora o window manager deixa uma janela vazia, que nunca aparece, em cada monitor que
+mantém apagado. O river a fecha no instante em que o monitor some, e esse é o sinal para deixá-lo limpar a lista e segurar de novo, sem acender
+nada. Os nossos avisos também passaram a esperar que haja um monitor.
+
+O teste escrito para isso achou uma segunda queda: com um aviso na tela quando o monitor sumia, o aviso seguinte derrubava a barra.
+
 ## O que se aprendeu
 
 - **Nada de relógio interno.** Nenhum processo que fica aberto usa temporizador periódico: um alarme só, para a próxima coisa que vence.

@@ -40,7 +40,10 @@ struct output {
 	struct river_layer_shell_output_v1 *ls;
 	struct rect r, area; // area: sem as zonas exclusivas de layer-shell
 	bool removed, has_area, bgdirty;
+	bool lost; // o canario morreu: o monitor ja se foi, e o river ainda nao disse
 	struct surf *bg;
+	struct wl_surface *canary_s;
+	struct zwlr_layer_surface_v1 *canary; // com a tela apagada: morre com o monitor, e assim sabemos
 	uint32_t wl; // nome do wl_output
 	struct wl_list link;
 };

@@ -8,6 +8,7 @@
 #include "river-input-management-v1-client-protocol.h"
 #include "river-libinput-config-v1-client-protocol.h"
 #include "river-xkb-config-v1-client-protocol.h"
+#include "wlr-layer-shell-unstable-v1-client-protocol.h"
 
 struct wm wm;
 struct conf conf;
@@ -302,6 +303,77 @@ void desk_send(struct win *w, int d) {
 	dirty();
 }
 
+// ---- a tela apagada
+
+// Muitos monitores se desconectam ao dormir e voltam logo em seguida. Para o river o que volta e' um monitor novo, e ele o acende: a tela apagada
+// por inatividade ficava acesa o resto da noite. Apagar de novo nao serve, porque o sinal que chega por um instante ja o acorda, e tudo recomeca.
+// Mas a saida nova so e' ligada depois do nosso render_finish: com a tela apagada, ele fica para quando alguem voltar.
+static struct ext_idle_notifier_v1 *idler;
+static struct ext_idle_notification_v1 *back;
+static struct wl_seat *seat;
+static struct river_window_manager_v1 *held;
+
+// Enquanto seguramos, o river nao tem como contar que esse monitor tambem se foi (uns caem de novo minutos depois), e o deixa morto na lista dele.
+// Uma janela de camada que chegasse sem dizer o monitor (um aviso) ia parar ali, e o river abortava: a sessao inteira caia. Mas as que ja estavam
+// num monitor que some ele fecha na hora: uma nossa em cada monitor no escuro, vazia e que nunca aparece, serve de canario.
+static struct zwlr_layer_shell_v1 *layers;
+static void let_go(void) { if (held) river_window_manager_v1_render_finish(held); held = NULL; }
+static void canary_free(struct output *o) {
+	if (!o->canary) return;
+	zwlr_layer_surface_v1_destroy(o->canary);
+	wl_surface_destroy(o->canary_s);
+	o->canary = NULL;
+}
+static void canary_conf(void *d, struct zwlr_layer_surface_v1 *l, uint32_t serial, uint32_t w, uint32_t h) {}
+static void canary_dead(void *d, struct zwlr_layer_surface_v1 *l) {
+	struct output *o = d;
+	canary_free(o);
+	o->lost = true; // se ainda nao seguravamos, nao ha mais por que comecar
+	wl_list_for_each(o, &wm.outputs, link) if (o->canary) return; // ha outro no escuro, e soltar agora o acenderia
+	let_go(); // nao acende nada: o monitor ja nao existe. Na sequencia seguinte o river o tira da lista, e a que trouxer um novo e' segurada de novo
+}
+static const struct zwlr_layer_surface_v1_listener canary_l = { canary_conf, canary_dead };
+static void canary_manage(void) { // o monitor padrao das janelas de camada so pode ser dito dentro de uma sequencia manage
+	struct output *o, *lit = NULL;
+	bool any = false;
+	wl_list_for_each(o, &wm.outputs, link) if (o->wl) { canary_free(o); if (!lit) lit = o; }
+	if (!wm.dark || !layers) return;
+	wl_list_for_each(o, &wm.outputs, link) {
+		if (o->wl || o->canary || o->lost || !o->ls) continue;
+		river_layer_shell_output_v1_set_default(o->ls); // ainda sem wl_output: o unico jeito de o dizer
+		o->canary_s = wl_compositor_create_surface(wm.comp);
+		o->canary = zwlr_layer_shell_v1_get_layer_surface(layers, o->canary_s, NULL, ZWLR_LAYER_SHELL_V1_LAYER_BACKGROUND, "w31-canary");
+		zwlr_layer_surface_v1_add_listener(o->canary, &canary_l, o);
+		any = true;
+	}
+	if (any && lit) river_layer_shell_output_v1_set_default(lit->ls);
+}
+
+void screen_dark(bool on) {
+	struct output *o;
+	wm.dark = on;
+	if (on) return;
+	if (back) ext_idle_notification_v1_destroy(back);
+	back = NULL;
+	wl_list_for_each(o, &wm.outputs, link) canary_free(o);
+	let_go();
+}
+static void back_idled(void *d, struct ext_idle_notification_v1 *n) {}
+static void back_resumed(void *d, struct ext_idle_notification_v1 *n) { screen_dark(false); }
+static const struct ext_idle_notification_v1_listener back_l = { back_idled, back_resumed };
+static bool hold_dark(struct river_window_manager_v1 *m) {
+	struct output *o;
+	bool fresh = false;
+	wl_list_for_each(o, &wm.outputs, link) fresh |= !o->wl && !o->removed && !o->lost; // ainda sem wl_output: o river nao a ligou
+	if (!wm.dark || !fresh || !idler || !seat) return false;
+	held = m;
+	if (back) return true; // ja esperava: o monitor caiu e voltou mais uma vez
+	// tecla ou mouse soltam daqui mesmo, sem depender do swayidle: uma falha aqui seria uma tela preta para sempre
+	back = ext_idle_notifier_v1_get_version(idler) >= 2 ? ext_idle_notifier_v1_get_input_idle_notification(idler, 0, seat) : ext_idle_notifier_v1_get_idle_notification(idler, 0, seat);
+	ext_idle_notification_v1_add_listener(back, &back_l, NULL);
+	return true;
+}
+
 // ---- sequencias do river
 
 // Primeira vez neste computador: num monitor de pontos muito pequenos, tudo ja comeca maior. O escolhido fica em wm.ini.
@@ -328,6 +400,7 @@ static void on_manage(void *d, struct river_window_manager_v1 *m) {
 		if (!o->removed) continue;
 		wm.outs_changed = true;
 		surf_free(&o->bg);
+		canary_free(o);
 		if (o->ls) river_layer_shell_output_v1_destroy(o->ls);
 		river_output_v1_destroy(o->obj);
 		wl_list_remove(&o->link);
@@ -353,39 +426,9 @@ static void on_manage(void *d, struct river_window_manager_v1 *m) {
 	focus_manage();
 	struct surf *s;
 	wl_list_for_each(s, &dead, link) s->moved = true;
+	canary_manage();
 	wm.in_manage = false;
 	river_window_manager_v1_manage_finish(m);
-}
-
-// Muitos monitores se desconectam ao dormir e voltam logo em seguida. Para o river o que volta e' um monitor novo, e ele o acende: a tela apagada
-// por inatividade ficava acesa o resto da noite. Apagar de novo nao serve, porque o sinal que chega por um instante ja o acorda, e tudo recomeca.
-// Mas a saida nova so e' ligada depois do nosso render_finish: com a tela apagada, ele fica para quando alguem voltar.
-static struct ext_idle_notifier_v1 *idler;
-static struct ext_idle_notification_v1 *back;
-static struct wl_seat *seat;
-static struct river_window_manager_v1 *held;
-
-void screen_dark(bool on) {
-	wm.dark = on;
-	if (on || !held) return;
-	ext_idle_notification_v1_destroy(back);
-	back = NULL;
-	river_window_manager_v1_render_finish(held);
-	held = NULL;
-}
-static void back_idled(void *d, struct ext_idle_notification_v1 *n) {}
-static void back_resumed(void *d, struct ext_idle_notification_v1 *n) { screen_dark(false); }
-static const struct ext_idle_notification_v1_listener back_l = { back_idled, back_resumed };
-static bool hold_dark(struct river_window_manager_v1 *m) {
-	struct output *o;
-	bool fresh = false;
-	wl_list_for_each(o, &wm.outputs, link) fresh |= !o->wl && !o->removed; // ainda sem wl_output: o river nao a ligou
-	if (!wm.dark || !fresh || !idler || !seat) return false;
-	held = m;
-	// tecla ou mouse soltam daqui mesmo, sem depender do swayidle: uma falha aqui seria uma tela preta para sempre
-	back = ext_idle_notifier_v1_get_version(idler) >= 2 ? ext_idle_notifier_v1_get_input_idle_notification(idler, 0, seat) : ext_idle_notifier_v1_get_idle_notification(idler, 0, seat);
-	ext_idle_notification_v1_add_listener(back, &back_l, NULL);
-	return true;
 }
 
 static void on_render(void *d, struct river_window_manager_v1 *m) {
@@ -473,6 +516,7 @@ static void on_global(void *d, struct wl_registry *r, uint32_t n, const char *i,
 	G(wm.csm, ext_foreign_toplevel_image_capture_source_manager_v1_interface, 1);
 	G(wm.shapes, wp_cursor_shape_manager_v1_interface, 1);
 	G(idler, ext_idle_notifier_v1_interface, 2);
+	G(layers, zwlr_layer_shell_v1_interface, 1);
 	if (!strcmp(i, river_input_manager_v1_interface.name)) devices_input(wl_registry_bind(r, n, &river_input_manager_v1_interface, 1));
 	if (!strcmp(i, river_libinput_config_v1_interface.name)) devices_libinput(wl_registry_bind(r, n, &river_libinput_config_v1_interface, 1));
 	if (!strcmp(i, river_xkb_config_v1_interface.name)) keymap_init(wl_registry_bind(r, n, &river_xkb_config_v1_interface, 1));

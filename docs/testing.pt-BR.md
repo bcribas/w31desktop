@@ -109,7 +109,7 @@ As suítes contam com tela de 1600×1000 e interface em inglês; a `pt1` repete 
 | `snd1` `imp1` `mines1` `gpg1` | Sons, trazer do Windows 3.1, Campo Minado, senhas do gpg e do ssh |
 | `ses1` `conf1` `out1` | Quedas do river e do window manager, pasta de configuração trocada, monitor que some |
 | `man1` | O que os manuais prometem na linha de comando: códigos de saída, saída do `w31ctl`, exemplos |
-| `hot1` `off1` `mouse1` | O monitor e o único mouse que somem e voltam, como os que dormem; a tela apagada por inatividade continua apagada |
+| `hot1` `off1` `mouse1` | O monitor e o único mouse que somem e voltam, como os que dormem; a tela apagada por inatividade continua apagada, e os avisos que chegam nesse meio tempo não atrapalham |
 | `power1` | Parado, nada acorda o processador |
 | `lid1` `pwr1` | Tampa e botão de ligar. Suspendem e reiniciam a VM: vão por último |
 

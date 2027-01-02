@@ -21,6 +21,7 @@ try:
     a, im = leva(900, 300, 3199, 980); s = st()['foot']; check('de um monitor ao canto do outro', 't' in s.fl and abs(s.x - 2405) < 2 and 500 < s.y < 540, s); sh('w31ctl restore; sleep .3'); s = st()['foot']; check('restaurar volta ao primeiro', (s.x, s.y, s.w, s.h) == (900, 300, 600, 400), s)
     # os dois apagados por inatividade, e so o primeiro se desconecta ao dormir: nenhum acende antes da hora, e os dois acendem juntos
     cabo(True); sh("pkill -x swayidle; w31-idle --off; sleep .5"); cai(); time.sleep(1); um = lambda: sh('cat /sys/class/drm/card*-Virtual-1/dpms').strip(); a = um(), sh('wlopm'); check('os dois continuam apagados', a[0] == 'Off' and a[1].split() == ['HEADLESS-1', 'off'], a)
+    r = sh('pgrep -xo river'); cai(); cai(); v = [sh('notify-send "no escuro"; python3 ~/w31/tests/camada.py').strip() for _ in range(2)]; check('o primeiro cai mais duas vezes, e um aviso no escuro nao derruba a sessao', v == ['configure'] * 2 and sh('pgrep -xo river') == r and um() == 'Off', (v, r, um()))
     sh('w31-idle --on'); check('e acordam os dois', until(lambda: um() == 'On' and sorted(sh('wlopm').split()) == ['HEADLESS-1', 'Virtual-1', 'on', 'on'], 4), (um(), sh('wlopm')))
 finally:
     cabo(False); lib.W = 1600; qmp.btn(False); sh('killapps; rm -f ~/w31-dois; bash ~/w31/tests/guest-session.sh >/dev/null 2>&1'); restore()

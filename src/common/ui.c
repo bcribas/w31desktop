@@ -161,8 +161,12 @@ static void ly_conf(void *d, struct zwlr_layer_surface_v1 *l, uint32_t serial, u
 }
 static void ly_closed(void *d, struct zwlr_layer_surface_v1 *l) { struct uiwin *u = d; if (u->op->close) u->op->close(u); else ui_close(u); }
 static const struct zwlr_layer_surface_v1_listener ly_l = { ly_conf, ly_closed };
+static uint32_t outs[16]; // os monitores que o river ja pos em uso
+static int nouts;
+static void (*out_cb)(void);
+void ui_on_output(void (*cb)(void)) { out_cb = cb; }
 struct uiwin *ui_layer(const struct uiops *op, void *data, const char *ns, int w, int h, uint32_t anchor, int mt, int mr, int mb, int ml) {
-	if (!ui_layer_shell) return NULL;
+	if (!ui_layer_shell || !nouts) return NULL; // sem monitor, o river poderia po-la num que ja se foi, e cair
 	struct uiwin *u = win_alloc(op, data, w, h);
 	u->layer = zwlr_layer_shell_v1_get_layer_surface(ui_layer_shell, u->s, NULL, anchor & LY_OVER ? ZWLR_LAYER_SHELL_V1_LAYER_OVERLAY : ZWLR_LAYER_SHELL_V1_LAYER_TOP, ns);
 	zwlr_layer_surface_v1_add_listener(u->layer, &ly_l, u);
@@ -593,10 +597,11 @@ static void on_global(void *d, struct wl_registry *r, uint32_t n, const char *i,
 	G(ddm, wl_data_device_manager_interface, 3);
 	G(shapes, wp_cursor_shape_manager_v1_interface, 1);
 	G(ui_layer_shell, zwlr_layer_shell_v1_interface, 1);
+	if (!strcmp(i, "wl_output") && nouts < 16) { outs[nouts++] = n; if (out_cb) out_cb(); }
 	scale_global(r, n, i);
 	if (!strcmp(i, "wl_seat") && !seat) seat = wl_registry_bind(r, n, &wl_seat_interface, v < 4 ? v : 4);
 }
-static void on_global_rm(void *d, struct wl_registry *r, uint32_t n) {}
+static void on_global_rm(void *d, struct wl_registry *r, uint32_t n) { for (int k = 0; k < nouts; k++) if (outs[k] == n) outs[k--] = outs[--nouts]; }
 static const struct wl_registry_listener reg_l = { on_global, on_global_rm };
 
 bool ui_init(const char *id) {

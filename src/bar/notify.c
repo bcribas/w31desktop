@@ -200,17 +200,21 @@ static void motion(struct uiwin *u, double x, double y) { // com o ponteiro em c
 	if (n->timeout) n->until = x < 0 ? now_ms() + 3000 : 0;
 	notify_wait();
 }
-static const struct uiops ops = { .draw = draw, .button = button, .motion = motion };
+static void show_all(void);
+static void again(void *d) { show_all(); }
+static void come_back(void) { ui_timer(100, again, NULL); }
+static void gone(struct uiwin *u) { ((struct note *)u->data)->w = NULL; ui_close(u); come_back(); } // o monitor sumiu: o aviso continua, e volta com ele ou noutro
+static const struct uiops ops = { .draw = draw, .button = button, .motion = motion, .close = gone };
 
 static void notify_tick(void *d) {
 	uint32_t now = now_ms();
-	for (int i = 0; i < nlive && i < MAXSHOW; i++) if (live[i]->w && live[i]->until && (int)(live[i]->until - now) <= 0) { note_close(live[i], 1); i = -1; }
+	for (int i = 0; i < nlive && i < MAXSHOW; i++) if (live[i]->until && (int)(live[i]->until - now) <= 0) { note_close(live[i], 1); i = -1; }
 	notify_wait();
 }
 static void notify_wait(void) { // acorda uma vez so, quando o primeiro vencer; os que ficam ate alguem ver nao acordam ninguem
 	int best = -1;
 	uint32_t now = now_ms();
-	for (int i = 0; i < nlive && i < MAXSHOW; i++) if (live[i]->w && live[i]->until) {
+	for (int i = 0; i < nlive && i < MAXSHOW; i++) if (live[i]->until) {
 		int d = (int)(live[i]->until - now) + 5;
 		if (d < 5) d = 5;
 		if (best < 0 || d < best) best = d;
@@ -225,7 +229,7 @@ static void show_all(void) {
 		int h = note_h(n);
 		if (!n->w) {
 			n->w = ui_layer(&ops, n, "w31-notify", NW, h, an, zi(y + 40), zi(8), zi(y), zi(8));
-			if (n->timeout) n->until = now_ms() + n->timeout;
+			if (n->timeout && !n->until) n->until = now_ms() + n->timeout; // o prazo corre mesmo sem monitor: quem volta nao encontra a noite inteira na tela, so na lista
 		} else { ui_resize(n->w, NW, h); ui_layer_margin(n->w, zi(y + 40), zi(8), zi(y), zi(8)); }
 		y += h + 6;
 	}
@@ -412,6 +416,7 @@ static const sd_bus_vtable vt[] = {
 };
 void notify_init(void) {
 	notify_conf();
+	ui_on_output(come_back);
 	sd_bus_add_object_vtable(bus, NULL, N_PATH, N_NAME, vt, NULL);
 	sd_bus_add_object_vtable(bus, NULL, N_PATH, "org.w31.Notifications", own, NULL);
 	int r = sd_bus_request_name(bus, N_NAME, SD_BUS_NAME_REPLACE_EXISTING | SD_BUS_NAME_QUEUE);

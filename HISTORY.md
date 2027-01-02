@@ -139,6 +139,16 @@ Then the manuals: one page for each program, two for the settings files and one 
 code accepts, not from the README, and a test compares the two from now on: every option, action, shortcut, settings key and variable has
 to be there, in both languages, and nothing that no longer exists.
 
+## January 2, 2027: 0.1.0-14
+
+The session crashed, and it was the fault of 0.1.0-12. While the window manager holds the answer that would light the screen, river does not
+remove from its list the monitors that are gone. One disconnection did no harm; that day the monitor disconnected two more times in the dark,
+and the next notification was placed on a monitor that no longer existed, where river aborts. Now the window manager leaves an empty window,
+which never appears, on each monitor it keeps dark. River closes it the moment the monitor goes away, and that is the signal to let river clean
+its list and to hold again, without lighting anything. Our notifications also wait until there is a monitor.
+
+The test written for this found a second crash: with a notification on the screen when the monitor went away, the next one brought the bar down.
+
 ## What was learned
 
 - **No internal clock.** No process that stays open uses a periodic timer: just one alarm, for the next thing that is due.

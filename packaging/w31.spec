@@ -1,6 +1,6 @@
 Name:           w31
 Version:        0.1.0
-Release:        13%{?dist}
+Release:        14%{?dist}
 Summary:        Classic early-90s desktop with modern plumbing, on top of the river compositor
 License:        GPL-3.0-or-later
 Source0:        %{name}-%{version}.tar.gz
@@ -70,6 +70,10 @@ udevadm control --reload >/dev/null 2>&1 || :
 %config(noreplace) %{_sysconfdir}/xdg/xdg-desktop-portal-wlr/w31
 
 %changelog
+* Sat Jan 02 2027 w31 <w31@localhost> - 0.1.0-14
+- A sessao caia quando o monitor se desconectava mais de uma vez com a tela apagada e chegava um aviso (desde a 0.1.0-12)
+- Barra: um aviso que estava na tela quando o monitor sumiu volta com ele, em vez de derrubar a barra no aviso seguinte
+
 * Fri Jan 01 2027 w31 <w31@localhost> - 0.1.0-13
 - Manuais: uma pagina para cada programa, duas para os arquivos de configuracao e uma de visao geral (man w31), em ingles e portugues
 
