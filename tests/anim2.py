@@ -14,7 +14,8 @@ def bars(im, y): # trechos azuis (barra de titulo) nesta linha: [(inicio, fim)]
             if x - a > 15: out.append((a, x))
             a = None
     return out + ([(a, W)] if a is not None and W - a > 15 else [])
-def still(): # espera a tela parar
+def still(dura=0): # espera a tela parar. dura: segundos da animacao, quando e' lenta: no comeco ela mal se mexe, e parecia ja ter acabado
+    time.sleep(dura)
     a = grab().tobytes()
     for _ in range(40):
         time.sleep(.25); b = grab().tobytes()
@@ -33,8 +34,8 @@ def cpu(): return int(sh("cut -d' ' -f14,15 /proc/$(pgrep -x w31-wm)/stat | tr '
 time.sleep(1); a = cpu(); time.sleep(3); b = cpu(); check('sem animacao em curso o window manager dorme', b - a <= 3, b - a)
 # a janela sai de vista no meio da animacao dela: nao pode sobrar trabalho
 ini('animation', 1000); put(); key('meta_l-up'); time.sleep(.15); key('meta_l-2'); time.sleep(3); a = cpu(); time.sleep(3); b = cpu(); check('janela que saiu de vista no meio nao prende o window manager', b - a <= 3, b - a)
-key('meta_l-1'); still(); check('e volta ja no lugar', 'M' in named('um').fl and grab().getpixel((W - 20, H - 40)) != GREEN); key('meta_l-down'); still(); ini('animation', 'normal')
+key('meta_l-1'); still(1); check('e volta ja no lugar', 'M' in named('um').fl and grab().getpixel((W - 20, H - 40)) != GREEN); key('meta_l-down'); still(1); ini('animation', 'normal')
 # ---- janela minimizada desliza com o seu desktop
-sh(f"w31ctl win-minimize {named('um').id}"); time.sleep(.5); ini('animation', 3000); i = named('um'); key('meta_l-2'); time.sleep(.15); im = grab(); still(); check('o icone sai junto', im.crop((i.x, i.y, i.x + 60, i.y + 40)).tobytes() != None and named('um').fl.startswith('m')); key('meta_l-1'); still()
+sh(f"w31ctl win-minimize {named('um').id}"); time.sleep(.5); ini('animation', 3000); i = named('um'); key('meta_l-2'); time.sleep(.15); im = grab(); still(3); check('o icone sai junto', im.crop((i.x, i.y, i.x + 60, i.y + 40)).tobytes() != None and named('um').fl.startswith('m')); key('meta_l-1'); still(3)
 check('e volta ao lugar', len(grab().crop((i.x, i.y, i.x + 60, i.y + 40)).getcolors(9999)) > 4)
 sh('pkill -x foot'); restore(); finish()
